@@ -35,10 +35,6 @@ const useWhen: Record<string, string> = {
   "compare-slider":
     "two images or elements are compared by dragging a divider between them.",
   cropper: "people crop, zoom or rotate an image or video before using it.",
-  "data-grid":
-    "people edit tabular data cell by cell like a spreadsheet, with keyboard navigation and many rows.",
-  "data-table":
-    "tabular data needs sorting, filtering and pagination kept in the URL, on the server or the client, without editing cells.",
   editable: "a piece of text is edited in place instead of in a form.",
   faceted:
     "people pick one or more values from a searchable popover, shown as badges, such as a table toolbar filter.",
@@ -159,7 +155,7 @@ export async function getLLMsIndex() {
   const utilities = await Promise.all(
     getPagesIn("utilities", "base").map(getItem),
   );
-  const guides = ["introduction", "components", "utilities", "changelog"]
+  const guides = ["introduction", "components", "utilities"]
     .map((slug) => source.getPage([slug]))
     .filter((page) => page !== undefined)
     .map(
@@ -184,7 +180,7 @@ ${SITE_NAME} is a shadcn/ui registry of React components that shadcn/ui doesn't 
 Add a component by name with the shadcn CLI, from a project that has a \`components.json\`:
 
 \`\`\`bash
-npx shadcn@latest add @diceui/<name>
+npx shadcn@latest add @ui/<name>
 \`\`\`
 
 The CLI installs the version matching the \`style\` in \`components.json\` and follows its \`iconLibrary\` and \`rtl\` settings. Each entry below lists its exact command.

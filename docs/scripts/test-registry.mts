@@ -22,7 +22,7 @@ interface RegistryItem {
   type: string;
 }
 
-const PROD_URL = "https://diceui.com";
+const PROD_URL = "https://ui.bzr.lt";
 const LOCAL_URLS = ["http://localhost:3000", "http://localhost:3001"];
 const VERBOSE = process.env.VERBOSE === "true";
 
@@ -45,12 +45,12 @@ for (const base of BASES) {
     }));
   HOOKS.push(...baseHooks);
 
-  // Extract components with @diceui dependencies.
+  // Extract components with @ui dependencies.
   const baseComponents = registry.items
     .filter(
       (item) =>
         item.type === "registry:ui" &&
-        item.registryDependencies?.some((dep) => dep.startsWith("@diceui/")),
+        item.registryDependencies?.some((dep) => dep.startsWith("@ui/")),
     )
     .map((item) => ({
       base: baseName,
@@ -104,7 +104,7 @@ async function testItem(item: RegistryItem, url: string): Promise<TestResult> {
       const data = await response.json();
       const depCount = (
         data.registryDependencies?.filter((d: string) =>
-          d.startsWith("@diceui/"),
+          d.startsWith("@ui/"),
         ) ?? []
       ).length;
       return { success: true, deps: depCount };

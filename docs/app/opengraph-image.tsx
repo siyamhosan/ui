@@ -13,7 +13,7 @@ export default async function Image() {
 
   return new ImageResponse(
     <OgImage
-      title="Composable components"
+      title="Components"
       titleAccent="for shadcn/ui"
       description={SITE_DESCRIPTION}
     />,

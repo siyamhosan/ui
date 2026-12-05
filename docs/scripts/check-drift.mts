@@ -2,8 +2,8 @@
  * Reports how far each component's Radix and Base UI copies have drifted.
  *
  * Every file under `registry/bases/radix` with a namesake under
- * `registry/bases/base` is a pair, except the files synced from tablecn and
- * shadcn, which those repos own. Each pair is diffed twice: as written, and after
+ * `registry/bases/base` is a pair, except the files synced from shadcn, which
+ * that repo owns. Each pair is diffed twice: as written, and after
  * the differences the bases are expected to have are taken out, which are
  * imports, `asChild` against `render`, the primitive each base wraps, and
  * attributes written as JSX against the same attributes passed to
@@ -21,7 +21,6 @@ import path from "node:path";
 
 const DOCS_PATH = path.resolve(import.meta.dirname, "..");
 const BASES_PATH = path.join(DOCS_PATH, "registry/bases");
-const PIN_PATH = path.join(DOCS_PATH, "registry/tablecn.json");
 const DIRS = ["ui", "components", "hooks", "lib"] as const;
 const SHADCN_DIRS = new Set(["ui", "hooks"]);
 
@@ -107,10 +106,6 @@ if (names.length > 0) {
 }
 
 async function getPairs(): Promise<Pair[]> {
-  const pin = JSON.parse(await fs.readFile(PIN_PATH, "utf8")) as {
-    files?: string[];
-  };
-  const synced = new Set(pin.files ?? []);
   const pairs: Pair[] = [];
 
   for (const dir of DIRS) {
@@ -119,7 +114,6 @@ async function getPairs(): Promise<Pair[]> {
     for (const file of await listFiles(radixDir)) {
       const relative = path.relative(radixDir, file);
       if (path.basename(relative).startsWith("_registry")) continue;
-      if (synced.has(`registry/bases/radix/${dir}/${relative}`)) continue;
       if (SHADCN_DIRS.has(dir) && !owned.has(`${dir}/${relative}`)) continue;
 
       const base = path.join(BASES_PATH, "base", dir, relative);

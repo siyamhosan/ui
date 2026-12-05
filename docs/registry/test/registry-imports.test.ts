@@ -12,13 +12,10 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const LOCAL_IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*["']@\/([^"']+)["']/g;
 const ICONS = "registry/icons/icon-placeholder";
 const INIT_FILES = new Set(["lib/utils.ts"]);
-const TABLECN_ITEM = /^(?:use-)?data-(?:table|grid)/;
-const TABLECN_IMPORT =
-  /^(?:lib\/data-(?:table|grid)-|hooks\/use-data-(?:table|grid)|components\/data-(?:table|grid)\/)/;
 const EXTENSIONS = ["", ".ts", ".tsx", "/index.ts", "/index.tsx"];
 // TODO: https://linear.app/gamepad/issue/BASE-504 Examples name dice items
-// without `@diceui/` and skip the components they import, so only their own
-// files and `@diceui/` dependencies are checked until they're fixed.
+// without `@ui/` and skip the components they import, so only their own
+// files and `@ui/` dependencies are checked until they're fixed.
 const PARTLY_CHECKED_TYPES = new Set(["registry:example"]);
 
 const bases = Object.keys(registries) as RegistryBase[];
@@ -32,7 +29,7 @@ describe.each(bases)("%s registry", (base) => {
       const problems = findUnresolvedImports(base, item).filter(
         (problem) =>
           !PARTLY_CHECKED_TYPES.has(item.type) ||
-          problem.startsWith("@diceui/") ||
+          problem.startsWith("@ui/") ||
           problem.endsWith("doesn't exist"),
       );
       expect(problems).toEqual([]);
@@ -41,37 +38,29 @@ describe.each(bases)("%s registry", (base) => {
 });
 
 describe("findUnresolvedImports", () => {
-  const items = registries.radix.items;
-  const getItem = (name: string) => {
-    const item = items.find((entry) => entry.name === name);
-    if (!item) throw new Error(`Expected a radix ${name} item`);
-    return item;
-  };
-
   it("flags a file the item imports but doesn't ship", () => {
-    const item = getItem("angle-slider");
-    const trimmed = {
-      ...item,
-      files: item.files?.filter(
-        (file) => !file.path.endsWith("visually-hidden-input.tsx"),
-      ),
+    const item: RegistryItem = {
+      name: "input-group",
+      type: "registry:ui",
+      dependencies: [],
+      registryDependencies: ["button", "textarea"],
+      files: [{ path: "ui/input-group.tsx", type: "registry:ui" }],
     };
-    expect(findUnresolvedImports("radix", trimmed)).toEqual([
-      "components/visually-hidden-input.tsx is imported but not shipped",
+    expect(findUnresolvedImports("radix", item)).toEqual([
+      "ui/input.tsx is imported but not shipped",
     ]);
   });
 
-  it("flags an @diceui dependency the registry doesn't serve", () => {
-    const item = getItem("rating");
-    const withMissing = {
-      ...item,
-      registryDependencies: [
-        ...(item.registryDependencies ?? []),
-        "@diceui/use-missing",
-      ],
+  it("flags an @ui dependency the registry doesn't serve", () => {
+    const item: RegistryItem = {
+      name: "synthetic-item",
+      type: "registry:ui",
+      dependencies: [],
+      registryDependencies: ["@ui/use-missing"],
+      files: [],
     };
-    expect(findUnresolvedImports("radix", withMissing)).toEqual([
-      "@diceui/use-missing is not a radix registry item",
+    expect(findUnresolvedImports("radix", item)).toEqual([
+      "@ui/use-missing is not a radix registry item",
     ]);
   });
 });
@@ -83,7 +72,6 @@ function findUnresolvedImports(base: RegistryBase, item: RegistryItem) {
   const shadcnNames = getShadcnNames(base, items);
   const problems = new Set<string>();
   const provided = new Set(INIT_FILES);
-  let hasTablecn = false;
 
   for (const file of item.files ?? []) provided.add(file.path);
 
@@ -94,12 +82,8 @@ function findUnresolvedImports(base: RegistryBase, item: RegistryItem) {
     if (seen.has(dependency)) continue;
     seen.add(dependency);
 
-    if (dependency.startsWith("@diceui/")) {
-      const name = dependency.slice("@diceui/".length);
-      if (TABLECN_ITEM.test(name)) {
-        hasTablecn = true;
-        continue;
-      }
+    if (dependency.startsWith("@ui/")) {
+      const name = dependency.slice("@ui/".length);
       const target = items.get(name);
       if (!target) {
         problems.add(`${dependency} is not a ${base} registry item`);
@@ -112,7 +96,7 @@ function findUnresolvedImports(base: RegistryBase, item: RegistryItem) {
       provided.add(`hooks/${dependency}.ts`);
     } else if (items.has(dependency)) {
       problems.add(
-        `${dependency} resolves against shadcn's registry; use @diceui/${dependency}`,
+        `${dependency} resolves against shadcn's registry; use @ui/${dependency}`,
       );
     } else if (!/^(?:@|https?:)/.test(dependency)) {
       problems.add(`${dependency} is not a shadcn or ${base} registry item`);
@@ -131,11 +115,9 @@ function findUnresolvedImports(base: RegistryBase, item: RegistryItem) {
       if (specifier === ICONS) continue;
       const local = getLocalPath(base, specifier);
       if (local === null) {
-        if (hasTablecn && TABLECN_IMPORT.test(specifier)) continue;
         problems.add(`@/${specifier} is outside the ${base} registry`);
         continue;
       }
-      if (hasTablecn && TABLECN_IMPORT.test(local)) continue;
       if (!provided.has(local)) {
         problems.add(`${local} is imported but not shipped`);
       }
@@ -158,8 +140,7 @@ function getShadcnNames(base: RegistryBase, items: Map<string, RegistryItem>) {
   const names = new Set<string>();
   for (const dir of ["ui", "hooks"]) {
     const files = readdirNames(path.join(ROOT, "registry", "bases", base, dir));
-    for (const name of files)
-      if (!items.has(name) && !TABLECN_ITEM.test(name)) names.add(name);
+    for (const name of files) if (!items.has(name)) names.add(name);
   }
   return names;
 }

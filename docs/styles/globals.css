@@ -325,17 +325,6 @@
   }
 }
 
-@utility data-table-container {
-  & table {
-    @apply my-0 rounded-none border-none;
-  }
-
-  & table td,
-  & table th {
-    @apply w-auto border-x-0 border-t-0;
-  }
-}
-
 @utility scrollbar-none {
   scrollbar-width: none;
   &::-webkit-scrollbar {

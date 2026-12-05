@@ -17,7 +17,6 @@ export const baseOptions: BaseLayoutProps = {
   nav: {
     title: (
       <>
-        <Icons.logo className="size-4" />
         <span className="font-medium in-[.uwu]:hidden in-[header]:text-[15px]">
           {SITE_NAME}
         </span>

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { getOpenApiDocument, LEGACY_STYLE_IDS } from "@/lib/openapi";
 
 const DOCS_ROOT = path.resolve(import.meta.dirname, "..");
-const INTERNAL_API_ROUTES = ["search", "uploadthing"];
+const INTERNAL_API_ROUTES = ["search"];
 
 const document = getOpenApiDocument();
 const operations = Object.entries(document.paths).flatMap(([route, item]) =>

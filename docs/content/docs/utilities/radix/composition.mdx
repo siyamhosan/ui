@@ -1,15 +1,15 @@
 ---
 title: Composition
-description: How Dice UI components compose with your own elements, components, props and refs.
+description: How UI components compose with your own elements, components, props and refs.
 links:
   doc: https://www.radix-ui.com/primitives/docs/guides/composition
 ---
 
-Dice UI's Radix components follow [Radix's composition model](https://www.radix-ui.com/primitives/docs/guides/composition). Every part renders a default element, and the `asChild` prop lets you render your own child instead while keeping the part's behavior, props and ref.
+UI's Radix components follow [Radix's composition model](https://www.radix-ui.com/primitives/docs/guides/composition). Every part renders a default element, and the `asChild` prop lets you render your own child instead while keeping the part's behavior, props and ref.
 
 ## The asChild prop
 
-With `asChild`, the part renders its only child instead of its default element. Dice UI merges its own props, such as ARIA attributes, data attributes, event handlers and the ref, into that child.
+With `asChild`, the part renders its only child instead of its default element. UI merges its own props, such as ARIA attributes, data attributes, event handlers and the ref, into that child.
 
 ```tsx
 import { Timeline, TimelineItem } from "@/components/ui/timeline";
@@ -51,7 +51,7 @@ The rendered `button` is both the tooltip trigger and the action bar item.
 
 ## Building your own parts
 
-To give your own components an `asChild` prop, use the same tools Dice UI uses. All of them come from `radix-ui`:
+To give your own components an `asChild` prop, use the same tools UI uses. All of them come from `radix-ui`:
 
 - **`Slot`** renders the child, merging the slot's props into it.
 - **`useComposedRefs`** and **`composeRefs`** from `radix-ui/internal` combine several refs.
@@ -90,14 +90,3 @@ function Card({ asChild, ref, onKeyDown, ...props }: CardProps) {
 ```
 
 `useComposedRefs` returns a stable callback ref, so use it during render. `composeRefs` is the plain function, for when you can't call a hook. Both accept callback refs and ref objects.
-
-## Migrating from compose-refs
-
-Dice UI used to ship a `compose-refs` utility (`@diceui/compose-refs`). It's deprecated, and components no longer install it. Import the same helpers from `radix-ui` instead:
-
-```tsx
-import { useComposedRefs } from "@/lib/compose-refs"; // [!code --]
-import { useComposedRefs } from "radix-ui/internal"; // [!code ++]
-```
-
-Then delete `lib/compose-refs.ts`. See the [changelog](/docs/changelog/2026-10-composition) for details.

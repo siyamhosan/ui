@@ -1,7 +1,7 @@
 import { DocsLayout } from "@/components/docs-layout";
+import { SkipNav } from "@/components/skip-nav";
 import { docsOptions } from "@/config/layout";
 import { getCachedFilteredTree } from "@/lib/base";
-import { SkipNav } from "@/registry/bases/radix/components/skip-nav";
 
 export default function Layout({ children }: LayoutProps<"/docs">) {
   const trees = {

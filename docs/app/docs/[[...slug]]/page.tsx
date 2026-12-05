@@ -14,7 +14,6 @@ import { DynamicLink } from "@/components/dynamic-link";
 import { JsonLd } from "@/components/json-ld";
 import { Mdx } from "@/components/mdx-components";
 import { getHasBothBases } from "@/lib/base";
-import { getChangelogToc } from "@/lib/changelog";
 import { getDocJsonLd } from "@/lib/json-ld";
 import { getPageImage, source } from "@/lib/source";
 
@@ -30,12 +29,9 @@ export default async function DocPage(props: PageProps<"/docs/[[...slug]]">) {
 
   const showBaseSwitcher = getHasBothBases({ url: page.url, base });
 
-  const toc =
-    page.url === "/docs/changelog" ? getChangelogToc() : page.data.toc;
-
   return (
     <DocsPage
-      toc={toc}
+      toc={page.data.toc}
       tableOfContent={{ style: "clerk" }}
       full={page.data.full}
       breadcrumb={{ enabled: false }}

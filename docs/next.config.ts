@@ -3,11 +3,8 @@ import type { NextConfig } from "next";
 import { createMDX } from "fumadocs-mdx/next";
 
 import { DEFAULT_STYLE_ID } from "./lib/constants";
-import { TABLECN_ITEMS } from "./lib/tablecn";
 
 const withMDX = createMDX();
-
-const TABLECN_ITEM = `(?:${TABLECN_ITEMS.join("|")})\\.json`;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -20,9 +17,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         hostname: "picsum.photos",
-      },
-      {
-        hostname: "9jxzamsunn.ufs.sh",
       },
     ],
   },
@@ -50,26 +44,6 @@ const nextConfig: NextConfig = {
         source: "/docs/utilities/:name((?!radix|base)[^/]+)",
         destination: "/docs/utilities/base/:name",
         permanent: false,
-      },
-      {
-        source: "/docs/changelog/2026-09-data-table",
-        destination: "/docs/changelog/2026-09-data-table-v9",
-        permanent: true,
-      },
-      {
-        source: `/r/:component(${TABLECN_ITEM})`,
-        destination: "https://tablecn.com/r/:component",
-        permanent: true,
-      },
-      {
-        source: `/r/:style(new-york|new-york-v4|default)/:component(${TABLECN_ITEM})`,
-        destination: "https://tablecn.com/r/radix-vega/:component",
-        permanent: true,
-      },
-      {
-        source: `/r/:style/:component(${TABLECN_ITEM})`,
-        destination: "https://tablecn.com/r/:style/:component",
-        permanent: true,
       },
       {
         source: "/r/styles",

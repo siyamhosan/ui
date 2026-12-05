@@ -1,16 +1,5 @@
 {
   "title": "Radix",
   "description": "Utility components and functions built on top of Radix UI primitives.",
-  "pages": [
-    "client-only",
-    "composition",
-    "direction-provider",
-    "hitbox",
-    "pending",
-    "portal",
-    "presence",
-    "skip-nav",
-    "visually-hidden",
-    "visually-hidden-input"
-  ]
+  "pages": ["composition"]
 }

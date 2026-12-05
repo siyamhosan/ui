@@ -65,17 +65,6 @@ const notFoundResponse = {
   content: jsonContent(ref("Error")),
 };
 
-const movedToTablecnResponse = {
-  description:
-    "The data table and data grid items live in the tablecn registry. `Location` points to the same item on tablecn.com.",
-  headers: {
-    Location: {
-      description: "The item's URL on tablecn.com.",
-      schema: { type: "string", format: "uri" },
-    },
-  },
-};
-
 function itemNameParameter() {
   const examples = registries[DEFAULT_BASE].items
     .filter((item) => item.type === "registry:ui")
@@ -121,8 +110,8 @@ export function getOpenApiDocument() {
     info: {
       title: `${SITE_NAME} registry`,
       version: "1.0.0",
-      summary: "Read-only shadcn/ui registry of Dice UI components.",
-      description: `${SITE_DESCRIPTION} Every endpoint is a static JSON file in the shadcn registry format, read by \`npx shadcn@latest add @diceui/<name>\`. No authentication.`,
+      summary: "Read-only shadcn/ui registry of UI components.",
+      description: `${SITE_DESCRIPTION} Every endpoint is a static JSON file in the shadcn registry format, read by \`npx shadcn@latest add @ui/<name>\`. No authentication.`,
     },
     servers: [{ url: SITE_URL }],
     externalDocs: {
@@ -171,7 +160,6 @@ export function getOpenApiDocument() {
               description: "The registry item.",
               content: jsonContent(ref("RegistryItem")),
             },
-            "308": movedToTablecnResponse,
             "404": notFoundResponse,
           },
         },
@@ -251,14 +239,13 @@ export function getOpenApiDocument() {
           tags: ["registry"],
           summary: "Get an item for the shadcn CLI",
           description:
-            "The URL the shadcn CLI requests for `@diceui/<name>`, filling `{style}` from `components.json`. Returns the same item as `getStyleRegistryItem`.",
+            "The URL the shadcn CLI requests for `@ui/<name>`, filling `{style}` from `components.json`. Returns the same item as `getStyleRegistryItem`.",
           parameters: [aliasStyle, name],
           responses: {
             "200": {
               description: "The registry item.",
               content: jsonContent(ref("RegistryItem")),
             },
-            "308": movedToTablecnResponse,
             "404": notFoundResponse,
           },
         },

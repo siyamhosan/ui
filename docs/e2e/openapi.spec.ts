@@ -41,16 +41,6 @@ test("every documented registry endpoint answers as described", async ({
       await ok.json();
     }
 
-    if (operation.responses["308"]) {
-      const url = fill(route, {
-        name: "data-table",
-        style: style?.example ?? "",
-      });
-      const moved = await request.get(url, { maxRedirects: 0 });
-      expect(moved.status(), `${operation.operationId} ${url}`).toBe(308);
-      expect(moved.headers().location).toMatch(/^https:\/\/tablecn\.com\/r\//);
-    }
-
     if (operation.responses["404"]) {
       const url = fill(route, {
         name: "does-not-exist",
@@ -68,13 +58,13 @@ test("every documented registry endpoint answers as described", async ({
 
 test("agents can find the spec", async ({ request }) => {
   const llms = await (await request.get("/llms.txt")).text();
-  expect(llms).toContain("https://diceui.com/openapi.json");
+  expect(llms).toContain("https://ui.bzr.lt/openapi.json");
 
   const catalog = await request.get("/.well-known/api-catalog");
   expect(catalog.headers()["content-type"]).toContain(
     "application/linkset+json",
   );
   expect(JSON.stringify(await catalog.json())).toContain(
-    "https://diceui.com/openapi.json",
+    "https://ui.bzr.lt/openapi.json",
   );
 });

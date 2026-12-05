@@ -10,7 +10,7 @@ import { ui } from "./ui/_registry";
 
 export const registry: Registry = {
   name: "diceui/radix",
-  homepage: "https://diceui.com",
+  homepage: "https://ui.bzr.lt",
   items: [
     ...ui,
     ...examples,

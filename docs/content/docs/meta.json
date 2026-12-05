@@ -3,7 +3,6 @@
     "introduction",
     "components/index",
     "utilities/index",
-    "...changelog",
     "---Components---",
     "...components",
     "---Utilities---",

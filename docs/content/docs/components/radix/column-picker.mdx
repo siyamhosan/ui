@@ -1,0 +1,39 @@
+---
+base: radix
+title: Column Picker
+description: A Columns menu that lets people show or hide table columns and remembers the choice in the browser.
+---
+
+<ComponentTabs name="column-picker-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/column-picker
+```
+
+## Usage
+
+```tsx
+import { ColumnPicker, useColumnVisibility } from "@/components/column-picker";
+```
+
+```tsx
+const choices = [
+  { key: "name", label: "Team", locked: true },
+  { key: "city", label: "City" },
+];
+
+const visibility = useColumnVisibility("teams-table", choices);
+
+<ColumnPicker choices={choices} visibility={visibility} />
+<MyTable columns={visibility.pick(columns)} />
+```
+
+## Choices
+
+A `locked` choice is always shown, so rows can still be told apart. A `hidden` choice starts off until the viewer turns it on. The menu has Show all and Reset to default.
+
+## Storage
+
+`useColumnVisibility` keeps the choice in `localStorage` under the key you pass, prefixed with `column-picker:`. The stored choice is read after mount, so the server and the first client render both use the defaults. A column added later starts at its default instead of hidden. If storage is blocked, the choice lasts until the page is left.

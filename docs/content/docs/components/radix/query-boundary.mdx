@@ -1,0 +1,41 @@
+---
+base: radix
+title: Query Boundary
+description: Renders loading, error, empty and loaded states for a data query, so the page only handles the loaded case.
+---
+
+<ComponentTabs name="query-boundary-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/query-boundary
+```
+
+## Usage
+
+```tsx
+import { QueryBoundary } from "@/components/query-boundary";
+```
+
+```tsx
+const query = useQuery({ queryKey: ["teams"], queryFn: fetchTeams });
+
+<QueryBoundary query={query} label="teams">
+  {(teams) => <TeamList teams={teams} />}
+</QueryBoundary>
+```
+
+## Query shape
+
+`query` is anything with `data`, `isPending`, `isError`, `error` and `refetch`, and an optional `isFetching`. A TanStack Query result fits as is.
+
+The boundary shows a skeleton while there is no data and the query is pending, an error with a retry button when it failed, and an empty state when there is nothing to show. Otherwise it calls `children` with the data.
+
+## Empty
+
+By default only an empty array is empty. Pass `isEmpty` to decide for other shapes, and `emptyState` for the title and description.
+
+## Loading
+
+`skeleton` picks the skeleton variant and `rows` the number of rows. Pass `loading` to use your own node instead.

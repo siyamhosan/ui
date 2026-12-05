@@ -1,0 +1,44 @@
+---
+base: radix
+title: Recent Activity Panel
+description: A card with tabs of recent items, each linking to its record, for an overview page or a side rail.
+---
+
+<ComponentTabs name="recent-activity-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/recent-activity-panel
+```
+
+## Usage
+
+```tsx
+import { RecentActivityPanel } from "@/components/recent-activity-panel";
+```
+
+```tsx
+<RecentActivityPanel
+  viewAllHref="/activity"
+  tabs={[
+    {
+      id: "registrations",
+      label: "Registrations",
+      items: [
+        { id: "1", label: "Orbit Gaming", actor: "Maya Okafor", href: "/teams/1", at: "2026-03-14T11:40:00Z" },
+      ],
+    },
+  ]}
+/>
+```
+
+## Tabs
+
+The tab strip only shows when there is more than one tab. Each tab has its own `loading`, `error`, `onRetry` and `empty` content, so one tab failing does not affect the others.
+
+## Items
+
+An item has a `label`, a link `href` and an ISO `at` time shown as relative time. `kind` is a short word such as "Invoice", and `actor` adds an avatar and a name.
+
+`viewAllHref` adds a "View all" link in the header. `title` defaults to "Recent activity". Pass `now` to fix the reference time, for example in tests.

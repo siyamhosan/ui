@@ -1,0 +1,55 @@
+---
+base: radix
+title: Sheet
+description: A panel that slides in from the edge of the screen, for forms and details that need more room than a dialog.
+---
+
+<ComponentTabs name="sheet-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/sheet
+```
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+```
+
+```tsx
+<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="outline">Open</Button>
+  </SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Title</SheetTitle>
+      <SheetDescription>Short description.</SheetDescription>
+    </SheetHeader>
+  </SheetContent>
+</Sheet>
+```
+
+## Side
+
+`side` on `SheetContent` is `"right"` (default), `"left"`, `"top"` or `"bottom"`.
+
+```tsx
+<SheetContent side="left">...</SheetContent>
+```
+
+## Close button
+
+Set `showCloseButton={false}` to hide the corner close button.
+

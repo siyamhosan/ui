@@ -1,0 +1,37 @@
+---
+base: radix
+title: Callout
+description: An inline notice with an icon, title, body and optional action for info, success, warning and error messages.
+---
+
+<ComponentTabs name="callout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/callout
+```
+
+## Usage
+
+```tsx
+import { Callout } from "@/components/callout";
+```
+
+```tsx
+<Callout tone="warning" title="3 teams have no roster">
+  They will be skipped when matches are generated.
+</Callout>
+```
+
+## Compact
+
+`compact` collapses the callout to one line with the action on the right. Where the text would get narrower than 16rem, the action wraps to its own line.
+
+## Dismissing
+
+`dismissible` adds a close button. The callout hides itself unless you control it with `open` and `onOpenChange`. `onDismiss` runs after it closes.
+
+## Announcements
+
+Errors and warnings use `role="alert"`. Info and success use `role="status"`.

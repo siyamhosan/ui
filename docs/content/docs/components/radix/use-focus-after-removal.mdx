@@ -1,0 +1,49 @@
+---
+base: radix
+title: Use Focus After Removal
+description: A hook that moves keyboard focus to a sensible row after a list item is removed and announces the removal.
+---
+
+<ComponentTabs name="use-focus-after-removal-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/use-focus-after-removal
+```
+
+## Usage
+
+```tsx
+import {
+  RemovalAnnouncer,
+  useFocusAfterRemoval,
+} from "@/components/use-focus-after-removal";
+```
+
+```tsx
+const { announcement, noteRemoval } = useFocusAfterRemoval({
+  listRef,
+  containerRef,
+  count: rows.length,
+});
+
+// After the removal succeeds:
+noteRemoval(index, row.name);
+
+<RemovalAnnouncer message={announcement} />;
+```
+
+When a row is removed it unmounts and focus falls to the page. This hook puts it back.
+
+## How it works
+
+Call `noteRemoval(index, name)` once the removal has resolved. When `count` drops, focus moves to the primary control of the next row, or the previous one if the last row was removed. With no rows left it goes to `containerRef`, which needs `tabIndex={-1}`.
+
+Rows are found inside `listRef` by `data-slot="action-row"`, which is what `ActionRow` renders. Use the same attribute on your own rows. The first button, link, combobox or tabbable element in the row gets focus.
+
+## Announcing
+
+`announcement` reads "Removed" plus the name, such as "Removed Harbor Foxes". Render it with `RemovalAnnouncer`, a polite live region. Removing two rows with the same name in a row would not be spoken twice, so the hook alternates a trailing space to make each one announced.
+
+The hook only uses effects, so it is safe during server rendering.

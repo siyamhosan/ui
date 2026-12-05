@@ -1,0 +1,37 @@
+---
+base: radix
+title: Textarea Field
+description: A multi-line text input with a label, validation, a character meter, auto-grow and a submit shortcut.
+---
+
+<ComponentTabs name="textarea-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/textarea-field
+```
+
+## Usage
+
+```tsx
+import { TextAreaField } from "@/components/textarea-field";
+```
+
+```tsx
+<TextAreaField label="Description" value={text} onChange={setText} />
+```
+
+`onChange` receives the string, not the event. The label, description, `error`, `required`, `optional` and `hideLabel` props work as they do on `TextField`.
+
+## Character limit
+
+`maxLength` adds a meter such as `42 / 120`. It turns to a warning near the limit and to an error past it, with the error text filled in for you. Typing past the limit is allowed, so pasted text is not cut off. Screen readers hear a message only when the state changes, not on every key.
+
+## Auto-grow
+
+`autoGrow` makes the field grow with its content up to `maxRows`, 10 by default, instead of showing a scrollbar. Without it the field can be resized by hand.
+
+## Submit shortcut
+
+`onSubmitShortcut` runs on Cmd or Ctrl and Enter, and shows the shortcut as a hint under the field.

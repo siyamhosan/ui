@@ -1,0 +1,37 @@
+---
+base: radix
+title: Scroll Area X
+description: A horizontal scroll area with faded edges and optional arrows, for tab strips and chip rows that don't fit.
+---
+
+<ComponentTabs name="scroll-area-x-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/scroll-area-x
+```
+
+## Usage
+
+```tsx
+import { ScrollAreaX } from "@/components/scroll-area-x";
+```
+
+```tsx
+<ScrollAreaX activeKey={active} arrows>
+  <div className="flex w-max gap-1">{tabs}</div>
+</ScrollAreaX>
+```
+
+## Edges
+
+The scrollbar is hidden. An edge fades when there is more to scroll in that direction.
+
+## Active item
+
+When `activeKey` changes, the area scrolls the child marked with `aria-current` or `data-active="true"` into view.
+
+## Arrows
+
+`arrows` adds pointer arrows over the faded edges. They are hidden from assistive tech. Keyboard and screen reader users reach every item through the items themselves, and focus scrolls them into view.

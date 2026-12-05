@@ -1,0 +1,50 @@
+---
+base: radix
+title: Command
+description: A searchable list of actions or items, usable inline or inside a dialog.
+---
+
+<ComponentTabs name="command-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/command
+```
+
+## Usage
+
+```tsx
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@/components/ui/command";
+```
+
+```tsx
+<Command>
+  <CommandInput placeholder="Search..." />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Go to">
+      <CommandItem>Events</CommandItem>
+      <CommandItem>Teams</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+## Command dialog
+
+<ComponentTabs name="command-dialog-demo" />
+
+`CommandDialog` shows the same list in a modal. It takes the `Dialog` props plus `title` and `description` (read by screen readers only) and `showCloseButton`. Use `commandProps` to pass props to the inner command, for example `shouldFilter={false}` when results come back already ranked.
+
+The dialog does not bind a shortcut itself. The demo opens it on `Ctrl+K` or `⌘K` with a `keydown` listener.

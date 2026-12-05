@@ -9,7 +9,7 @@ import { lib } from "./lib/_registry";
 import { ui } from "./ui/_registry";
 
 export const registry: Registry = {
-  name: "diceui/base",
+  name: "ui/base",
   homepage: "https://ui.bzr.lt",
   items: [
     ...ui,

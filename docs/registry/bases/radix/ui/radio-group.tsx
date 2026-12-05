@@ -1,8 +1,11 @@
 "use client";
 
-import { cn } from "cn";
+import type * as React from "react";
+
+import { CircleIcon } from "lucide-react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
-import * as React from "react";
+
+import { cn } from "@/registry/bases/radix/lib/utils";
 
 function RadioGroup({
   className,
@@ -11,7 +14,7 @@ function RadioGroup({
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
-      className={cn("cn-radio-group w-full", className)}
+      className={cn("grid gap-3", className)}
       {...props}
     />
   );
@@ -25,16 +28,16 @@ function RadioGroupItem({
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "cn-radio-group-item group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
+        "relative aspect-square size-4 shrink-0 rounded-full border border-control-border bg-surface text-primary shadow-[var(--depth-field)] outline-hidden transition-[color,box-shadow] after:absolute after:-inset-1.5 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-surface-sunken dark:aria-invalid:ring-destructive/40",
         className,
       )}
       {...props}
     >
       <RadioGroupPrimitive.Indicator
         data-slot="radio-group-indicator"
-        className="cn-radio-group-indicator"
+        className="relative flex items-center justify-center"
       >
-        <span className="cn-radio-group-indicator-icon" />
+        <CircleIcon className="absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 fill-primary" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
   );

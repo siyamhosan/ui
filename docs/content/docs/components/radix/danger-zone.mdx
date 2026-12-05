@@ -1,0 +1,42 @@
+---
+base: radix
+title: Danger Zone
+description: A section of destructive actions, each with an explanation and a confirmation dialog.
+---
+
+<ComponentTabs name="danger-zone-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/danger-zone
+```
+
+## Usage
+
+```tsx
+import { DangerZone } from "@/components/danger-zone";
+```
+
+```tsx
+<DangerZone
+  actions={[
+    {
+      id: "delete",
+      title: "Delete project",
+      description: "Permanently removes its files, settings and history.",
+      label: "Delete project",
+      confirm: { title: "Delete Website?", confirmLabel: "Delete forever" },
+      onConfirm: deleteProject,
+    },
+  ]}
+/>
+```
+
+Each action's button opens a destructive confirm dialog. `confirm` takes the dialog's props, such as `title`, `description`, `confirmLabel`, `confirmPhrase` and `impact`. Set `confirmPhrase` to make people type a phrase before they can confirm.
+
+## Blocked actions
+
+Set `disabledReason` on an action to turn its button off. The reason is printed under the description and in a tooltip, and the button stays focusable.
+
+The section `title` defaults to "Danger zone". Its `description` is optional.

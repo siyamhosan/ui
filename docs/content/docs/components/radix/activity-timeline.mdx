@@ -1,0 +1,50 @@
+---
+base: radix
+title: Activity Timeline
+description: An audit-log timeline that groups events by day, with loading, error and empty states built in.
+---
+
+<ComponentTabs name="activity-timeline-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/activity-timeline
+```
+
+## Usage
+
+```tsx
+import { ActivityTimeline } from "@/components/activity-timeline";
+```
+
+```tsx
+<ActivityTimeline
+  events={[
+    {
+      id: "1",
+      at: "2026-06-10T14:20:00Z",
+      actor: "Alex",
+      action: "approved",
+      target: "Harbor Foxes",
+      tone: "success",
+    },
+  ]}
+/>
+```
+
+## Events
+
+Only `id` and `action` are required. An event without a usable `at` goes in an undated group, named by `undatedLabel`. `media` adds a thumbnail or file chip under the text. `tone` shows as a dot, and the action text still carries the meaning.
+
+## Order and time zone
+
+`sort="newest"` (the default) sorts and groups by day. `sort="none"` keeps the order you pass. `timeZone` takes an IANA zone or `"browser"`. Pass `now` to fix the reference date used for Today and Yesterday.
+
+## Highlighting an event
+
+`highlightId` marks one event with `highlightLabel` and a warning-toned dot, and scrolls it to the centre of its nearest scroll container the first time it renders, leaving the page where it is. With no scroll container around it, the page scrolls instead.
+
+## States
+
+`loading`, `error` with `onRetry`, and `empty` are handled for you.

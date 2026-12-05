@@ -1,0 +1,31 @@
+---
+base: radix
+title: Qr Code
+description: A QR code drawn as an inline SVG, for check-in links and authenticator setup.
+---
+
+<ComponentTabs name="qr-code-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/qr-code
+```
+
+## Usage
+
+```tsx
+import { QrCode } from "@/components/qr-code";
+```
+
+```tsx
+<QrCode value="https://events.example.com/check-in" label="Check-in link" />
+```
+
+## Label
+
+`label` is required. It is the accessible name of the image, so say what the code opens.
+
+## Rendering
+
+The code is generated in JavaScript, with no network request, at error correction level M. It is drawn as one SVG path on a white background with a quiet zone, in both themes, so scanners can read it. It is `size-44` by default. Pass a `className` to change the size.

@@ -1,0 +1,60 @@
+---
+base: radix
+title: Preview Apply Panel
+description: A configure, preview, then apply flow for a bulk change that must be looked at before it is committed.
+---
+
+<ComponentTabs name="preview-apply-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/preview-apply-panel
+```
+
+## Usage
+
+```tsx
+import { PreviewApplyPanel } from "@/components/preview-apply-panel";
+```
+
+```tsx
+<PreviewApplyPanel
+  title="Import teams"
+  controls={<TextField label="Source file" value={source} onChange={setSource} />}
+  state={state}
+  summary={[{ label: "New teams", value: 18 }]}
+  preview={<PreviewTable />}
+  onPreview={runPreview}
+  onApply={runApply}
+/>
+```
+
+## State
+
+You drive `state`: `idle`, `previewing`, `previewed`, `running`, `applying`, `applied` or `failed`. The panel never changes it. Apply is only possible from a fresh preview that has changes, and it always asks first.
+
+`onApply` may return a message for the success screen. Throw to show the failure screen.
+
+## Changes
+
+`summary` is a row of tiles. The preview counts as having changes when a numeric value is above zero, or when the summary has no numbers. Pass `hasChanges` to override that. With no changes, the panel shows "Nothing to change".
+
+## Server jobs
+
+Use `running` for a server-side dry run, and pass `progress` as `{ done, total }`. `progressText` replaces the line under the bar, and `statusBadge` sits beside the title.
+
+## Audit reason
+
+Pass `reason` to ask for an audit reason before applying. It is passed to `onApply`.
+
+```tsx
+<PreviewApplyPanel
+  reason={{ required: true, minLength: 5, label: "Reason for import" }}
+  onApply={(reason) => apply(reason)}
+/>
+```
+
+## Other props
+
+`resettable` allows previewing again after the change was applied. `secondaryActions` adds footer buttons such as a download. Use `ChangePlanReview` instead when the plan is grouped by outcome.

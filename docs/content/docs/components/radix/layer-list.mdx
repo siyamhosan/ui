@@ -1,0 +1,48 @@
+---
+base: radix
+title: Layer List
+description: A front-to-back list of editor layers with select, show and hide, lock, rename and reorder.
+---
+
+<ComponentTabs name="layer-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/layer-list
+```
+
+## Usage
+
+```tsx
+import { LayerList, type Layer } from "@/components/layer-list";
+```
+
+```tsx
+<LayerList
+  layers={layers}
+  selectedId={selectedId}
+  onSelect={setSelectedId}
+  onReorder={(ids) => setOrder(ids)}
+/>
+```
+
+## Controlled
+
+The list holds no state. Every change goes out through a callback: `onSelect`, `onToggleHidden`, `onToggleLock`, `onRename`, `onReorder` and `onDelete`. The first layer is the front-most. `onReorder` receives the full new order of ids.
+
+## Keyboard
+
+Arrow keys move the selection. `F2` or a double click renames, and Delete or Backspace calls `onDelete`. `Alt` with Up or Down reorders, and the selected row also shows move buttons. Reordering glides with a short animation.
+
+## Dragging
+
+`draggable` adds a grip handle for pointer drag, with a drop line, one reorder on release and Escape to cancel. The buttons and keys stay the main way to reorder. `moveLabels` sets the words on the move buttons.
+
+## Announcements
+
+`onAnnounce` receives one sentence per move, such as "Standings moved to position 3 of 9.", for the page's status region.
+
+## Layer details
+
+A `Layer` may carry an `icon`, `hidden`, `locked`, a quiet `description` line and trailing `chips`. `loading`, `error` with `onRetry` and `emptyState` are handled for you.

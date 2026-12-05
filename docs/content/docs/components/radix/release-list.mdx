@@ -1,0 +1,37 @@
+---
+base: radix
+title: Release List
+description: A list of releases with the current one marked, expandable notes, checksums and download links.
+---
+
+<ComponentTabs name="release-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/release-list
+```
+
+## Usage
+
+```tsx
+import { ReleaseList } from "@/components/release-list";
+```
+
+```tsx
+<ReleaseList releases={releases} currentVersion="2.4.0" />
+```
+
+## Order and markers
+
+Releases are sorted newest first by version, with pending ones on top. `currentVersion` is marked "Current". Pending releases show "In progress" and no links.
+
+## Rows
+
+A row with notes expands to show its description and changes. A release without items reads "No notes". Each row shows counts per change type.
+
+A release can also carry `downloadHref`, `changelogHref`, `sizeLabel`, a `checksum` and a `dateZone`. The checksum is shortened with a copy button. Items use the same shape as `ReleaseFeed`.
+
+## States
+
+`loading`, `error` and `onRetry` are handled. Use `ReleaseFeed` instead for a changelog people read through.

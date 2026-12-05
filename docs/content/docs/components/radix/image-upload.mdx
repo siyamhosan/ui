@@ -1,0 +1,43 @@
+---
+base: radix
+title: Image Upload
+description: A single-image picker with a preview, type and size checks, and replace and remove actions.
+---
+
+<ComponentTabs name="image-upload-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/image-upload
+```
+
+## Usage
+
+```tsx
+import { ImageUpload } from "@/components/image-upload";
+```
+
+```tsx
+<ImageUpload label="Team logo" file={file} onChange={setFile} maxBytes={2_000_000} />
+```
+
+## Behaviour
+
+Empty, it shows a dropzone. With an image it shows a thumbnail on a checkerboard so transparency is visible, plus the name, size and pixel dimensions, with Replace and Remove buttons.
+
+The parent owns the file and the upload. A file of the wrong type or over `maxBytes` is refused and the reason is shown. `accept` defaults to PNG, JPEG and WebP.
+
+## Upload state
+
+Pass `progress` (0 to 100) while sending to show a bar and lock the controls. Use `error` for a failed upload and `status` for a line such as "Saved".
+
+## Stored images
+
+`src` shows an image that is already stored, until a new file replaces it. A stored image shows Remove only when you pass `onRemove`, because some APIs cannot delete. A freshly picked file can always be cleared.
+
+## Options
+
+`shape="circle"` frames the preview as a circle for avatars. `removeLabel` and `replaceLabel` rename the buttons. `pasteScope` controls where a pasted image is accepted: the focused target, the whole form or the window. `hideLabel` keeps the label for screen readers only.
+
+Pair it with Image Crop Dialog to crop before upload.

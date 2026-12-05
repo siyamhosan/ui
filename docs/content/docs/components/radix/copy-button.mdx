@@ -1,0 +1,41 @@
+---
+base: radix
+title: Copy Button
+description: A button that copies text to the clipboard and confirms it.
+---
+
+<ComponentTabs name="copy-button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/copy-button
+```
+
+## Usage
+
+```tsx
+import { CopyButton, useCopyToClipboard } from "@/components/copy-button";
+```
+
+```tsx
+<CopyButton value="tm_8f2a91c4" label="Copy team id" />
+```
+
+## Variants
+
+`icon` is a bare icon button. `inline` shows `display ?? value` in a mono well, and the whole well copies. `text` is an outline button with a visible label.
+
+## Resolving the value late
+
+Use `getValue` to resolve the text on click, for example a fresh invite link. A rejection shows "Copy failed".
+
+```tsx
+<CopyButton
+  variant="text"
+  label="Copy signed URL"
+  getValue={async () => (await createSignedUrl()).href}
+/>
+```
+
+`useCopyToClipboard` returns `copy`, `fail`, `status` and the `copied` and `failed` flags, for a custom control. `resetMs` sets how long the confirmation stays, 1600 ms by default.

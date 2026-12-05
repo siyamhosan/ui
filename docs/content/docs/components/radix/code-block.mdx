@@ -1,0 +1,27 @@
+---
+base: radix
+title: Code Block
+description: A copyable snippet of code, such as a curl command, an env file or JSON.
+---
+
+<ComponentTabs name="code-block-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/code-block
+```
+
+## Usage
+
+```tsx
+import { CodeBlock } from "@/components/code-block";
+```
+
+```tsx
+<CodeBlock label="Create an event" code={code} />
+```
+
+## Wrapping
+
+Long lines scroll sideways by default. Set `wrap` to wrap them, which suits logs and prose-like guides. The copy button copies the exact source text.

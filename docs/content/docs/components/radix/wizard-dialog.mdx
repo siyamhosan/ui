@@ -1,0 +1,51 @@
+---
+base: radix
+title: Wizard Dialog
+description: A multi-step dialog with a step rail, validation that blocks Next, Back without losing input and a result screen at the end.
+---
+
+<ComponentTabs name="wizard-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/wizard-dialog
+```
+
+## Usage
+
+```tsx
+import { WizardDialog } from "@/components/wizard-dialog";
+```
+
+```tsx
+<WizardDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Create event"
+  steps={steps}
+  onFinish={createEvent}
+/>
+```
+
+## Steps
+
+Each step has an `id`, a `title`, an optional `description` and its `content`. The dialog does not hold your values. Keep them in the parent, so Back never loses input.
+
+## Validation
+
+`validate()` returns an error message to block leaving the step, or `null` when it is valid. It may be async. The message shows in a banner, and Next stays on the step.
+
+On the last step, Finish checks every step again and goes back to the first one that fails, with its message in the banner.
+
+## Finishing
+
+`onFinish` runs after the last step validates. When it rejects, an error screen shows the message with Try again and Close, worded by `errorTitle` and `retryLabel`. When it resolves, a result screen shows. Word it with `success`, `successTitle` and `successDescription`, or pass `success={false}` to close at once.
+
+`onSuccessClose` runs when the result screen is dismissed.
+
+## Leaving
+
+Enter advances a step. Steps already reached can be opened again from the rail. Closing the dialog asks before discarding once the user has moved past the first step. Set `dirty` to control that yourself.
+
+`finishLabel`, `nextLabel`, `backLabel` and `cancelLabel` change the button words.

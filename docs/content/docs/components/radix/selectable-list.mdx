@@ -1,0 +1,44 @@
+---
+base: radix
+title: Selectable List
+description: A compact list where one item is active and drives a detail pane, with local search and the loading, empty and error states.
+---
+
+<ComponentTabs name="selectable-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/selectable-list
+```
+
+## Usage
+
+```tsx
+import { SelectableList } from "@/components/selectable-list";
+```
+
+```tsx
+<SelectableList
+  label="teams"
+  items={teams}
+  getId={(team) => team.id}
+  getRow={(team) => ({ title: team.name, subtitle: team.owner })}
+  activeId={activeId}
+  onActiveChange={setActiveId}
+/>
+```
+
+## Active item
+
+`activeId` is the item shown in the detail pane, and `onActiveChange` runs on click or Enter. With `followFocus`, the arrow keys activate items as focus moves, like an email client.
+
+## Search
+
+Pass `searchText` to add a search box that matches that text per item. A search with no match shows a no results state with a clear button.
+
+## States
+
+`loading` shows row skeletons, `error` replaces the rows with an error and a retry from `onRetry`, and `emptyTitle` and `emptyDescription` set the empty state. `maxHeight` scrolls the list inside and keeps the search box in place.
+
+`label` names the list and is the noun in the empty states. Pair it with [Split Pane](/docs/components/radix/split-pane) for a master and detail layout.

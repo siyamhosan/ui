@@ -1,0 +1,37 @@
+---
+base: radix
+title: JSON Field
+description: A monospace JSON editor that shows parse errors with line and column, and can format or minify the text.
+---
+
+<ComponentTabs name="json-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/json-field
+```
+
+## Usage
+
+```tsx
+import { JsonField } from "@/components/json-field";
+```
+
+```tsx
+<JsonField label="Payload" value={payload} onChange={setPayload} />
+```
+
+## Validation
+
+The field parses as you type. An error with its line and column shows once there is text, and a status line reads Valid JSON, Invalid JSON or Empty. Blank text is valid unless `required` is set. A server `error` replaces the local parse error.
+
+The value is a string. Parse it yourself on submit, or use `checkJson` from the logic file.
+
+## Format and minify
+
+Format re-indents with two spaces and Minify removes whitespace. Both keep every token as written, so large integers and duplicate keys are not changed. They are hidden when `readOnly` is set.
+
+## Props
+
+It takes the shared field props: `label`, `hideLabel`, `description`, `help`, `required`, `optional`, `hint`, `disabled` and `orientation`. `rows` sets the initial height, 8 by default.

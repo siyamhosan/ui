@@ -1,0 +1,52 @@
+---
+base: radix
+title: Trend Chart
+description: Daily values as smooth lines with gridlines, reference levels and a tooltip, with a table for screen readers.
+---
+
+<ComponentTabs name="trend-chart-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/trend-chart
+```
+
+## Usage
+
+```tsx
+import { TrendChart } from "@/components/trend-chart";
+```
+
+```tsx
+<TrendChart
+  caption="Registrations by day"
+  series={[{ key: "registered", label: "Registered", tone: "success" }]}
+  points={[
+    { label: "Mon 3 Nov", short: "3 Nov", values: { registered: 4 } },
+    { label: "Tue 4 Nov", short: "4 Nov", values: { registered: 6 } },
+  ]}
+/>
+```
+
+## Data
+
+`series` lists the lines, each with a `key`, `label` and `tone`. `points` lists the days, oldest first. A point's `values` maps series keys to numbers. `label` is the full day, read by screen readers and shown in the tooltip, and `short` is the axis text. A missing or null value is a day with no value, and the line joins its neighbours.
+
+`area` adds a soft fill under a line, and `total` shows a figure beside the label in the legend.
+
+## Reference lines
+
+`references` draws dashed lines at levels that matter, such as a limit. The axis always reaches them.
+
+## Axis and format
+
+Counts step by whole numbers. Pass `whole={false}` for rates. `format` sets the value text on the axis and in the tooltip, and `maxLabels` limits the day labels.
+
+## Size
+
+`height` is the plot height in pixels, 200 by default. A smaller value fits a card. The chart fills the width of its container.
+
+## Accessibility
+
+The drawing is hidden from screen readers. They get the same numbers as a table, with `caption` as its caption.

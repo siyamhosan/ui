@@ -1,0 +1,36 @@
+---
+base: radix
+title: Route Error
+description: The body of a Next.js error.tsx file, with a plain message, a reference code and Try again and Reload buttons.
+---
+
+<ComponentTabs name="route-error-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/route-error
+```
+
+## Usage
+
+```tsx
+import { RouteError } from "@/components/route-error";
+```
+
+```tsx
+"use client";
+
+import { RouteError } from "@/components/route-error";
+
+export default function Error(props: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  return <RouteError {...props} />;
+}
+```
+
+## Behaviour
+
+It logs the error to the console and shows the `digest` as a reference when there is one. Try again calls `reset`, and Reload reloads the page.

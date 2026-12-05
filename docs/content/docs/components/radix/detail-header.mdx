@@ -1,0 +1,48 @@
+---
+base: radix
+title: Detail Header
+description: The top of a single-record page, with a back link, title, status, meta, actions and tabs.
+---
+
+<ComponentTabs name="detail-header-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/detail-header
+```
+
+## Usage
+
+```tsx
+import { DetailHeader } from "@/components/detail-header";
+```
+
+```tsx
+<DetailHeader
+  back={{ label: "Projects", href: "/projects" }}
+  title="Website relaunch"
+  status={<StatusBadge tone="success" label="Active" />}
+  primaryAction={<Button>Share</Button>}
+/>
+```
+
+Every part is optional except `title`. Title and actions wrap instead of overlapping on narrow screens.
+
+## Actions
+
+Use one `primaryAction` for the main button. Everything else goes in `actions`, an overflow menu that takes the same items as the action menu. Destructive items are grouped last, and an item with a `disabledReason` shows why it's off. `actionsLabel` names the menu button for screen readers.
+
+## Meta and tabs
+
+`meta` is a row of small facts, each with an optional icon. `tabs` renders a tabs list flush under the header.
+
+## Compact
+
+`density="compact"` puts the back link, title, status and subtitle on one thin row. Use it for a record whose page is a working screen, such as a support queue. Tabs and meta stay below it, and the avatar is left out.
+
+<ComponentTabs name="detail-header-compact-demo" />
+
+## Loading
+
+`loading` swaps the title and subtitle for skeletons, sets `aria-busy` and disables the menu.

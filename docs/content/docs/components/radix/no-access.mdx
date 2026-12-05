@@ -1,0 +1,40 @@
+---
+base: radix
+title: No Access
+description: A "you can't see this" state that says what is needed and who can grant it, plus a gate that swaps it in.
+---
+
+<ComponentTabs name="no-access-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/no-access
+```
+
+## Usage
+
+```tsx
+import { NoAccess, PermissionGate } from "@/components/no-access";
+```
+
+```tsx
+<PermissionGate
+  allowed={canViewBilling}
+  title="Billing is restricted"
+  requires="Organization owner"
+  contact="an owner"
+>
+  <BillingDetails />
+</PermissionGate>
+```
+
+## No access
+
+`NoAccess` renders a forbidden status page in place of the content. `requires` names the permission or role needed, and `contact` names who can grant it. Together they build the description, such as "This needs Organization owner access. Ask an owner to grant it." `actions` adds a button such as Request access. `size="sm"` fits inside cards and dialogs.
+
+## Permission gate
+
+`PermissionGate` renders its children when `allowed` is true. Otherwise it renders `fallback`. Without a `fallback`, it renders a `NoAccess` built from its other props (`title`, `requires`, `contact` and `size`). It does not take `actions`, so pass a `NoAccess` as `fallback` when you need a button.
+
+It only hides UI. The API must still enforce the permission.

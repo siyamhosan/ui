@@ -1,6 +1,6 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Figtree, Geist_Mono } from "next/font/google";
 
-export const fontSans = Geist({
+export const fontSans = Figtree({
   subsets: ["latin"],
   variable: "--font-sans",
 });

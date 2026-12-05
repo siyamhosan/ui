@@ -1,0 +1,49 @@
+---
+base: radix
+title: Disabled Reason
+description: Wrappers that tell people why a control is off, with a tooltip and the same text for screen readers.
+---
+
+<ComponentTabs name="disabled-reason-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/disabled-reason
+```
+
+## Usage
+
+```tsx
+import { DisabledReason, ReasonButton } from "@/components/disabled-reason";
+```
+
+```tsx
+<ReasonButton reason="Add at least one page to publish.">
+  Publish site
+</ReasonButton>
+```
+
+Show a disabled control with a reason instead of hiding it.
+
+## Reason button
+
+`ReasonButton` is a button that stays focusable while a `reason` is set. It looks off and blocks clicks, and the reason shows on hover and on keyboard focus. Without a reason it's a plain button, so `disabled` can still cover other causes such as a pending request.
+
+`kbd` adds a shortcut chip to the label and sets `aria-keyshortcuts`. Bind the key yourself.
+
+The reason can also be a list of blockers. When one has a `focusId`, clicking the button jumps to that field.
+
+## Wrapping any control
+
+`DisabledReason` wraps a control you already have. The wrapped control must still set its own `disabled`.
+
+```tsx
+<DisabledReason reason="Only owners can delete a project.">
+  <Button disabled>Delete</Button>
+</DisabledReason>
+```
+
+## Reason already on the page
+
+Set `shown` when the reason is printed next to the control. The tooltip stays, but the screen-reader copy is dropped so it isn't read twice. Link the printed text with `aria-describedby`.

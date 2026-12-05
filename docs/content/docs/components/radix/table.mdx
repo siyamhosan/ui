@@ -1,0 +1,52 @@
+---
+base: radix
+title: Table
+description: A table for rows of data, with header, footer and caption parts.
+---
+
+<ComponentTabs name="table-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/table
+```
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+```
+
+```tsx
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Event</TableHead>
+      <TableHead>Venue</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>Spring Summit</TableCell>
+      <TableCell>Harbour Hall</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+## Sticky header
+
+`sticky` on `TableHeader` pins the header under the element sized by `--header-h` while the page scrolls. The table wrapper scrolls horizontally, which clips a sticky header, so change it with `containerClassName` (for example `overflow-visible`).
+
+## Selected rows
+
+Set `data-state="selected"` on `TableRow` to highlight it.
+

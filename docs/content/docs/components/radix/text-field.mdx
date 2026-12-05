@@ -1,0 +1,46 @@
+---
+base: radix
+title: Text Field
+description: A single-line text input with a label, description, validation and addons for icons, clearing, copying and password reveal.
+---
+
+<ComponentTabs name="text-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/text-field
+```
+
+## Usage
+
+```tsx
+import { TextField } from "@/components/text-field";
+```
+
+```tsx
+<TextField label="Event name" value={name} onChange={setName} />
+```
+
+`onChange` receives the string, not the event. Other input props such as `type`, `placeholder` and `autoComplete` pass through to the `input`.
+
+## Label and help
+
+`label` is required. `hideLabel` keeps it for screen readers only, for filter bars. `description` sits under the input, `help` adds a tooltip next to the label, `required` and `optional` mark it, and `hint` puts something on the right of the label row. `orientation="horizontal"` makes a settings row.
+
+## Validation
+
+`error` shows a message and marks the input invalid. `valid` adds a green edge and a check, and `loading` shows a spinner while an async check runs.
+
+## Addons
+
+`prefix` and `suffix` add muted text beside the input, such as `https://` or `.example.com`. `leading` puts an icon inside the input.
+
+| Prop | Adds |
+| --- | --- |
+| `clearable` | An X while there is text |
+| `copyable` | A copy button, for ids, tokens and urls |
+| `kbd` | A keyboard hint such as `/` while empty |
+| `mono` | Monospace text for ids and codes |
+
+A `type="password"` field gets a show and hide button.

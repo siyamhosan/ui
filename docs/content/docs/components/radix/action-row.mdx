@@ -1,0 +1,48 @@
+---
+base: radix
+title: Action Row
+description: A list row whose controls are always visible, for members, invitations and similar records.
+---
+
+<ComponentTabs name="action-row-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/action-row
+```
+
+## Usage
+
+```tsx
+import {
+  ActionRow,
+  ActionRowLine,
+  ActionRowList,
+  ActionRowSkeleton,
+} from "@/components/action-row";
+```
+
+```tsx
+<ActionRowList>
+  <ActionRow
+    title="Amina Rahman"
+    badges={<Badge>Owner</Badge>}
+    trailing={<Button size="sm" variant="outline">Revoke</Button>}
+  >
+    <ActionRowLine>amina@example.com</ActionRowLine>
+  </ActionRow>
+</ActionRowList>
+```
+
+## Slots
+
+`leading` sits before the text, `badges` after the title, and `trailing` holds the controls. The controls wrap under the text on narrow widths.
+
+## Pending
+
+`pending` dims the row and sets `aria-busy`. Use it while a change to that row is in flight.
+
+## Loading
+
+`ActionRowSkeleton` has the same shape as a row. Render a few while the list loads.

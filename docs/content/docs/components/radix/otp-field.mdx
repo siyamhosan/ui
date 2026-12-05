@@ -1,0 +1,38 @@
+---
+base: radix
+title: Otp Field
+description: A one-time code input drawn as one box per digit, for authenticator and SMS codes.
+---
+
+<ComponentTabs name="otp-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/otp-field
+```
+
+## Usage
+
+```tsx
+import { OtpField } from "@/components/otp-field";
+```
+
+```tsx
+<OtpField
+  label="Verification code"
+  value={code}
+  onChange={setCode}
+  onComplete={(code) => verify(code)}
+/>
+```
+
+## How it works
+
+One real input lies over the boxes, so paste, autofill, undo and screen readers behave as on a plain field. Only digits are kept, so pasting `123 456` or `123-456` fills every box.
+
+## Length
+
+`length` sets the number of digits and defaults to 6. The boxes are split into two halves. `onComplete` runs once the last digit is typed or pasted.
+
+The field takes the same label, description, error, `required` and `disabled` props as the other form fields.

@@ -1,0 +1,29 @@
+---
+base: radix
+title: Collapse
+description: An animated show and hide for a block of content, for disclosures and expanding panels.
+---
+
+<ComponentTabs name="collapse-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/collapse
+```
+
+## Usage
+
+```tsx
+import { Collapse } from "@/components/collapse";
+```
+
+```tsx
+<Collapse open={open}>
+  <p>Hidden until open.</p>
+</Collapse>
+```
+
+## Behaviour
+
+Height eases through a grid-rows transition, so nothing is measured. Closed content is `inert` and invisible, so it can't take focus or be read. Under reduced motion it opens and closes without a transition.

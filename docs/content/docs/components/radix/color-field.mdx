@@ -1,0 +1,42 @@
+---
+base: radix
+title: Color Field
+description: A colour input with a native picker, a hex field, preset swatches and an optional opacity.
+---
+
+<ComponentTabs name="color-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/color-field
+```
+
+## Usage
+
+```tsx
+import { ColorField } from "@/components/color-field";
+```
+
+```tsx
+<ColorField label="Brand colour" value={color} onChange={setColor} />
+```
+
+## Presets and opacity
+
+Pass `presets` for quick-pick swatches. Give both `opacity` (0 to 100) and `onOpacityChange` to show the opacity field.
+
+```tsx
+<ColorField
+  label="Brand colour"
+  value={color}
+  onChange={setColor}
+  presets={["#2563eb", "#16a34a", "#dc2626"]}
+  opacity={opacity}
+  onOpacityChange={setOpacity}
+/>
+```
+
+## Hex input
+
+`value` is always a lowercase `#rrggbb`. A full hex commits as it is typed. Shorthand like `#abc` commits on Enter or blur. An invalid draft shows an error and is restored on blur. The label is read by screen readers only unless `showLabel` is set.

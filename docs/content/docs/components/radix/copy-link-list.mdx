@@ -1,0 +1,46 @@
+---
+base: radix
+title: Copy Link List
+description: A list of labelled URLs that people copy or open, for feeds, share links and webhook endpoints.
+---
+
+<ComponentTabs name="copy-link-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/copy-link-list
+```
+
+## Usage
+
+```tsx
+import { CopyLinkList } from "@/components/copy-link-list";
+```
+
+```tsx
+<CopyLinkList
+  label="feed links"
+  links={[
+    { id: "program", label: "Program feed", url: "https://live.example.com/feeds/program" },
+  ]}
+/>
+```
+
+Each row shows the label, a truncated URL, a Copy button and an Open link. The full URL appears in a tooltip when it's clipped.
+
+## Rows without a link
+
+Give a row `url: null` or a `disabledReason` and Copy and Open turn off. The reason is shown in place of the URL. `noOpen` hides the Open link for URLs that aren't pages.
+
+## Secret links
+
+A link that works like a password can be marked `secret`. It shows as a row of dots until someone presses Show, and the page holds no text or address for it while it's hidden. Copy still works while it's hidden. `density="compact"` puts the label and description on one line.
+
+<ComponentTabs name="copy-link-list-secret-demo" />
+
+A `control` on a link renders under its label, for example a team picker that decides which URL is shown.
+
+## States
+
+`loading`, `error` with `onRetry`, and `emptyState` are passed to the list's view state, so a list that fetches its links needs no extra wrapper.

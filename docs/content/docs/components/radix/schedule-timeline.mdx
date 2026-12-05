@@ -1,0 +1,52 @@
+---
+base: radix
+title: Schedule Timeline
+description: A time axis with bars across one or more lanes, such as stages or pitches, with a now line and overlap warnings.
+---
+
+<ComponentTabs name="schedule-timeline-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/schedule-timeline
+```
+
+## Usage
+
+```tsx
+import { ScheduleTimeline } from "@/components/schedule-timeline";
+```
+
+```tsx
+<ScheduleTimeline
+  lanes={[{ id: "main", label: "Main stage", items }]}
+  windowStart="2026-11-02T06:00:00Z"
+  windowEnd="2026-11-02T16:00:00Z"
+  timezone="UTC"
+/>
+```
+
+## Lanes
+
+Each lane has a `label` and its `items`. Overlapping bars stack inside their lane. Bars clipped by the window lose their rounded edge. Long headings wrap, and a short `label` with a `fullLabel` gives the full name on hover and to screen readers. `hideLaneLabels` hides the headings.
+
+## Overlaps
+
+Two staggered items are normal and show nothing. Items running at once in a lane count as an overlap from `overlapAt` (default 3). The bars get a warning icon and a dashed edge, and the lane gets a line such as "3 matches run at the same time". `itemNoun` names the items in that line.
+
+## Several days
+
+Pass `days` to put days side by side, one column per day with its own axis. A bar sits in the column its start falls in, or in the column whose `key` matches its `column`.
+
+## Time of day
+
+`axis="time-of-day"` puts every lane on one clock axis whatever the date. Empty stretches over 30 minutes are cut out.
+
+## Groups
+
+Lane `groups` add heading columns, such as a phase and then a day, that span the lanes under them. List them outermost first.
+
+## Bars
+
+Every bar is focusable and shows a tooltip with the full title, time range, duration, lane and what it overlaps. `onSelect` makes bars buttons. `label` names the whole schedule, and `emptyLabel` shows in a lane without items.

@@ -1,0 +1,39 @@
+---
+base: radix
+title: Section Card
+description: A titled card with a header for actions, a body, an optional footer and an error tone.
+---
+
+<ComponentTabs name="section-card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/section-card
+```
+
+## Usage
+
+```tsx
+import { SectionCard } from "@/components/section-card";
+```
+
+```tsx
+<SectionCard title="Billing contact" description="Receives invoices.">
+  billing@example.com
+</SectionCard>
+```
+
+## Body
+
+The body has no padding, so lists and tables can sit flush. Set `bodyClassName`, for example `p-4`, for other content. `flush` makes content edge to edge: lists inside lose their border, radius and shadow.
+
+## Header and footer
+
+`icon` and `description` extend the title. `actions` sit at the top right. `footer` adds a bar under the body.
+
+## Tone
+
+`tone="error"` gives the card a destructive border and title, for danger zones.
+
+The card is a labelled region. The heading gets a generated id, or pass `titleId` if you need to reference it.

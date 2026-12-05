@@ -1,0 +1,48 @@
+---
+base: radix
+title: Image Lightbox
+description: A large dialog viewer for a list of images with zoom, pan, a filmstrip and a details column.
+---
+
+<ComponentTabs name="image-lightbox-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/image-lightbox
+```
+
+## Usage
+
+```tsx
+import {
+  ImageLightbox,
+  useImageLightbox,
+} from "@/components/image-lightbox";
+import { imageItems } from "@/components/evidence-viewer-logic";
+```
+
+```tsx
+const lightbox = useImageLightbox();
+
+<Button onClick={(e) => lightbox.show(imageItems(urls), 0, e.currentTarget)}>
+  View photos
+</Button>
+<ImageLightbox {...lightbox.props} />
+```
+
+## Controls
+
+The plus, minus, `0` and `1` keys zoom, fit and show the actual size. The mouse wheel and pinch zoom, and dragging pans. The arrow keys and the filmstrip switch files.
+
+## Items
+
+`imageItems` builds items from plain URLs or `{ src, name, alt }` objects. For richer items, pass `EvidenceItem` objects with `name`, `caption`, `meta`, `text`, `uploadedBy` and `uploadedAt`. The `caption` shows under the name. Items with `meta`, `text`, `uploadedBy` or `uploadedAt` get a details panel, beside the image on wide screens and below it on narrow ones. An item's `kind` can also be `pdf` or `link`.
+
+For signed URLs, set `resolveSrc` on an item. The viewer shows a loading state while it runs and a Retry button if it fails.
+
+## Controlled use
+
+`ImageLightbox` is controlled through `items`, `index`, `open`, `onIndexChange` and `onOpenChange`. `useImageLightbox` wraps that state: `show(items, index, from)` opens it, `close()` closes it, and `props` spreads onto the component. Focus returns to `returnFocus` (or the `from` element) on close.
+
+`openOriginal` adds an "Open original" link that opens the image in a new tab. Browsers block opening `data:` URLs in a tab, so the link is hidden for those, and a `link` item with a `data:` URL gets a Download button instead.

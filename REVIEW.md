@@ -1,6 +1,6 @@
 # Review
 
-UI ships copy-paste registry components in two bases (Radix UI and Base UI) and several styles. Failure means a component that behaves differently per base, docs that describe an API the code doesn't have, or a registry change that breaks people who copy it.
+UI ships copy-paste registry components, today all in the Radix UI base, styled by one theme. Failure means a component that behaves differently per base, docs that describe an API the code doesn't have, or a registry change that breaks people who copy it.
 
 ## Checks
 

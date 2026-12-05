@@ -1,0 +1,45 @@
+---
+base: radix
+title: Player ID Card
+description: A roster player shown as an ID card, with a portrait, details, a team stamp and an optional back side.
+---
+
+<ComponentTabs name="player-id-card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/player-id-card
+```
+
+## Usage
+
+```tsx
+import { PlayerIdCard } from "@/components/player-id-card";
+```
+
+```tsx
+<PlayerIdCard
+  name="Maya Okafor"
+  photoUrl={player.photoUrl}
+  idNumber="MO-48213"
+  stamp={{ name: "Orbit Gaming", imageUrl: team.logoUrl }}
+  fields={[{ label: "Role", value: "Support" }]}
+/>
+```
+
+## Portrait and stamp
+
+The portrait sits on the left, and a photo can be opened large. A small faded copy of the photo is the card's art on the right, and the team logo is pressed in the corner like a stamp. Without a photo the portrait shows initials, and without a logo the stamp shows the first three letters of the team name.
+
+## ID number
+
+`idNumber` is printed like an ID number and can be copied. `kicker` is a small caps line at the top, and `badge` sits beside the name. Pass `href` to make the name a link.
+
+## Back of the card
+
+Pass `back` to add a "More details" button that turns the card over. The face turned away is inert.
+
+## Size
+
+The card fills the height of its parent, so give the wrapper a height.

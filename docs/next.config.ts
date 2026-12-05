@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 import { createMDX } from "fumadocs-mdx/next";
 
-import { DEFAULT_STYLE_ID } from "./lib/constants";
+import { DEFAULT_BASE, DEFAULT_STYLE_ID } from "./lib/constants";
 
 const withMDX = createMDX();
 
@@ -37,12 +37,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/docs/components/:name((?!radix|base)[^/]+)",
-        destination: "/docs/components/base/:name",
+        destination: `/docs/components/${DEFAULT_BASE}/:name`,
         permanent: false,
       },
       {
         source: "/docs/utilities/:name((?!radix|base)[^/]+)",
-        destination: "/docs/utilities/base/:name",
+        destination: `/docs/utilities/${DEFAULT_BASE}/:name`,
         permanent: false,
       },
       {

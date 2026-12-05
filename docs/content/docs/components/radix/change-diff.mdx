@@ -1,0 +1,33 @@
+---
+base: radix
+title: Change Diff
+description: A before and after view of a record change, for audit logs and review screens.
+---
+
+<ComponentTabs name="change-diff-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/change-diff
+```
+
+## Usage
+
+```tsx
+import { ChangeDiff } from "@/components/change-diff";
+```
+
+```tsx
+<ChangeDiff before={before} after={after} labels={{ startsAt: "Start time" }} />
+```
+
+## Creates and deletes
+
+Leave out `before` for a create, or `after` for a delete. Added and removed keys are marked with + and - signs and screen reader text, so colour is never the only signal.
+
+## Labels and formatting
+
+Nested objects flatten to dotted paths, two levels deep. `labels` maps a path such as `slot.court` to a readable name. `format` maps a path to a function that renders the value, for example a date through `LocalTime`.
+
+Unchanged keys are hidden behind a toggle.

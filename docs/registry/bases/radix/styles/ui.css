@@ -1,0 +1,214 @@
+/* Button state variants: the real pseudo-state, or `data-force` to pin a state for previews. Disabled buttons never react. */
+@custom-variant btn-hover {
+  &:not([aria-disabled="true"], :disabled)[data-force="hover"] {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:not([aria-disabled="true"], :disabled):hover {
+      @slot;
+    }
+  }
+}
+@custom-variant btn-active {
+  &:not([aria-disabled="true"], :disabled):is(:active, [data-force="active"]) {
+    @slot;
+  }
+}
+@custom-variant btn-focus {
+  &:is(:focus-visible, [data-force="focus"]) {
+    @slot;
+  }
+}
+
+/* Registered so the gradient stops ease on hover instead of snapping. */
+@property --bg-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@property --bg-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  :focus-visible {
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 2px;
+  }
+  /* Cursors. Tailwind v4 resets buttons to the arrow; restore the platform convention.
+     Utilities (cursor-progress, cursor-default on menu items) still win over this layer. */
+  :where(
+    button,
+    summary,
+    select,
+    a[href],
+    label[for],
+    [role="button"],
+    [role="tab"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="combobox"],
+    [role="link"],
+    [role="slider"],
+    input:is(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="file"],
+      [type="submit"],
+      [type="button"],
+      [type="reset"]
+    )
+  ) {
+    cursor: pointer;
+  }
+  :where([draggable="true"]) {
+    cursor: grab;
+  }
+  :where(
+    :disabled,
+    [aria-disabled="true"],
+    [data-disabled]:not([data-disabled="false"])
+  ),
+  :where(label:has(:disabled)) {
+    cursor: not-allowed;
+  }
+  :where([aria-busy="true"]) {
+    cursor: progress;
+  }
+  :where(
+    input:not([type]),
+    input:is(
+      [type="text"],
+      [type="email"],
+      [type="password"],
+      [type="search"],
+      [type="url"],
+      [type="tel"],
+      [type="number"]
+    ),
+    textarea
+  ):not(:disabled) {
+    cursor: text;
+  }
+  html {
+    color-scheme: light;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-tap-highlight-color: transparent;
+    accent-color: var(--primary);
+  }
+  /* Scrollbars: thin, transparent track, rounded token-coloured thumb that
+     firms up while the pointer is over the scroller. Standard properties for
+     Firefox and Chromium 121+; ::-webkit-scrollbar for Safari and older
+     Chromium (which ignore it once scrollbar-color is supported). */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+        in oklab,
+        var(--muted-foreground) 35%,
+        transparent
+      )
+      transparent;
+  }
+  *:hover {
+    scrollbar-color: color-mix(
+        in oklab,
+        var(--muted-foreground) 60%,
+        transparent
+      )
+      transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+    background-color: color-mix(
+      in oklab,
+      var(--muted-foreground) 35%,
+      transparent
+    );
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--muted-foreground) 60%,
+      transparent
+    );
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  a,
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="menuitem"],
+  summary,
+  label,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--ring) 28%, transparent);
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Button hover/press transitions: the registered gradient stops ease too. */
+[data-slot="button"] {
+  transition-property:
+    color, background-color, border-color, box-shadow, transform, --bg-from,
+    --bg-to;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out-strong);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion: overlays only fade (zero the tw-animate scale/translate), no smooth scroll, no springy easing. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-enter-rotate: 0 !important;
+    --tw-exit-rotate: 0 !important;
+    --tw-enter-blur: 0 !important;
+    --tw-exit-blur: 0 !important;
+    scroll-behavior: auto !important;
+  }
+  [data-slot="button"] {
+    transition-duration: 0.01ms;
+  }
+}

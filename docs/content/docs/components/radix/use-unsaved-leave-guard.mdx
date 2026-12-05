@@ -1,0 +1,55 @@
+---
+base: radix
+title: Use Unsaved Leave Guard
+description: A hook and dialog that stop people leaving a page with unsaved changes without asking first.
+---
+
+<ComponentTabs name="use-unsaved-leave-guard-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/use-unsaved-leave-guard
+```
+
+## Usage
+
+```tsx
+import {
+  LeaveGuardDialog,
+  useUnsavedLeaveGuard,
+} from "@/components/use-unsaved-leave-guard";
+```
+
+```tsx
+const { guard, prompt } = useUnsavedLeaveGuard({ dirty });
+
+<Button onClick={() => guard(() => router.push("/events"))}>Events</Button>;
+<LeaveGuardDialog prompt={prompt} />;
+```
+
+Render `LeaveGuardDialog` once. While `dirty` is true, reloading or closing the tab shows the browser's own prompt.
+
+## Guarding navigation
+
+Wrap an in-app navigation in `guard(() => ...)`. When the page is clean it runs at once. When dirty, the dialog opens instead, and the navigation runs only if the user chooses to leave.
+
+## Intercepting links
+
+`interceptLinks` guards every plain in-app link click with one listener, so existing links need no wrapper. Modified clicks, `target="_blank"`, downloads, other origins and links to the same page pass through. The default `navigate` does a full page load, so pass your router.
+
+```tsx
+useUnsavedLeaveGuard({
+  dirty,
+  interceptLinks: true,
+  navigate: (href) => router.push(href),
+});
+```
+
+## After saving
+
+Call `allowOnce()` right before you leave after a successful save. The next intercepted link click or full page load then goes through without a prompt. It expires after two seconds, and `guard` does not use it.
+
+## Dialog copy
+
+`LeaveGuardDialog` takes `title`, `description`, `leaveLabel` and `stayLabel` to change its words.

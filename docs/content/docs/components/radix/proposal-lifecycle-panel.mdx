@@ -1,0 +1,54 @@
+---
+base: radix
+title: Proposal Lifecycle Panel
+description: A panel that moves a proposed change through approve, commit and discard, with a step rail showing where it stands.
+---
+
+<ComponentTabs name="proposal-lifecycle-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/proposal-lifecycle-panel
+```
+
+## Usage
+
+```tsx
+import { ProposalLifecyclePanel } from "@/components/proposal-lifecycle-panel";
+```
+
+```tsx
+<ProposalLifecyclePanel
+  title="Move final to Sunday"
+  stage={stage}
+  onApprove={approve}
+  onCommit={commit}
+  onDiscard={discard}
+/>
+```
+
+## Stages
+
+You own `stage`: `proposed`, `approved`, `committing`, `committed` or `rejected`. The panel shows the buttons that fit the stage. Discard is available while proposed or approved, and `canDiscard` overrides that.
+
+Set `failed` with an `error` when a commit fails. The rail marks the step, and the commit button reads "Retry commit".
+
+## Confirmation
+
+Commit always asks for confirmation, since it is the step that changes data. Approve runs without a dialog because it only moves the status. Pass `approveReason` or `discardReason` to ask for an audit reason first. It is passed to `onApprove` or `onDiscard`.
+
+```tsx
+<ProposalLifecyclePanel
+  discardReason={{ required: true, minLength: 5 }}
+  onDiscard={(reason) => discard(reason)}
+/>
+```
+
+## Wording
+
+`stageLabels` renames the rail steps. `commitCopy` and `discardCopy` change the dialog text. `approveLabel`, `commitLabel` and `discardLabel` rename the buttons.
+
+## Read only
+
+`readOnly` hides every action, for viewers without permission or for a historical record. `stageActions` adds extra footer content for one stage.

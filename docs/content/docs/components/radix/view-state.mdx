@@ -1,0 +1,63 @@
+---
+base: radix
+title: View State
+description: The loading, error, empty, no-results and content ladder behind a data view, with skeletons and screen reader announcements.
+---
+
+<ComponentTabs name="view-state-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/view-state
+```
+
+## Usage
+
+```tsx
+import { ViewSkeleton, ViewState } from "@/components/view-state";
+```
+
+```tsx
+<ViewState
+  label="teams"
+  count={teams.length}
+  loading={isLoading}
+  error={error?.message}
+  onRetry={refetch}
+>
+  <TeamList teams={teams} />
+</ViewState>
+```
+
+## The ladder
+
+`ViewState` picks one rung from your props.
+
+1. With `count` above zero it shows the children. If `error` is also set, it keeps the data and adds a warning banner, "Could not refresh teams".
+2. With no items and `loading`, it shows a skeleton.
+3. With no items and `error`, it shows an error state with Retry when `onRetry` is set.
+4. With no items and `noResults`, it shows a no-results state with a clear button.
+5. Otherwise it shows an empty state.
+
+`label` is the plural noun used for the default copy and the announcements.
+
+## Refetching
+
+`fetching` dims the content and shows a thin busy line, and holds the content's height so the page does not jump while rows change.
+
+## Skeletons
+
+`skeleton` is `list`, `table`, `cards`, `page`, `form` or `video`, or your own node. `skeletonRows` sets the count. The skeleton appears after a short beat, so a fast load never flashes it. `ViewSkeleton` is exported for use on its own.
+
+## Empty state
+
+`emptyState` sets the title, description, icon and actions of the empty rung. Use `empty` only to replace it with a custom node.
+
+## Framing
+
+The empty, no-results and error states draw a dashed frame. Pass `bordered={false}` when the view already sits inside a card.
+
+## Accessibility
+
+One polite live region announces changes, such as "Loading teams" and "No teams match your filters", and the root sets `aria-busy` while loading or fetching.

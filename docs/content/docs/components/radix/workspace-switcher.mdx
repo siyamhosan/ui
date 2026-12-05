@@ -1,0 +1,56 @@
+---
+base: radix
+title: Workspace Switcher
+description: Searchable pickers for a parent and child scope, such as an organisation and an event inside it.
+---
+
+<ComponentTabs name="workspace-switcher-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/workspace-switcher
+```
+
+## Usage
+
+```tsx
+import { WorkspaceSwitcher } from "@/components/workspace-switcher";
+```
+
+```tsx
+<WorkspaceSwitcher
+  primary={{
+    label: "Organisation",
+    items: orgs,
+    value: orgId,
+    onChange: setOrgId,
+  }}
+  secondary={{
+    label: "Event",
+    items: events,
+    value: eventId,
+    onChange: setEventId,
+  }}
+/>
+```
+
+The switcher is pure UI. You store the choice, and you clear the child when the parent changes.
+
+## Levels
+
+Each level has a `label`, `items`, `value` and `onChange`. An item has an `id`, a `label` and optionally a `description`, an `image` and `disabled`. `secondary` is optional.
+
+`emptyLabel` adds a selectable "none" row, such as "All events". `disabledReason` turns the picker off and shows why, for example while the parent has no children.
+
+## Recents
+
+Pass `recentIds`, most recent first, and used workspaces are listed first under "Recent". The group only appears from six workspaces up, because a flat list is faster below that. `pushRecent(recents, id)` from `workspace-switcher-logic` moves an id to the front. Persist the list yourself.
+
+## Layout
+
+`compact` hides the visible labels for a top bar or sidebar header. They stay for screen readers. `orientation="column"` stacks the pickers.
+
+## Loading and errors
+
+`loading` shows placeholders. `error` shows the message with Try again when `onRetry` is set.

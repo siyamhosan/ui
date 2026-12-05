@@ -1,6 +1,7 @@
 {
   "pages": [
     "introduction",
+    "theming",
     "components/index",
     "utilities/index",
     "---Components---",

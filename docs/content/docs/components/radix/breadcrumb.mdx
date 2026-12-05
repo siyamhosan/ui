@@ -1,0 +1,55 @@
+---
+base: radix
+title: Breadcrumb
+description: A trail of links showing where the current page sits in the hierarchy.
+---
+
+<ComponentTabs name="breadcrumb-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/breadcrumb
+```
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+```
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Workspace</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Events</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Router links
+
+`BreadcrumbLink` takes `asChild`, so it can wrap your framework's link component.
+
+```tsx
+<BreadcrumbLink asChild>
+  <Link href="/events">Events</Link>
+</BreadcrumbLink>
+```
+
+## Separator and ellipsis
+
+`BreadcrumbSeparator` shows a chevron by default. Pass children to use another separator. `BreadcrumbEllipsis` stands in for collapsed items; put it inside a `BreadcrumbItem`.

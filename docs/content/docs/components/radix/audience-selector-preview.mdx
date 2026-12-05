@@ -1,0 +1,42 @@
+---
+base: radix
+title: Audience Selector Preview
+description: A panel for choosing who gets something, previewing the resolved audience and seeing whether sending is allowed.
+---
+
+<ComponentTabs name="audience-selector-preview-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/audience-selector-preview
+```
+
+## Usage
+
+```tsx
+import { AudienceSelectorPreview } from "@/components/audience-selector-preview";
+```
+
+```tsx
+<AudienceSelectorPreview
+  modes={[
+    { value: "all", label: "All teams" },
+    { value: "some", label: "Selected teams", needsValues: true },
+  ]}
+  mode={mode}
+  onModeChange={setMode}
+  valueOptions={teams}
+  values={values}
+  onValuesChange={setValues}
+  preview={preview}
+  stale={stale}
+  onPreview={resolveAudience}
+/>
+```
+
+## Preview states
+
+Resolving the audience is explicit: the caller runs it from `onPreview` and passes the result as `preview`. Pass `previewing` while it loads and `error` if it fails.
+
+Set `stale` when the selection changed after the preview was built. Only a preview that is not stale, not blocked and not empty reads as ready. A `blocked` sentence on the preview explains why sending is not allowed.

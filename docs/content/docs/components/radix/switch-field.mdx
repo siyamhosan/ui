@@ -1,0 +1,48 @@
+---
+base: radix
+title: Switch Field
+description: A labelled on and off setting with a description, an optional icon and badge, and a switch on the right.
+---
+
+<ComponentTabs name="switch-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/switch-field
+```
+
+## Usage
+
+```tsx
+import { SwitchField } from "@/components/switch-field";
+```
+
+```tsx
+<SwitchField
+  label="Send reminders"
+  description="Email registered teams a day before the event."
+  checked={reminders}
+  onChange={setReminders}
+/>
+```
+
+## Click target
+
+The whole row is the click target, not only the switch. The switch is named by the label alone, and the description is read as its description.
+
+## Variants
+
+`row` (the default) is a flat settings row. `card` frames the row with an edge that lights up when on.
+
+## Extras
+
+`icon` adds a tile before the label. `badge` adds a small tag such as "Beta" after it. `showState` writes On or Off next to the switch.
+
+## Errors and disabled
+
+`error` shows a message under the row and marks the switch invalid. `disabled` dims the row and blocks clicks.
+
+## Forms
+
+Pass `name` to submit the value with a native form.

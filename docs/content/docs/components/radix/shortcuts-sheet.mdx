@@ -1,0 +1,40 @@
+---
+base: radix
+title: Shortcuts Sheet
+description: A dialog that lists keyboard shortcuts in groups.
+---
+
+<ComponentTabs name="shortcuts-sheet-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/shortcuts-sheet
+```
+
+## Usage
+
+```tsx
+import { ShortcutsSheet } from "@/components/shortcuts-sheet";
+```
+
+```tsx
+<ShortcutsSheet
+  open={open}
+  onOpenChange={setOpen}
+  groups={[
+    {
+      title: "List",
+      items: [{ keys: ["J", "↓"], label: "Next item" }],
+    },
+  ]}
+/>
+```
+
+## Groups
+
+Each group has a `title` and `items`. An item has a `label` and `keys`, the keys that do the same thing, shown side by side.
+
+## Copy
+
+`title` and `description` replace the defaults, "Keyboard shortcuts" and a line saying keys work while focus is not in a field.

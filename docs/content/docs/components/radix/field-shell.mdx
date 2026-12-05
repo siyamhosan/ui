@@ -1,0 +1,42 @@
+---
+base: radix
+title: Field Shell
+description: The bordered shell behind text inputs, with addons, icons, inline controls and validation states.
+---
+
+<ComponentTabs name="field-shell-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/field-shell
+```
+
+## Usage
+
+```tsx
+import { bareControl, InputShell } from "@/components/field-shell";
+```
+
+```tsx
+<InputShell prefix="https://" suffix=".example.com">
+  <input aria-label="Subdomain" className={bareControl} />
+</InputShell>
+```
+
+`InputShell` draws the border, focus ring and addons. You put the control inside it, with `bareControl` as its class so the input fills the shell without a border of its own. Most forms use the text field instead, which is built on this.
+
+## Slots
+
+- `prefix` and `suffix` are muted addons at either end, such as `https://` and `.example.com`.
+- `leading` is an icon inside the input area, before the text.
+- `trailing` holds inline controls before the suffix.
+- `footer` sits under the input, inside the border, for counters or progress.
+
+## Inline controls
+
+`ClearButton`, `CopyShellButton` and `ShellButton` are small buttons made for `trailing`. `KbdHint` shows a shortcut chip, with `tone="button"` for use inside a button label.
+
+## States
+
+`state` is `idle`, `valid` or `invalid`. The `invalid` prop also marks the shell invalid and shakes it once when it turns on. `loading` shows an animated bar under the control. `disabled`, `readOnly` and `multiline` adjust the look and height.

@@ -1,0 +1,41 @@
+---
+base: radix
+title: Time Picker
+description: A time-of-day input made of hour, minute and AM/PM boxes that you type into or step with the arrow keys.
+---
+
+<ComponentTabs name="time-picker-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/time-picker
+```
+
+## Usage
+
+```tsx
+import { TimePicker } from "@/components/time-picker";
+```
+
+```tsx
+const [time, setTime] = useState<number | null>(9 * 60);
+
+<TimePicker value={time} onChange={setTime} />;
+```
+
+## Value
+
+`value` is the minutes after midnight, or `null` for no time. There is no date and no time zone. `onChange` fires once the boxes make a complete time, and with `null` when a box or the whole field is cleared.
+
+## Typing
+
+Each box takes digits. Typing `3`, `1`, `3`, `p` gives 3:13 PM. ArrowUp and ArrowDown step a box, Backspace clears it, ArrowLeft and ArrowRight move between boxes, and a full box moves on by itself. On the AM/PM box, `a` is AM and `p` is PM.
+
+## Options
+
+`hour12` is on by default. Set `hour12={false}` for a 24-hour clock without the AM/PM box. `clearable` adds a clear button.
+
+## Field state
+
+`invalid`, `required` and `disabled` set the matching state. Pass `labelledBy` with the id of a label, and `describedBy` with the id of help or error text. For a labelled field with a message built in, wrap it with `FormField`.

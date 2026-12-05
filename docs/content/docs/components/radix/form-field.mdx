@@ -1,0 +1,43 @@
+---
+base: radix
+title: Form Field
+description: The label, description, help and error layout that wraps a form control and wires up its accessibility attributes.
+---
+
+<ComponentTabs name="form-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/form-field
+```
+
+## Usage
+
+```tsx
+import { FormField } from "@/components/form-field";
+```
+
+```tsx
+<FormField label="Team name" description="Shown on the bracket.">
+  {({ labelId: _labelId, ...control }) => <Input {...control} />}
+</FormField>
+```
+
+The children are a function that receives the control's `id`, `aria-describedby`, `aria-errormessage`, `aria-invalid`, `aria-required` and `disabled`. Spread them on any control to link it to the label, description and error. `labelId` is for controls that can't take a native label, such as buttons.
+
+Other fields in the set, such as the text field, are built on this.
+
+## Props
+
+- `description` is small text under the control.
+- `help` adds a help icon next to the label. Its text opens on hover, or on tap and click.
+- `error` shows a message under the control and marks it invalid.
+- `required` adds an asterisk, hidden while there is an error, and `optional` adds an "optional" tag.
+- `hint` sits at the right of the label row, for a counter.
+- `hideLabel` keeps the label for screen readers only.
+- `disabled` is passed to the control.
+
+## Settings rows
+
+`orientation="horizontal"` puts the label and description on the left and the control on the right. It stacks on narrow screens. Use it for rows in a settings list.

@@ -1,0 +1,49 @@
+---
+base: radix
+title: Page Templates More
+description: Slot-only layouts for a work queue, a hostname record and an editor shell.
+---
+
+<ComponentTabs name="page-templates-more-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/page-templates-more
+```
+
+## Usage
+
+```tsx
+import {
+  DomainDetailPage,
+  OperationsQueuePage,
+  StudioPage,
+} from "@/components/page-templates-more";
+```
+
+```tsx
+<OperationsQueuePage
+  title="Review queue"
+  list={<ResourceList />}
+  detail={<RegistrationDetail />}
+  hasSelection={selected !== null}
+  onBack={() => setSelected(null)}
+/>
+```
+
+## OperationsQueuePage
+
+A header, an optional `summary` strip and `tabs`, then a list on the left with the selected item on the right. Below `md` one pane shows at a time, with a Back button that calls `onBack`. `emptyDetail` shows when nothing is selected, and `paneHeight` is a Tailwind height class for the split.
+
+## DomainDetailPage
+
+For a hostname record. The `verification` panel and DNS `records` come first, since they are what the operator came to fix. Then settings sections, and the `danger` zone always last. An optional `rail` holds properties.
+
+<ComponentTabs name="page-templates-more-domain-demo" />
+
+## StudioPage
+
+An editor shell: `toolbar` on top, the `canvas` in the middle with an optional bottom `strip`, and a `panel` to the side. From `lg` the panel is a fixed column. Below `lg` it collapses behind a toggle button, and `defaultPanelOpen` sets whether it starts open.
+
+<ComponentTabs name="page-templates-more-studio-demo" />

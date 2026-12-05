@@ -1,0 +1,54 @@
+---
+base: radix
+title: Data Table
+description: A table for server-sorted lists, with optional row selection, links and clickable rows.
+---
+
+<ComponentTabs name="data-table-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/data-table
+```
+
+## Usage
+
+```tsx
+import { DataTable } from "@/components/data-table";
+import { proportional, type TableColumn } from "@/components/table-columns";
+```
+
+```tsx
+const columns: TableColumn<Team>[] = [
+  { key: "name", header: "Team", sortable: true, width: proportional(3) },
+  { key: "players", header: "Players", align: "end" },
+];
+
+<DataTable data={teams} columns={columns} idKey="id" />
+```
+
+`idKey` names the field that identifies a row. A column's `renderCell` returns custom content, and without it the cell shows the field's value as text.
+
+## Sorting
+
+Sorting is server-side. Mark columns `sortable`, pass the current `sort` and `order`, and handle `onSortChange` by refetching or re-sorting your data. The table doesn't reorder rows itself.
+
+## Selection
+
+Pass `selectedIds` and `onSelectedIdsChange` to add a leading checkbox column with select all. Shift-click selects a range, and `onToggleRow` takes over a click if you need other rules.
+
+Use `isRowSelectable` to skip rows, and `selectionDisabledReason` to explain why in a tooltip on the disabled checkbox. `rowLabel` names a row for the checkbox's accessible label.
+
+## Rows that open something
+
+`rowHref` renders a real link for each row, so Cmd-click and middle-click work. `onRowClick` handles rows without a link, and Enter on a focused row runs it. `activeRowId` tints the row that is open in a side sheet or detail pane.
+
+`rovingFocus` makes only one clickable row a Tab stop, so Tab skips the rest of a long list.
+
+## Layout
+
+- `density` is `compact`, `balanced` or `spacious`.
+- `scrollBody` scrolls the rows under a header that stays in place.
+- `hideBelow` on a column hides it on narrow screens.
+- `isStriped`, `hasHover` and `truncate` adjust the row style.

@@ -1,0 +1,53 @@
+---
+base: radix
+title: Notification Center
+description: A bell with an unread badge that opens an inbox of notifications, grouped by day, in a popover or a sheet.
+---
+
+<ComponentTabs name="notification-center-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/notification-center
+```
+
+## Usage
+
+```tsx
+import {
+  NotificationCenter,
+  NotificationPanel,
+} from "@/components/notification-center";
+```
+
+```tsx
+<NotificationCenter
+  timeZone="Europe/Helsinki"
+  items={items}
+  categories={categories}
+  onOpen={openItem}
+  onMarkRead={(id) => setItems((l) => markRead(l, id))}
+  onMarkAllRead={() => setItems((l) => markAllRead(l))}
+/>
+```
+
+## Items
+
+A `NotificationItem` has an `id`, a `title`, an ISO time `at`, a `category` and a `read` flag, and optionally a `body`, a `tone`, `mention` and `snoozedUntil`. A snoozed item stays hidden until its time.
+
+`categories` maps each category key to a label and an icon.
+
+`onSnooze` receives the item id and the time it should come back. `markRead`, `markAllRead` and `snooze` in the logic file return updated lists for your state.
+
+## Bell
+
+The bell shows an unread count, which is also in its accessible name so colour is not the only cue. When a new unread item arrives, the bell swings once, the count pops and the row slides in marked "New". A polite live region announces it even while the panel is closed. Motion is skipped under reduced motion.
+
+## Panel
+
+The inbox has All, Unread and Mentions tabs with counts, items grouped by day, a mark-all-read button and a link to preferences. Arrow keys, Home and End move between items. `timeZone` decides which day an item falls on.
+
+`presentation` is `popover` (default) or `sheet` for narrow shells. `open` and `onOpenChange` control it, so the page can close it after `onOpen`.
+
+`NotificationPanel` is the inbox on its own, for a full inbox page. `loading`, `error` and `onRetry` are handled for you.

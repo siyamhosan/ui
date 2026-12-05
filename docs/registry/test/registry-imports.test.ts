@@ -43,7 +43,7 @@ describe("findUnresolvedImports", () => {
       name: "input-group",
       type: "registry:ui",
       dependencies: [],
-      registryDependencies: ["button", "textarea"],
+      registryDependencies: ["@ui/button", "@ui/textarea"],
       files: [{ path: "ui/input-group.tsx", type: "registry:ui" }],
     };
     expect(findUnresolvedImports("radix", item)).toEqual([

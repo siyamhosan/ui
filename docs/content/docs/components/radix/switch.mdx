@@ -1,0 +1,31 @@
+---
+base: radix
+title: Switch
+description: A toggle for turning a single setting on or off.
+---
+
+<ComponentTabs name="switch-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/switch
+```
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/ui/switch";
+```
+
+```tsx
+<div className="flex items-center gap-2">
+  <Switch id="public" />
+  <Label htmlFor="public">Public event page</Label>
+</div>
+```
+
+## Size
+
+`size` is `"default"` or `"sm"`.
+

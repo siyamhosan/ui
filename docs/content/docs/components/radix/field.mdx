@@ -1,0 +1,50 @@
+---
+base: radix
+title: Field
+description: Layout for a form control with its label, description and error message.
+---
+
+<ComponentTabs name="field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/field
+```
+
+## Usage
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
+} from "@/components/ui/field";
+```
+
+```tsx
+<Field>
+  <FieldLabel htmlFor="name">Name</FieldLabel>
+  <Input id="name" />
+  <FieldDescription>Shown on the registration page.</FieldDescription>
+</Field>
+```
+
+## Orientation
+
+`orientation` is `vertical` (default), `horizontal` or `responsive`. Responsive stacks the field and switches to a row when its `FieldGroup` is wide enough. Use `FieldContent` to group a label and description beside a checkbox or switch.
+
+## Errors
+
+Set `data-invalid="true"` on `Field` to turn the label red, and `aria-invalid` on the control. `FieldError` shows `children`, or builds its message from an `errors` array of `{ message }` objects. Duplicate messages are removed, and it renders nothing when there are none.
+
+## Grouping
+
+`FieldGroup` stacks fields. `FieldSet` and `FieldLegend` wrap a related set of controls (pass `variant="label"` to `FieldLegend` for label-sized text), and `FieldSeparator` draws a divider, optionally with text. `FieldTitle` looks like a label but is a plain `div`, for a heading that names no control.

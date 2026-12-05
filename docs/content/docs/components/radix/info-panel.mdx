@@ -1,0 +1,42 @@
+---
+base: radix
+title: Info Panel
+description: A titled card around a Meta List that shows the facts of a record, with panel-level edit and copy-all.
+---
+
+<ComponentTabs name="info-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/info-panel
+```
+
+## Usage
+
+```tsx
+import { InfoPanel } from "@/components/info-panel";
+import { MetaGroup, MetaItem } from "@/components/meta-list";
+```
+
+```tsx
+<InfoPanel title="Properties" onEdit={edit} copyAll={teamId}>
+  <MetaItem label="Tag">NOWL</MetaItem>
+</InfoPanel>
+```
+
+## Children
+
+Children are `MetaItem` and `MetaGroup` elements. Per-row copy and edit buttons come from `MetaItem`.
+
+## Header actions
+
+`onEdit` adds an Edit button for the whole panel. `copyAll` adds a copy button that copies the given text, such as a summary or JSON.
+
+## Layout
+
+`layout` is `sheet` (default, a label rail with values) or `grid`. `columns` applies to the grid layout.
+
+## Loading
+
+`loading` swaps the content for a five-line skeleton, hides the copy button and disables Edit.

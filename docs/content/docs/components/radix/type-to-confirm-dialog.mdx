@@ -1,0 +1,44 @@
+---
+base: radix
+title: Type To Confirm Dialog
+description: A destructive confirmation where the user types the name of the resource before the delete button turns on.
+---
+
+<ComponentTabs name="type-to-confirm-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/type-to-confirm-dialog
+```
+
+## Usage
+
+```tsx
+import { TypeToConfirmDialog } from "@/components/type-to-confirm-dialog";
+```
+
+```tsx
+<TypeToConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  kind="workspace"
+  name="Harbor Events"
+  consequence="All 24 events are deleted."
+  onConfirm={() => deleteWorkspace()}
+/>
+```
+
+## Copy
+
+The title and button are built from `kind` and `name`, so every danger zone reads the same: "Delete workspace “Harbor Events”?" and a "Delete workspace" button. `verb` changes the action word, for example `verb="Remove"`, and `confirmLabel` replaces the button text.
+
+`consequence` is the sentence under the title. It defaults to "This can't be undone."
+
+## Typing gate
+
+The user must type `name` exactly before the delete button turns on. Extra and doubled spaces in `name` are collapsed, so the phrase stays typeable.
+
+## Other props
+
+It is a `ConfirmDialog` with `destructive` and the phrase already set. Everything else, such as `onConfirm`, `loading`, `impact` and `cancelLabel`, works as it does there. `onConfirm` may return a string or a `{ title, description }` for the result screen.

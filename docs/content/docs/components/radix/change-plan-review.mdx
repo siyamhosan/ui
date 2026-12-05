@@ -1,0 +1,46 @@
+---
+base: radix
+title: Change Plan Review
+description: A panel that previews a planned change, groups its outcomes and lets someone apply or discard it.
+---
+
+<ComponentTabs name="change-plan-review-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/change-plan-review
+```
+
+## Usage
+
+```tsx
+import { ChangePlanReview } from "@/components/change-plan-review";
+```
+
+```tsx
+<ChangePlanReview
+  title="Distribute teams into groups"
+  state={state}
+  summary={[{ label: "To place", value: 8, tone: "success" }]}
+  groups={groups}
+  commitLabel="Apply distribution"
+  onCommit={apply}
+  onDiscard={() => setState("discarded")}
+  onRecalculate={recalculate}
+/>
+```
+
+## State
+
+Your code owns `state`: `idle`, `calculating`, `ready`, `stale`, `committing`, `committed` or `discarded`. The state decides the badge and which buttons are enabled. A stale plan cannot be applied until it is recalculated. After a plan is applied, Recalculate starts a new one.
+
+## Groups
+
+Each group has a `tone` and a list of items. Set `applies` on groups that count as "will be applied". A plan with no applying items cannot be committed. Long groups show a few rows with a "Show more" button.
+
+## Confirm
+
+Pass `confirm` to ask before applying. Add `confirm.phrase` for destructive plans, so the person has to type it. `onCommit` may return a string or `{ title, description }` for the success screen, and throws to show the failure screen.
+
+`seed` shows a copyable value so a random result can be reproduced.

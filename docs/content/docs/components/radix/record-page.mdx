@@ -1,0 +1,41 @@
+---
+base: radix
+title: Record Page
+description: A page for one record, with a header, a main column, an optional properties rail and loading and not-found states.
+---
+
+<ComponentTabs name="record-page-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/record-page
+```
+
+## Usage
+
+```tsx
+import { RecordPage } from "@/components/record-page";
+```
+
+```tsx
+<RecordPage
+  header={{ title: team.name, back: { label: "Teams", href: "/teams" } }}
+  rail={<InfoPanel />}
+  loading={query.isPending}
+>
+  {sections}
+</RecordPage>
+```
+
+## Header
+
+`header` takes the props of `DetailHeader`: title, subtitle, back link, status, primary action and an overflow menu.
+
+## Rail
+
+`rail` holds properties and activity. It sits beside the content when the container is wide, and below it when narrow, because it responds to the width of the page itself and not of the window. `railLabel` names the landmark and defaults to "Properties".
+
+## Loading and not found
+
+`loading` shows skeletons for the header, the content and the rail, and marks the page busy. `notFound` replaces the whole page, for example with an empty state and a link back.

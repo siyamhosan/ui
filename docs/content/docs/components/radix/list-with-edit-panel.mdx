@@ -1,0 +1,51 @@
+---
+base: radix
+title: List With Edit Panel
+description: A master list with a New button and a create or edit panel beside it, for settings lists that have an editor.
+---
+
+<ComponentTabs name="list-with-edit-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/list-with-edit-panel
+```
+
+## Usage
+
+```tsx
+import { ListWithEditPanel } from "@/components/list-with-edit-panel";
+```
+
+```tsx
+<ListWithEditPanel
+  label="announcements"
+  list={{
+    items,
+    getId: (a) => a.id,
+    getRow: (a) => ({ title: a.title, subtitle: a.body }),
+  }}
+  selectedId={selectedId}
+  creating={creating}
+  onSelect={(id) => setSelectedId(id)}
+  onCreate={() => setCreating(true)}
+  onClose={close}
+  renderPanel={(a) => <EditForm key={a.id} item={a} />}
+  newPanel={<EditForm key="new" />}
+/>
+```
+
+## What it does
+
+It places a Selectable List on the left and a Split Pane around the panel. Under the `md` breakpoint the panes stack and the panel gets a Back button. A New button sits above the list.
+
+Selecting a row shows `renderPanel(item)`. New shows `newPanel`. The panel content is yours. This component only wires selection, focus and the empty prompt.
+
+## State
+
+The component holds no state. You own `selectedId` and `creating`, and `onClose` should clear both. Key the panel by id so its draft resets for each record.
+
+`list` takes the Selectable List props except the active state and label, such as `items`, `getId`, `getRow` and `searchText`. `label` is the plural noun, and `newLabel` renames the button.
+
+The pane has a fixed height. Pass a height class in `className` to change it.

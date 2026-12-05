@@ -1,0 +1,45 @@
+---
+base: radix
+title: Lot Hero
+description: The live lot of an auction desk, with its picture, facts, current price, leading bidder and countdown.
+---
+
+<ComponentTabs name="lot-hero-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/lot-hero
+```
+
+## Usage
+
+```tsx
+import { LotHero } from "@/components/lot-hero";
+```
+
+```tsx
+<LotHero
+  name="Signed match ball"
+  price="16,500"
+  leader={{ name: "Red Wolves" }}
+  countdown={{ label: "0:07", urgent: true }}
+  state="bidding"
+/>
+```
+
+## Drawn, not driven
+
+It draws what it is given and never runs a timer. Pass `price` and `countdown.label` already formatted, and update them as the server does. `price` is `null` before the first bid. `leader` is named on every price, so a number never appears alone.
+
+## State
+
+`state` is `bidding`, `sealed`, `paused`, `reconnecting` or `closed`. Paused shows the word instead of a frozen number. A lost connection shows "Reconnecting…" instead of a countdown. `stageNote` adds one line on the stage.
+
+The countdown has `role="timer"` and is not announced every second. It turns the destructive colour when `urgent` is set.
+
+## Actions
+
+`actions` is one row of controls under the price. `actionGroups` draws labelled groups, one per risk level, so a destructive control never sits beside a harmless one. `aside` holds a small control at the top right, such as a shortcuts button. `children` render under the controls, for a meter or a ticker.
+
+`details`, `facts`, `badges` and `priceNote` fill the header and the price panel.

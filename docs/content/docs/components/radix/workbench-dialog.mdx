@@ -1,0 +1,53 @@
+---
+base: radix
+title: Workbench Dialog
+description: A large dialog for working through a list, with a list rail, a main work area, a context aside and a sticky action footer.
+---
+
+<ComponentTabs name="workbench-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/workbench-dialog
+```
+
+## Usage
+
+```tsx
+import { WorkbenchDialog } from "@/components/workbench-dialog";
+```
+
+```tsx
+<WorkbenchDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Group A results"
+  description="Check each match result before publishing."
+  rail={<SelectableList {...list} />}
+  aside={<ActivityLog />}
+  footer={<Button>Approve</Button>}
+>
+  {main}
+</WorkbenchDialog>
+```
+
+## Layout
+
+The header holds `title`, an optional `status` next to it (usually a `StatusBadge`) and a visible `subtitle`. `description` is hidden visually and says what the workbench is for.
+
+Below it sit up to three columns: `rail` on the left for the list to work through, `children` as the main area, and `aside` on the right for context about the selected item. `footer` is a sticky bar for the decision buttons. Below `lg` the columns stack as rail, main and aside.
+
+`railLabel` and `asideLabel` name the two landmarks.
+
+## Size and panels
+
+`size` is `lg`, `xl` (the default) or `full`. `panels="equal"` gives the rail and the main column the same width, for two scrollable panels. The aside is always a fixed width.
+
+## Loading and errors
+
+`loading` shows a skeleton in place of the main content. `error` shows a banner above it without losing the work, titled by `errorTitle`.
+
+## Unsaved edits
+
+Set `dirty` and closing asks before discarding. `onCloseAutoFocus` lets you place focus yourself when it closes, for example on the row the list stepped to. Call `event.preventDefault()` to do so.

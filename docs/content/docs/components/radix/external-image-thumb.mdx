@@ -1,0 +1,37 @@
+---
+base: radix
+title: External Image Thumb
+description: A small image for a URL you don't control, with a loading skeleton and a labelled fallback when it fails.
+---
+
+<ComponentTabs name="external-image-thumb-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/external-image-thumb
+```
+
+## Usage
+
+```tsx
+import { ExternalImageThumb } from "@/components/external-image-thumb";
+```
+
+```tsx
+<ExternalImageThumb src={team.logoUrl} alt="Night Owls logo" />
+```
+
+It shows a skeleton while the image loads and a fallback tile when the URL is missing or fails, so a dead link is visible instead of blank. The image is a plain `img` with no referrer, since remote hosts aren't configured for the Next.js image component.
+
+## Size and shape
+
+`size` is `sm`, `md` or `lg` for a square thumb. `aspect` switches to `video`, `wide`, `portrait` or `auto`, which keeps the image's own ratio. `shape="circle"` crops to a round avatar. `fit` is `cover` or `contain`.
+
+## Clickable
+
+`onClick` makes the thumb a button and `href` makes it a link. The `alt` text becomes the accessible name.
+
+## Forced states
+
+`fallbackLabel` sets the fallback's accessible text, which defaults to "Image unavailable". `error` forces the fallback tile, and a string replaces its accessible text, for example "Blocked by host". The tile itself shows only an icon. `loading` forces the skeleton while the URL is still being resolved.

@@ -19,7 +19,9 @@ interface DocsLayoutProps extends Omit<
 
 export function DocsLayout({ trees, ...props }: DocsLayoutProps) {
   const pathname = usePathname();
-  const base = pathname.split("/")[3] === "radix" ? "radix" : DEFAULT_BASE;
+  const segment = pathname.split("/")[3];
+  const base =
+    segment === "base" || segment === "radix" ? segment : DEFAULT_BASE;
 
   return <DocsLayoutImpl key={base} {...props} tree={trees[base]} />;
 }

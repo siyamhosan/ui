@@ -1,0 +1,51 @@
+---
+base: radix
+title: Select
+description: A dropdown for choosing one value from a list.
+---
+
+<ComponentTabs name="select-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/select
+```
+
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+```
+
+```tsx
+<Select defaultValue="berlin">
+  <SelectTrigger className="w-48">
+    <SelectValue placeholder="Select a venue" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectGroup>
+      <SelectLabel>Europe</SelectLabel>
+      <SelectItem value="berlin">Berlin</SelectItem>
+      <SelectItem value="lisbon">Lisbon</SelectItem>
+    </SelectGroup>
+  </SelectContent>
+</Select>
+```
+
+## Size
+
+`SelectTrigger` and `SelectContent` both take `size` (`"default"` or `"sm"`). Set the same value on both.
+
+## Positioning
+
+The list is popper-positioned and sized to the available space. Only the list scrolls, and it does not scroll the page behind it. Pass `position="item-aligned"` to `SelectContent` to align the chosen item over the trigger instead.
+

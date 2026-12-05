@@ -1,0 +1,54 @@
+---
+base: radix
+title: Resource List
+description: A filterable, paged, sortable and selectable list of entities that handles loading, empty, error and no-results states.
+---
+
+<ComponentTabs name="resource-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/resource-list
+```
+
+## Usage
+
+```tsx
+import { ResourceList } from "@/components/resource-list";
+```
+
+```tsx
+<ResourceList
+  label="teams"
+  items={teams}
+  getId={(team) => team.id}
+  getRow={(team) => ({ title: team.name, subtitle: team.owner })}
+/>
+```
+
+## Rows
+
+`getRow` maps each item to the slots of a list row: `leading`, `title`, `subtitle`, `status`, `meta`, `actions` and more. `onOpenItem` makes rows clickable, and `activeId` highlights the open one in a master and detail layout.
+
+## State
+
+The list does not fetch. You own the query, filters, page and selection, for example with `useResourceListState`, and pass them in through `search`, `filters`, `pagination` and `selectedIds`.
+
+## Loading and errors
+
+`load.loading` shows a skeleton on the first load only. `load.fetching` keeps the previous rows on screen, dimmed. `load.error` shows a banner when rows are on screen and replaces the body when they aren't, with a retry button from `load.onRetry`.
+
+## Selection
+
+Pass both `selectedIds` and `onSelectedIdsChange` to get row checkboxes, a select-all-on-page checkbox in the header and the bulk bar. Put its buttons in `bulkActions`. Shift-click selects a range.
+
+## Header and sorting
+
+`header` sets the column captions. A caption given as `{ label, sortKey }` becomes a sort button when `sort` is set. `maxHeight` scrolls the rows inside the list and keeps the header pinned.
+
+## Notice and status
+
+`notice` renders a banner above the rows, such as a stale-data warning. `status` is a short line that is announced politely.
+
+For column-heavy data use [Resource Table](/docs/components/radix/resource-table), which takes the same props.

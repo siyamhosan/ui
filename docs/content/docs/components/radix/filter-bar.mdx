@@ -1,0 +1,57 @@
+---
+base: radix
+title: Filter Bar
+description: A row of search and filter controls with removable chips for the filters that are on.
+---
+
+<ComponentTabs name="filter-bar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/filter-bar
+```
+
+## Usage
+
+```tsx
+import {
+  ActiveFilters,
+  FilterBar,
+  FilterMultiSelect,
+  FilterSearch,
+  FilterSelect,
+} from "@/components/filter-bar";
+```
+
+```tsx
+<FilterBar>
+  <FilterSearch value={q} onValueChange={setQ} placeholder="Search teams" />
+  <FilterSelect
+    label="Status"
+    value={status}
+    onValueChange={setStatus}
+    options={STATUS}
+    allLabel="All statuses"
+  />
+</FilterBar>
+<ActiveFilters filters={chips} onRemove={remove} onClearAll={clear} />
+```
+
+`FilterBar` is a `search` landmark that wraps its controls onto several lines. You own the filter state, so the controls only report changes.
+
+## Search
+
+`FilterSearch` waits `debounceMs` (300 by default) before calling `onValueChange` while someone types. Enter, Escape and the clear button fire at once. Pressing `/` focuses it, unless a text field already has focus. Set `focusKey` to another key, or `false` to turn this off.
+
+## Selects
+
+`FilterSelect` picks one option, and the empty value `""` means no filter. `allLabel` names that choice. `FilterMultiSelect` picks several, and `allLabel` is the trigger text when every option is chosen. Options can carry a `badge`, such as a count.
+
+Give `disabledReason` to a select to turn it off and explain why in a tooltip.
+
+## Active filters
+
+`ActiveFilters` shows one removable chip per filter that is on. `onClearAll` adds a Clear all button. `resultCount` and `resultLabel` add a live count. `actions` sits at the end of the row, for example a Save view button.
+
+Use `FilterField` to put your own control in the bar with a matching label.

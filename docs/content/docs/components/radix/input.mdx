@@ -1,0 +1,27 @@
+---
+base: radix
+title: Input
+description: A single-line text field.
+---
+
+<ComponentTabs name="input-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/input
+```
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+```
+
+```tsx
+<Input type="email" placeholder="Email" />
+```
+
+## States
+
+Set `aria-invalid` to show the error style and `disabled` to dim the field. Pair it with [Label](/docs/components/radix/label) or [Field](/docs/components/radix/field).

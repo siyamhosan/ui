@@ -1,0 +1,50 @@
+---
+base: radix
+title: Stat Tile
+description: A key figure with a unit, change, trend line or composition bar, as a standalone tile or in a joined strip.
+---
+
+<ComponentTabs name="stat-tile-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/stat-tile
+```
+
+## Usage
+
+```tsx
+import { StatStrip, StatTile } from "@/components/stat-tile";
+```
+
+```tsx
+<StatStrip>
+  <StatTile variant="strip" label="Pending" value={42} unit="teams" />
+  <StatTile variant="strip" label="Approved" value={118} unit="of 128" />
+</StatStrip>
+```
+
+## Trend and composition
+
+`spark` draws a trend line coloured by `tone`. `segments` draws a composition bar instead. `delta` shows a change with a direction, and `good` says whether that direction is good news. It defaults to up good, down bad.
+
+## Attention
+
+`tone` colours the trend line and the icon tile that `icon` adds. `tinted` washes the whole tile in the tone for a readout that needs attention. `emphasis` tints the surface to pull one readout out of its row.
+
+## Compact and secondary
+
+`compact` uses a smaller numeral for a row of five or more. `secondary` adds a second figure after the numeral, such as a rate. It stays muted unless its tone needs attention.
+
+## States
+
+`loading` shows placeholders. `stale` dims the numeral and shows "Stale" with the relative time you pass.
+
+## Interactive
+
+A tile with `href` or `onClick` lifts on hover, and a strip cell tints. `active` marks it as the current filter.
+
+## Strip
+
+`StatStrip` joins tiles with hairline dividers. Give each tile `variant="strip"`. `columns` sets how many tiles sit in a row when wide.

@@ -1,0 +1,35 @@
+---
+base: radix
+title: Sparkline
+description: A tiny inline trend line with a text summary for screen readers and a tooltip.
+---
+
+<ComponentTabs name="sparkline-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/sparkline
+```
+
+## Usage
+
+```tsx
+import { Sparkline } from "@/components/sparkline";
+```
+
+```tsx
+<Sparkline values={[2400, 2380, 2500, 2100]} unit="kbps" tone="success" />
+```
+
+## Size
+
+`width` and `height` are fixed in pixels, so a table row never shifts as data arrives. One point or no data shows a dash. `null` and `undefined` values leave a gap in the line, and the points around them keep their place.
+
+## Options
+
+`tone` colours the line. `fill` turns the area gradient off when false. `unit` is added to the summary.
+
+## Accessibility
+
+The SVG is decorative. The wrapper has `role="img"` with a summary of the first, last, minimum and maximum values, and shows it in a tooltip on hover and focus. `tooltip={false}` turns the tooltip and focus stop off.

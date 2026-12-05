@@ -1,0 +1,47 @@
+---
+base: radix
+title: Loading Button
+description: A button that stays focusable while an action is pending, with a done state, progress, a shortcut chip and a reason when it is off.
+---
+
+<ComponentTabs name="loading-button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/loading-button
+```
+
+## Usage
+
+```tsx
+import { LoadingButton } from "@/components/loading-button";
+```
+
+```tsx
+<LoadingButton loading={saving} loadingText="Saving…" onClick={save}>
+  Save changes
+</LoadingButton>
+```
+
+## Loading
+
+While `loading` is true the button keeps focus, uses `aria-disabled` instead of `disabled`, and swallows clicks, including a submit from Enter in a form field. It keeps a fixed width, because the idle, loading and done labels share one cell. The spinner appears after a short delay, so fast saves do not flash. `loadingText` replaces the label while loading.
+
+It defaults to `type="button"`.
+
+## Done
+
+`done` flashes a check mark with `doneText`. You control when it ends.
+
+## Progress
+
+`progress` (0 to 100) draws a fill along the bottom edge while loading.
+
+## Shortcut
+
+`kbd` shows a key chip in the label and sets `aria-keyshortcuts`. It does not bind the key. Do that in your page.
+
+## Reason
+
+`reason` says why the button is off. It can be a sentence, or blockers with a section, a field and what is needed. The button looks off, stays focusable and explains on hover and focus. A blocker with a `focusId` moves focus to that field on click. Use it instead of `disabled`.

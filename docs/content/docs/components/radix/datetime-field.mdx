@@ -1,0 +1,46 @@
+---
+base: radix
+title: Date Time Field
+description: Form fields for a date and time, a time of day, or a start and end, with the standard label and error layout.
+---
+
+<ComponentTabs name="datetime-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/datetime-field
+```
+
+## Usage
+
+```tsx
+import {
+  DateTimeField,
+  DateTimeRangeField,
+  TimeField,
+} from "@/components/datetime-field";
+```
+
+```tsx
+<DateTimeField
+  label="Check-in opens"
+  value={opens}
+  onChange={setOpens}
+  timeZone="Europe/Berlin"
+/>
+```
+
+Each field wraps its picker in the shared field layout, so `description`, `error`, `required`, `optional`, `hint`, `disabled` and `orientation` work the same as on a text field.
+
+## Date and time
+
+`DateTimeField` holds a UTC ISO string or `undefined`. `timeZone` sets the zone people pick in. `min`, `max`, `clearable`, `placeholder` and `minuteStep` go to the picker.
+
+## Time of day
+
+`TimeField` holds minutes after midnight, or `null`. It has no date and no time zone, and shows a 12-hour clock unless `hour12={false}`.
+
+## Range
+
+`DateTimeRangeField` holds `{ start?: string; end?: string }` as UTC ISO strings.

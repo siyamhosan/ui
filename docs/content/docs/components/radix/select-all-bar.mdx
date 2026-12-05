@@ -1,0 +1,39 @@
+---
+base: radix
+title: Select All Bar
+description: A select-all checkbox for the current page, as a bar above a list or as a bare checkbox for a column header.
+---
+
+<ComponentTabs name="select-all-bar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/select-all-bar
+```
+
+## Usage
+
+```tsx
+import { SelectAllBar, SelectAllCheckbox } from "@/components/select-all-bar";
+```
+
+```tsx
+<SelectAllBar
+  state={state}
+  selectedCount={selected.length}
+  total={items.length}
+  label="teams"
+  onToggle={(checked) => setSelected(checked ? ids : [])}
+/>
+```
+
+## State
+
+`state` is `true`, `false` or `"indeterminate"`. `onToggle` gets the new state: `true` selects the page and `false` clears it.
+
+## Bar and checkbox
+
+`SelectAllBar` shows "Select all 12 on this page" and switches to "3 selected" once rows are picked. Its `label` is a plural noun such as "teams", used in the checkbox's accessible name. It is disabled when `total` is 0.
+
+`SelectAllCheckbox` is the checkbox alone with a tooltip, for a column header. Its `label` sets the tooltip and accessible name, "Select all on page" by default.

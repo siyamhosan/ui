@@ -1,0 +1,47 @@
+---
+base: radix
+title: Confirm Dialog
+description: A confirmation dialog with result screens, for actions that need a clear yes or no.
+---
+
+<ComponentTabs name="confirm-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/confirm-dialog
+```
+
+## Usage
+
+```tsx
+import { ConfirmDialog, ConfirmButton } from "@/components/confirm-dialog";
+```
+
+```tsx
+<ConfirmButton
+  title="Publish schedule?"
+  confirmLabel="Publish"
+  onConfirm={async () => {
+    await publish();
+  }}
+>
+  <Button>Publish</Button>
+</ConfirmButton>
+```
+
+## Controlled
+
+`ConfirmButton` wraps its child as the trigger. Use `ConfirmDialog` with `open` and `onOpenChange` to control it yourself.
+
+## Guarding the action
+
+- `destructive` gives the icon and Confirm button destructive styling. Focus always starts on Cancel.
+- `confirmPhrase` makes the user type an exact phrase first.
+- `reason` shows a reason field, and its trimmed text is passed to `onConfirm`. With `required: true`, Confirm stays disabled until it is filled.
+- `impact` lists what the action will change.
+- `confirmDisabled` disables Confirm from outside, and `confirmDisabledReason` says why under the button.
+
+## Result screens
+
+After confirming, the dialog stays open and shows a pending state, then a success screen or a failure screen with a retry. Pass `success` copy, or return a string or `{ title, description }` from `onConfirm`, to word the success screen. Pass `success={false}` to close at once instead and show a failure inline. Use `pendingLabel` and `pendingNote` for long actions.

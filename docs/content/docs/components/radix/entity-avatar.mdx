@@ -1,0 +1,39 @@
+---
+base: radix
+title: Entity Avatar
+description: An avatar for a person, team or organisation, with an initials fallback, and a stack for groups.
+---
+
+<ComponentTabs name="entity-avatar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/entity-avatar
+```
+
+## Usage
+
+```tsx
+import { AvatarStack, EntityAvatar } from "@/components/entity-avatar";
+```
+
+```tsx
+<EntityAvatar name="Ana Costa" imageUrl={user.photo} />
+```
+
+The name gives the initials, so the image is treated as decoration next to it.
+
+## Shape and fallback
+
+Use `shape="circle"` for people and `shape="square"` for teams and organisations. Without an image, the initials sit on a colour taken from the name, so the same name always gets the same colour. `fallback="muted"` uses quiet grey instead, for when there is no real name yet.
+
+`size` is `xs`, `sm`, `md`, `lg` or `xl`.
+
+## Images
+
+`thumbUrl` is a small copy of the image. It's shown instead of `imageUrl`, and the original loads only if the thumbnail fails. When an image preview is available on the page, clicking the avatar opens the original. Set `preview={false}` to turn that off.
+
+## Avatar stack
+
+`AvatarStack` overlaps a group of avatars and shows `+N` past `max`. Its accessible name lists the names it shows and counts the rest, such as "Ana Costa, Ben Okafor and 2 more". `label` overrides it.

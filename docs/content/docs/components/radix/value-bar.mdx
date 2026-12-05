@@ -1,0 +1,29 @@
+---
+base: radix
+title: Value Bar
+description: A number with a thin proportional bar beside it, for table cells where the value matters more than a chart.
+---
+
+<ComponentTabs name="value-bar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/value-bar
+```
+
+## Usage
+
+```tsx
+import { ValueBar } from "@/components/value-bar";
+```
+
+```tsx
+<ValueBar value={29} max={48}>
+  29 pts
+</ValueBar>
+```
+
+`value` is shown against `max`, the value that fills the bar. A `max` of zero or less gives an empty bar, and a value past `max` is capped at full.
+
+The bar is decorative. The number you pass as `children` is the information, so format it as you want it read.

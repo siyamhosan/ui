@@ -1,0 +1,51 @@
+---
+base: radix
+title: Dialog
+description: A modal window for focused tasks such as a short form or a detail view.
+---
+
+<ComponentTabs name="dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/dialog
+```
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+```
+
+```tsx
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="outline">Rename event</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Rename event</DialogTitle>
+      <DialogDescription>The new name shows on the registration page.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button>Save</Button>
+      </DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+## Close button
+
+`DialogContent` shows a close button in the top-right corner. Pass `showCloseButton={false}` to hide it. `DialogFooter` takes `showCloseButton` to add an outline Close button after its children.

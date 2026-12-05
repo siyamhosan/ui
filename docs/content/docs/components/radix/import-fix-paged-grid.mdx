@@ -1,0 +1,57 @@
+---
+base: radix
+title: Import Fix Paged Grid
+description: The import fix grid for files of any size, where you pass only the visible page along with the true counts.
+---
+
+<ComponentTabs name="import-fix-paged-grid-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/import-fix-paged-grid
+```
+
+## Usage
+
+```tsx
+import {
+  ImportFixPagedGrid,
+  type PagedFixRow,
+} from "@/components/import-fix-paged-grid";
+```
+
+```tsx
+<ImportFixPagedGrid
+  rows={pageRows}
+  fields={fields}
+  views={views}
+  view={view}
+  onViewChange={setView}
+  search={search}
+  onSearchChange={setSearch}
+  total={total}
+  page={page}
+  pageSize={50}
+  onPageChange={setPage}
+  verdict="12 rows have errors. Fix or skip them to import."
+  blocked
+  onClearFilters={clearFilters}
+/>
+```
+
+## You own the rows
+
+The grid never sees the whole file. Pass only the visible page in `rows`, and the true figures in `views` (each with a `count`) and `total`. Each row has `n`, its number in the file, so a page of problems from row 8,114 says so.
+
+## Views and search
+
+`views` are status filters with counts, such as "Needs a look" first, then Errors, Heads-up and All. `search` and `onSearchChange` drive the search box. Changing either should reset `page` to 1.
+
+## Verdict
+
+`verdict` is one line saying what imports or what blocks it. Set `blocked` to show it as a blocker. `banner` adds a line above the table, for example "Showing one problem".
+
+## Editing
+
+Cells work as in Import Fix Grid: Enter or leaving saves through `onEdit`, Escape undoes, and `onSkip` and `onRestore` handle the row actions. `onClearFilters` is shown on an empty page and should put the view and search back.

@@ -1,0 +1,50 @@
+---
+base: radix
+title: Upload Queue
+description: A multi-file intake with a dropzone, type and size checks, an overall progress line and a row for each file.
+---
+
+<ComponentTabs name="upload-queue-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/upload-queue
+```
+
+## Usage
+
+```tsx
+import { UploadQueue } from "@/components/upload-queue";
+```
+
+```tsx
+<UploadQueue
+  items={items}
+  onFiles={(files) => startUploads(files)}
+  onRetry={retry}
+  onRemove={remove}
+  accept={["image/*", ".pdf"]}
+  maxSizeBytes={10 * 1024 * 1024}
+/>
+```
+
+## Controlled
+
+You own `items` and do the uploading. The queue calls `onFiles` with the files that passed its checks, and you add them to `items` and update each item's `status` and `progress` as the upload runs.
+
+An item has an `id`, `name`, `size` and `status`: `queued`, `uploading`, `done` or `error`. `progress` is 0 to 100 while uploading, and `error` is the reason shown on a failed row.
+
+## Checks
+
+`accept` takes MIME types, patterns such as `image/*` and extensions such as `.csv`. `maxSizeBytes` sets the size limit. Files that fail are not passed to `onFiles`. A dismissible warning lists each name with its reason, such as "Type not allowed" or "Over 10 MB".
+
+## Rows
+
+Each row shows a preview, name, size, state and either a Cancel button while uploading or a Remove button. A failed row also has Retry when `onRetry` is set. An item with a `file` of an image type gets a real thumbnail, and `renderPreview` replaces the preview.
+
+A line above the rows reads "3 of 4 uploaded, 1 failed" with an overall progress bar.
+
+## Other props
+
+`multiple` allows several files at once, `hint` adds help text to the dropzone, and `disabled` blocks the dropzone and the row buttons.

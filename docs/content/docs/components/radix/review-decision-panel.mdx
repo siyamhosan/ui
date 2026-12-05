@@ -1,0 +1,49 @@
+---
+base: radix
+title: Review Decision Panel
+description: A side panel for deciding on one pending item, with its status, an issue list and approve, request changes and reject actions.
+---
+
+<ComponentTabs name="review-decision-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/review-decision-panel
+```
+
+## Usage
+
+```tsx
+import { ReviewDecisionPanel } from "@/components/review-decision-panel";
+```
+
+```tsx
+<ReviewDecisionPanel
+  status={<StatusBadge tone="warning" label="Awaiting review" />}
+  issues={issues}
+  onDecide={async (decision, reason) => {
+    await save(decision, reason);
+  }}
+/>
+```
+
+## Issues
+
+Each issue has a `label`, an optional `detail` and a `severity` of `blocking` or `warning`. A blocking issue disables every action marked `blockedByIssues`, and the reason is printed under the buttons as text. `onIssueClick` makes issues clickable, for example to jump to the field.
+
+## Decisions
+
+By default the panel offers Approve, Request changes and Reject. `requireReason` picks which of them ask for a reason in a dialog first. `onDecide` gets the decision and the reason, which is an empty string when none was asked. If it throws, the panel stays open and shows the message.
+
+## Custom actions
+
+Pass `actions` for any other set. Each action can set `requiresReason`, a `confirm` dialog, `shortcut`, `disabledReason`, `blockedByIssues` and `group: "more"` to tuck it under a toggle.
+
+## Decided state
+
+Pass `decided` once a decision is recorded. The panel becomes read-only and shows who decided, when and the note.
+
+## Navigation and shortcuts
+
+`nav` adds previous and next buttons with a position. `shortcuts` turns on J and K plus each action's key while focus is outside text fields.

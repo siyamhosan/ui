@@ -1,0 +1,37 @@
+---
+base: radix
+title: Retry Notice
+description: A callout for a small read that failed inside a page that otherwise works, with the reason and a Try again button.
+---
+
+<ComponentTabs name="retry-notice-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/retry-notice
+```
+
+## Usage
+
+```tsx
+import { RetryButton, RetryNotice } from "@/components/retry-notice";
+```
+
+```tsx
+<RetryNotice title="Venues did not load" onRetry={refetch} retrying={isFetching}>
+  The venue service did not respond.
+</RetryNotice>
+```
+
+## Tone
+
+`tone` is `warning` by default, for a side check the page can live without. Use `error` when the thing someone is working on cannot load. Use `ViewState` when a whole view fails.
+
+## Retrying
+
+Set `retrying` while the request is in flight. The button shows a spinner and blocks a second click. `retryLabel` changes the button text, and `compact` makes the callout smaller.
+
+## Retry button
+
+`RetryButton` is the button on its own, for places where a callout is too much.

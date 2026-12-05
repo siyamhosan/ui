@@ -1,0 +1,48 @@
+---
+base: radix
+title: Step Accordion
+description: Vertical steps on a page with one open at a time, a summary on each closed step and Back and Continue buttons under the open one.
+---
+
+<ComponentTabs name="step-accordion-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/step-accordion
+```
+
+## Usage
+
+```tsx
+import { StepAccordion } from "@/components/step-accordion";
+```
+
+```tsx
+const [current, setCurrent] = useState("details");
+const [completed, setCompleted] = useState<string[]>([]);
+
+<StepAccordion
+  steps={steps}
+  current={current}
+  onCurrentChange={setCurrent}
+  completed={completed}
+  onNext={(id) => setCompleted((done) => [...done, id])}
+/>;
+```
+
+## Controlled
+
+You own `current` and `completed`. Store `current` in the URL to let people resume where they left off; `resumeId(steps, completed)` from `step-accordion-logic` gives the step to resume at.
+
+## Validating a step
+
+`onNext(id)` runs when Continue (`nextLabel`) or Finish (`finishLabel`) is pressed. Validate there and add `id` to `completed`. Return `false`, or reject, to keep the user on the step. Otherwise the next step opens. On the last step nothing opens, so this is where you submit. It may be async, and the button shows a busy state while it runs.
+
+## Mode
+
+`sequential` (the default) keeps a step locked until every earlier step is completed. Completed steps stay reachable. `free` opens any step. A step with `locked: true` never opens, and Continue and Back skip it.
+
+## Progress
+
+A compact StepRail with a "Step 2 of 4: Venue" caption and a progress bar sits above the list. Turn it off with `showProgress={false}`.

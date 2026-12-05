@@ -1,0 +1,37 @@
+---
+base: radix
+title: Badge
+description: A small label for a status, count or category.
+---
+
+<ComponentTabs name="badge-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/badge
+```
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+```
+
+```tsx
+<Badge variant="success">Live</Badge>
+```
+
+## Variants
+
+`default`, `secondary`, `outline`, `ghost` and `link` are plain styles. `success`, `warning`, `info`, `danger` and `neutral` are tones: a tinted surface with a small coloured dot. The dot is hidden when the badge has an icon. `destructive` is an alias of `danger`.
+
+## As child
+
+Use `asChild` to render the badge as a link or another element.
+
+```tsx
+<Badge asChild>
+  <a href="/events">Events</a>
+</Badge>
+```

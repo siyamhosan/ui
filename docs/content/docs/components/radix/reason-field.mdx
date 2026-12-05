@@ -1,0 +1,35 @@
+---
+base: radix
+title: Reason Field
+description: A text area for the reason behind an action, with a minimum length and a counter of what is still needed.
+---
+
+<ComponentTabs name="reason-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/reason-field
+```
+
+## Usage
+
+```tsx
+import { ReasonField } from "@/components/reason-field";
+```
+
+```tsx
+<ReasonField value={reason} onChange={setReason} minLength={20} />
+```
+
+## Validation
+
+The field is required by default, and the label is "Reason". While the text is shorter than `minLength`, the description shows how many more characters are needed. The error appears once the field was touched, or when `showError` is set after a failed submit.
+
+`error` is for a server-side message and wins over local validation. Set `required={false}` to mark the field optional.
+
+## Single line
+
+`multiline={false}` renders a one-line input without a counter. `maxLength` defaults to 500.
+
+`reasonProblem` is exported from the logic file for checking a reason before submitting.

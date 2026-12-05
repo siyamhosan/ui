@@ -1,0 +1,44 @@
+---
+base: radix
+title: Studio Shell
+description: The frame of an editor with a toolbar on top, layers, canvas and properties in the middle and an optional strip below.
+---
+
+<ComponentTabs name="studio-shell-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/studio-shell
+```
+
+## Usage
+
+```tsx
+import { StudioShell } from "@/components/studio-shell";
+```
+
+```tsx
+<StudioShell
+  toolbar={<StudioToolbar {...toolbar} />}
+  layers={<LayerList {...layers} />}
+  canvas={<CanvasViewport controller={viewport}>{artwork}</CanvasViewport>}
+  properties={<PropertiesPanel>{sections}</PropertiesPanel>}
+/>
+```
+
+The shell only lays out slots. Fill them with `StudioToolbar`, `CanvasViewport`, `LayerList` and `PropertiesPanel`. `layers`, `properties` and `strip` are optional.
+
+## Layout
+
+From the `lg` breakpoint the three columns sit side by side and scroll on their own. In a narrow shell the side columns shrink so the canvas keeps at least 40% of the width. Below `lg` the canvas comes first and the two side panels share one slot under it, switched by a Layers and Properties control, so a phone never squeezes the canvas. The demo shows the side-by-side layout when the window is wide enough.
+
+`canvasLabel` puts the canvas in that switch too, for editors whose side panels are the main work on a phone. `panel` and `onPanelChange` control the switch.
+
+## Height
+
+`height` is a CSS height for the working area, `28rem` by default. `"fill"` takes the parent's height. `"well"` ends the shell at the bottom of the page from `lg` up, never under `minHeightRem`.
+
+## Resizable panels
+
+`resizable` lets people drag the side panels from `lg` up, with arrow keys on a focused handle. `autoSaveId` remembers the widths in this browser under that key.

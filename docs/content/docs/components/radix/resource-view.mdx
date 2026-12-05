@@ -1,0 +1,39 @@
+---
+base: radix
+title: Resource View
+description: The toolbar, filter chips, loading and empty states, bulk bar and pagination that Resource List and Resource Table share.
+---
+
+<ComponentTabs name="resource-view-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/resource-view
+```
+
+## Usage
+
+```tsx
+import { ResourceView } from "@/components/resource-view";
+```
+
+```tsx
+<ResourceView label="events" itemCount={events.length} skeleton="list">
+  <EventRows events={events} />
+</ResourceView>
+```
+
+## When to use it
+
+Most pages should use [Resource List](/docs/components/radix/resource-list) or [Resource Table](/docs/components/radix/resource-table). Use `ResourceView` directly when the rows are something else, such as cards, and you still want the same chrome and states.
+
+## Props
+
+`itemCount` is the number of rows on screen. `skeleton` is a built-in variant or your own node, shown on the first load. `children` are the rows.
+
+`ResourceView` does not fetch. Pass the async status in `load`, and the query, filters and page through `search`, `filters` and `pagination`.
+
+## States
+
+It picks one of skeleton, error, empty, no results or rows. No results shows when filters are active and `filters.onClear` is set. Empty shows `empty` when nothing exists at all.

@@ -1,0 +1,48 @@
+---
+base: radix
+title: Schedule Strip
+description: A one-lane bar for a day of windows, with a now line and overlap marking, meant to sit above the table that lists them.
+---
+
+<ComponentTabs name="schedule-strip-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/schedule-strip
+```
+
+## Usage
+
+```tsx
+import { ScheduleStrip } from "@/components/schedule-strip";
+```
+
+```tsx
+<ScheduleStrip
+  items={windows}
+  windowStart="2026-11-02T05:00:00Z"
+  windowEnd="2026-11-02T15:00:00Z"
+  timezone="UTC"
+/>
+```
+
+## Items
+
+Each item has an `id`, `startsAt`, `endsAt`, a short `label` and an optional `tone`. Times are ISO instants. The axis runs from `windowStart` to `windowEnd` and labels in `timezone`, an IANA zone such as `Asia/Dhaka`.
+
+## Selection
+
+Pass `onSelect` to make bars buttons, and `selectedId` to tie a bar to a row in the table below. Without `onSelect` the bars still take focus and show a tooltip.
+
+## Now line
+
+`nowMs` draws a line at that time. Leave it out to hide it.
+
+## Overlaps
+
+Overlapping windows stack in rows. Two at once is normal and shows nothing. Three or more at the same time get a dashed edge, a warning icon and a line under the bars that says when, such as "3 items run at the same time".
+
+`overlapAt` sets how many at once count as an overlap, and `itemNoun` names the items in that line, so `itemNoun="windows"` reads "3 windows run at the same time".
+
+For several lanes use [Schedule Timeline](/docs/components/radix/schedule-timeline).

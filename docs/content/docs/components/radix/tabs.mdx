@@ -1,0 +1,41 @@
+---
+base: radix
+title: Tabs
+description: Switch between related views in the same place.
+---
+
+<ComponentTabs name="tabs-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/tabs
+```
+
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+```
+
+```tsx
+<Tabs defaultValue="overview">
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="schedule">Schedule</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">Overview content.</TabsContent>
+  <TabsContent value="schedule">Schedule content.</TabsContent>
+</Tabs>
+```
+
+## Line
+
+`variant="line"` on `TabsList` swaps the filled background for an underline on the active tab.
+
+<ComponentTabs name="tabs-line-demo" />
+
+## Vertical
+
+Set `orientation="vertical"` on `Tabs` to stack the list beside the content.
+

@@ -1,0 +1,44 @@
+---
+base: radix
+title: Combobox
+description: A searchable popover picker with rich option cards, for single or multiple choice.
+---
+
+<ComponentTabs name="combobox-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/combobox
+```
+
+## Usage
+
+```tsx
+import { OptionCombobox } from "@/components/combobox";
+```
+
+```tsx
+<OptionCombobox
+  options={options}
+  value={value}
+  onValueChange={setValue}
+  placeholder="Choose a region"
+/>
+```
+
+## Multiple
+
+Set `multiple` to pick several options. The trigger shows chips, up to `maxChips`, then "+N". `allLabel` names the select-all card and the trigger text when everything is chosen.
+
+## Options
+
+Options can have a `description`, `icon`, `image`, `meta`, `badge`, `group`, extra search `keywords` and `disabled`. `value` is always an array of option values, with zero or one entries in single mode. `clearable` adds a clear button, and `emptyOptionLabel` adds a first "none" option in single mode.
+
+## Label
+
+Pass `labelledBy` with the id of a visible label. The trigger is named by the label and its current value.
+
+## Async and creatable
+
+Pass `onSearch` to load options yourself. Client filtering is then off, so debounce the query. Use `loading` while it runs. Set `creatable` to offer a row that uses the typed text when it matches no option, and `onCreate` to save it.

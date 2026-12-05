@@ -1,0 +1,43 @@
+---
+base: radix
+title: Theme Swatch
+description: A tiny preview of a theme, showing its colours and button shape, for pickers and anywhere a theme is named.
+---
+
+<ComponentTabs name="theme-swatch-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/theme-swatch
+```
+
+## Usage
+
+```tsx
+import { ThemeSwatch } from "@/components/theme-swatch";
+```
+
+```tsx
+<ThemeSwatch
+  shape="chamfer"
+  colors={{
+    background: "#fff7ed",
+    foreground: "#431407",
+    primary: "#ea580c",
+    landingBase: "#fed7aa",
+  }}
+/>
+```
+
+The swatch draws the landing colour behind a page-coloured card, a text line and a button chip in the main colour.
+
+## Shape
+
+`shape` is the corner family of the theme's buttons: `rounded`, `chamfer`, `notch`, `angled` or `corner`. The chip is cut with a clip path, so the shape reads even at icon size.
+
+## Size
+
+`size` is `sm`, `md` (the default) or `fill`. `fill` takes its container's size, such as the icon tile of a picker option. A `className` can set any other size.
+
+The swatch is decorative and hidden from screen readers, so put the theme's name next to it.

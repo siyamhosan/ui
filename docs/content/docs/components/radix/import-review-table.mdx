@@ -1,0 +1,47 @@
+---
+base: radix
+title: Import Review Table
+description: A validation step for a bulk import that lists each parsed row with its status, the reason and a Fix, Skip or Restore action.
+---
+
+<ComponentTabs name="import-review-table-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/import-review-table
+```
+
+## Usage
+
+```tsx
+import {
+  ImportReviewTable,
+  type ImportRow,
+} from "@/components/import-review-table";
+```
+
+```tsx
+<ImportReviewTable
+  rows={rows}
+  columns={[{ id: "team", header: "Team", cell: (raw) => raw?.team }]}
+  filter={filter}
+  onFilterChange={setFilter}
+  onSkip={(id) => skip(id)}
+  onRestore={(id) => restore(id)}
+/>
+```
+
+## Rows
+
+Each `ImportRow` has an `id`, a `status` (`ok`, `warning`, `error` or `skipped`), optional `messages` shown in the Issue column, and the parsed record in `raw`. When the server only reports row numbers and messages, leave `raw` out and read the row in `ImportColumn.cell`.
+
+## Actions
+
+`renderFix` adds a Fix button to error and warning rows. It receives the row and a `done` function, and you return the inline editor. `onSkip` drops a row and `onRestore` brings it back.
+
+A verdict line says whether the import can go on. With errors, "Skip all errors" calls `onSkipMany`, or `onSkip` for each row when it is not set.
+
+## Layout
+
+Rows have a fixed height with zebra striping, and 25 load at a time. Use `loading` for the parsing state and `empty` to replace the empty state. For editing cells in place, see Import Fix Grid.

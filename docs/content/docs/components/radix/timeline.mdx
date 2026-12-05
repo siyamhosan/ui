@@ -1,0 +1,43 @@
+---
+base: radix
+title: Timeline
+description: Events joined by a rail, as a list down the page or a strip of steps, each with a tone dot or an icon.
+---
+
+<ComponentTabs name="timeline-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/timeline
+```
+
+## Usage
+
+```tsx
+import { Timeline, TimelineItem } from "@/components/timeline";
+```
+
+```tsx
+<Timeline>
+  <TimelineItem tone="success">
+    <p className="text-sm font-medium">Registration confirmed</p>
+    <p className="text-xs text-muted-foreground">2 days ago</p>
+  </TimelineItem>
+  <TimelineItem tone="info">
+    <p className="text-sm font-medium">Schedule emailed</p>
+  </TimelineItem>
+</Timeline>
+```
+
+Each item holds free-form content. The content decides the layout.
+
+## Tone and icon
+
+`tone` is `success`, `warning`, `error`, `info` or `neutral`. By default an item shows a dot in that tone. Pass `icon` to show the icon on a tinted tile instead.
+
+Tone and icon are decoration. Put the meaning in the text too.
+
+## Orientation
+
+`orientation="vertical"` is the default. `horizontal` is a strip of steps that scrolls sideways when it does not fit. Items show in the order you pass them.

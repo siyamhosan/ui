@@ -63,8 +63,9 @@ for (const base of BASES) {
 
 async function detectServer(): Promise<ServerInfo> {
   // Use the first hook or component to test server availability.
-  const testStyleName = `${BASES[0]?.name ?? "base"}-${DEFAULT_STYLE}`;
-  const testItemName = HOOKS[0]?.name ?? COMPONENTS[0]?.name ?? "utils";
+  const testItem = HOOKS[0] ?? COMPONENTS[0];
+  const testStyleName = `${testItem?.base ?? BASES[0]?.name ?? "base"}-${DEFAULT_STYLE}`;
+  const testItemName = testItem?.name ?? "utils";
 
   // Check local servers first.
   for (const url of LOCAL_URLS) {
@@ -122,7 +123,7 @@ async function testItem(item: RegistryItem, url: string): Promise<TestResult> {
 async function main(): Promise<void> {
   const startTime = Date.now();
 
-  console.log("🧪 Dice UI Registry Test");
+  console.log("🧪 UI Registry Test");
   console.log("=======================\n");
 
   // Detect server.

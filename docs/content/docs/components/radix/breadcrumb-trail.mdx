@@ -1,0 +1,33 @@
+---
+base: radix
+title: Breadcrumb Trail
+description: A location trail of any depth that collapses its middle levels into a menu.
+---
+
+<ComponentTabs name="breadcrumb-trail-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/breadcrumb-trail
+```
+
+## Usage
+
+```tsx
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
+```
+
+```tsx
+<BreadcrumbTrail
+  crumbs={[
+    { label: "Workspace", href: "/" },
+    { label: "Events", href: "/events" },
+    { label: "Spring Cup" },
+  ]}
+/>
+```
+
+## Collapsing
+
+The last crumb is the current page and has no `href`. When the trail is longer than `maxVisible` (4 by default), the middle collapses into a menu that still links to every hidden level. Set `loading` on a crumb to show a skeleton while its label loads.

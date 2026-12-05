@@ -1,0 +1,36 @@
+---
+base: radix
+title: Collapsible
+description: A section that expands and collapses to show or hide extra content.
+---
+
+<ComponentTabs name="collapsible-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/collapsible
+```
+
+## Usage
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+```
+
+```tsx
+<Collapsible>
+  <CollapsibleTrigger asChild>
+    <Button variant="ghost">Toggle</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>Hidden until opened.</CollapsibleContent>
+</Collapsible>
+```
+
+## Controlled
+
+Pass `open` and `onOpenChange` to control the state, or `defaultOpen` to start expanded.

@@ -1,0 +1,34 @@
+---
+base: radix
+title: Sort Header Button
+description: A sortable column caption for list headers that are not a real table.
+---
+
+<ComponentTabs name="sort-header-button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/sort-header-button
+```
+
+## Usage
+
+```tsx
+import { SortHeaderButton } from "@/components/sort-header-button";
+```
+
+```tsx
+<SortHeaderButton
+  label="Team"
+  active={sort === "name"}
+  order={order}
+  onSort={() => toggle("name")}
+/>
+```
+
+## Behaviour
+
+It shows a neutral icon when inactive, and an up or down arrow for `order` when `active`. Its accessible name says the current direction and that pressing reverses it. You own the sort state, and `onSort` runs on click.
+
+Real tables should use `aria-sort` on the header cell instead. [Resource List](/docs/components/radix/resource-list) uses this button for its captions.

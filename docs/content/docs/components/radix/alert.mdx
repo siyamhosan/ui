@@ -1,0 +1,35 @@
+---
+base: radix
+title: Alert
+description: A callout for a message in the page flow, with default, success, warning, info and danger variants.
+---
+
+<ComponentTabs name="alert-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/alert
+```
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+```
+
+```tsx
+<Alert variant="warning">
+  <TriangleAlertIcon />
+  <AlertTitle>Venue capacity almost reached</AlertTitle>
+  <AlertDescription>12 seats left for the Friday session.</AlertDescription>
+</Alert>
+```
+
+## Variants
+
+`variant` is `default`, `success`, `warning`, `info` or `danger`. `destructive` is an alias of `danger`.
+
+## Icons
+
+An icon placed directly inside `Alert` gets its own column. In the `success`, `warning`, `info` and `danger` variants it takes the variant's colour. Without an icon, the text spans the full width.

@@ -1,0 +1,53 @@
+---
+title: Theming
+description: Install the UI theme for its colour tokens, depth ladder, tone palette and button styles.
+---
+
+Every component reads its colours, shadows and timing from CSS variables. The `theme` item sets them, for light and dark mode, and adds the few global rules the components rely on.
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/theme
+```
+
+This adds the variables to your global CSS file and copies `styles/ui.css`. Import it from that global CSS file, after Tailwind:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/ui.css";
+```
+
+`ui.css` defines the `btn-hover`, `btn-active` and `btn-focus` variants that the button uses, two registered properties that let button gradients ease on hover, focus outlines, cursors, thin scrollbars and the reduced-motion rules.
+
+## Tokens
+
+Alongside the usual shadcn/ui variables (`--background`, `--primary`, `--border` and so on), the theme adds these.
+
+| Group | Variables | Used for |
+| --- | --- | --- |
+| Tones | `--success`, `--warning`, `--info`, `--danger` and their `-soft` backgrounds, `--neutral-soft` | Status badges, callouts, outcomes. Text on a `-soft` background stays `--foreground`. |
+| Surfaces | `--surface`, `--surface-raised`, `--surface-sunken`, `--frame`, `--edge` | The page canvas sits under white surfaces; raised is for popovers and dialogs, sunken for table headers and field wells, frame for the app shell. |
+| Depth | `--depth-sm`, `--depth-md`, `--depth-lg`, `--depth-field`, `--depth-thumb`, `--depth-well`, `--depth-bar` | Layered shadows: small things, cards, floating layers, pressed-in fields, switch and slider thumbs, the recessed page area, a sticky header. |
+| Brand | `--brand-soft`, `--brand-ink` | A calm wash for active navigation and selected rows, and readable brand text on it. |
+| Buttons | `--btn-to`, `--btn-ink`, `--btn-{danger,success,warning,info}-to`, `--btn-{tone}-fg`, `--btn-{tone}-ink`, `--btn-neutral-*`, `--btn-sec-*` | One base colour per solid tone. The lighter top (`-from`) and darker border (`-edge`) are derived from it. |
+| Categories | `--cat-1` to `--cat-6` | Fills for parts with no order and no status, such as segment bars. |
+| Schedule | `--sky-night`, `--sky-sunrise`, `--sky-day`, `--sky-sunset`, `--sky-sun-ink`, `--sky-moon-ink` | Time-of-day tints behind schedule timelines. |
+| Ranks | `--medal-gold`, `--medal-silver`, `--medal-bronze`, `--medal-ink` | Podium chips for ranks 1 to 3. |
+| Avatars | `--avatar-l`, `--avatar-c` | Lightness and chroma of generated avatar fills; the hue comes from the name. |
+| Motion | `--dur-fast`, `--dur-base`, `--dur-slow` | Transition durations. |
+| Controls | `--control-border` | Borders of inputs, checkboxes and switch tracks, at least 3:1 against the surface. |
+
+## Retuning a tone
+
+Change a solid tone's base colour and its lighter top, border and hover follow:
+
+```css
+:root {
+  --btn-to: oklch(0.55 0.2 290);
+  --btn-ink: oklch(0.45 0.19 290);
+}
+```
+
+The type face is [Figtree](https://fonts.google.com/specimen/Figtree), with [Geist Mono](https://vercel.com/font) for code and numbers.

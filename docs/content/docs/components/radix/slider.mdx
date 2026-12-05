@@ -1,0 +1,32 @@
+---
+base: radix
+title: Slider
+description: A draggable control for picking a number or a range.
+---
+
+<ComponentTabs name="slider-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/slider
+```
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/ui/slider";
+```
+
+```tsx
+<Slider defaultValue={[40]} max={100} thumbLabel="Capacity" />
+```
+
+## Range
+
+One value in `value` or `defaultValue` gives one thumb. Two values give a range with two thumbs. With neither, it starts with one thumb at `min`.
+
+## Accessible names
+
+`thumbLabel` sets the thumb's accessible name. With a range, pass an array to name each thumb in order. `thumbValueText` does the same for the spoken value, for example `"1:20 of 4:00"`.
+

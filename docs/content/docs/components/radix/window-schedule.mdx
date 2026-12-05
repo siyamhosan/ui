@@ -1,0 +1,52 @@
+---
+base: radix
+title: Window Schedule
+description: An open and close window with its live phase, a countdown to the next change and an invalid-range message.
+---
+
+<ComponentTabs name="window-schedule-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/window-schedule
+```
+
+## Usage
+
+```tsx
+import { WindowSchedule } from "@/components/window-schedule";
+```
+
+```tsx
+const [schedule, setSchedule] = useState<WindowValue>({
+  enabled: true,
+  opensAt: "2026-11-05T09:00:00Z",
+  closesAt: "2026-11-12T18:00:00Z",
+  timezone: "UTC",
+});
+
+<WindowSchedule value={schedule} onChange={setSchedule} timezones={["UTC", "Asia/Dhaka"]} />;
+```
+
+## Value
+
+`opensAt` and `closesAt` are ISO strings or `null`. `timezone` is an IANA name. `enabled` is the switch. A window that is off reads "Not scheduled".
+
+## Phases
+
+The status badge and sentence follow the clock: "Not open yet" and "Opens in 2d 4h", "Open" and "Closes in 3h 10m", or "Closed 2d ago". While editing, an unfinished window reads "Incomplete" and one that closes before it opens reads "Invalid range", with the message shown on the range field. The clock re-reads every 30 seconds.
+
+A three-step track under the field marks Before, Open and Closed.
+
+## Variants
+
+`field` (the default) edits the window: a switch, a date-time range, an optional timezone select and the phase. It needs `onChange`. `timezones` fills the select, and without it the select is hidden.
+
+`label` and `description` word the switch, `error` replaces the range field's message, and `disabled` locks the controls.
+
+`summary` is read-only, for overviews: the phase, the countdown and the dates in the window's time zone.
+
+## Fixed clock
+
+`now` fixes the clock, for demos and tests. By default the component waits until it has mounted before reading the time, so server and client markup match.

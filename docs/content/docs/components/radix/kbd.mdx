@@ -1,0 +1,28 @@
+---
+base: radix
+title: Kbd
+description: A key cap for showing a keyboard shortcut.
+---
+
+<ComponentTabs name="kbd-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/kbd
+```
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+```
+
+```tsx
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+Inside a tooltip, `Kbd` switches to colours that read on the tooltip background.

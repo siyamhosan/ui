@@ -1,0 +1,39 @@
+---
+base: radix
+title: Entity Identity
+description: An avatar with a name and one quiet line of detail, for people, teams and other records in lists and headers.
+---
+
+<ComponentTabs name="entity-identity-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/entity-identity
+```
+
+## Usage
+
+```tsx
+import { EntityIdentity } from "@/components/entity-identity";
+```
+
+```tsx
+<EntityIdentity name="Ana Costa" secondary="ana@example.com" />
+```
+
+Long names and secondary text truncate instead of wrapping.
+
+## Slots
+
+- `status` goes after the name, such as a status badge. It never shrinks, and moves under the name when it no longer fits.
+- `trailing` is right-aligned, for actions or a role select. It wraps under the identity in a narrow parent.
+- `copyId` adds a copy button for an id next to the secondary line.
+
+## Link
+
+`href` makes the name a link. Add `external` for off-site profiles, which opens a new tab with `rel="noopener noreferrer"`.
+
+## Layout and size
+
+`layout="stacked"` centres everything under the avatar, for profile cards. `size` is `sm`, `md` or `lg`. `shape` and `avatarFallback` go to the avatar.

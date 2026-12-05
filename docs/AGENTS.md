@@ -6,8 +6,10 @@ Follow these steps when setting up a new UI component.
 
 UI supports multiple UI base libraries. When creating a component, specify which base to use:
 
-- **Base UI** (default): `docs/registry/bases/base/`
-- **Radix UI**: `docs/registry/bases/radix/`
+- **Radix UI** (default): `docs/registry/bases/radix/`
+- **Base UI**: `docs/registry/bases/base/`
+
+Every component the registry ships today is in the Radix base: the primitives in `ui/`, and the larger blocks and patterns in `components/`, with shared helpers in `lib/` and `hooks/`. They take their look from the `theme` item (`docs/registry/bases/radix/styles/`), written with plain Tailwind classes and theme tokens rather than `cn-*` markers.
 
 ## Steps
 
@@ -152,7 +154,7 @@ When asked to set up only the component, do steps 1 and 3 with a single demo.
 - Style a component with `cn-*` markers like shadcn/ui: `className={cn("cn-widget-trigger group/widget-trigger", className)}`, with its classes in `docs/registry/styles/style-new-york.css` as `.cn-widget-trigger { @apply ...; }`, written in shadcn's New York classes (`h-9 rounded-md shadow-xs` inputs, `rounded-sm` items). Keep `group/*`, `peer/*` and `dark` next to the marker, since `@apply` can't take them.
 - Where a part is a shadcn primitive (an input, a popup, a menu item), use shadcn's own marker instead of a copy, like `cn-dropdown-menu-content`, so it gets shadcn's exact classes in every style.
 - Put markers where `transformStyle` compiles them: `cva()` base and `variants`, `className` attributes, `className: cn(...)` properties and `mergeProps`. `pnpm build:registry` compiles them per style, and `pnpm dev` regenerates the style maps when a style file changes. After changing `style-new-york.css`, run `pnpm --filter docs styles:sync` to generate all eight `style-*.css` files. Don't edit those by hand: the generator restyles each marker like the shadcn part it copies (`docs/registry/styles/shadcn/roles.json`, refreshed by `shadcn:sync`), and a test fails when they're out of date. If the generator picks the wrong shadcn part for a rule, pin it with a comment right above the rule in `style-new-york.css`, like `/* @role cn-dropdown-menu-content */`, so it takes that part's classes in every style. When a style needs a hand-tuned rule, put it in `docs/registry/styles/overrides/style-[style].css` (same `.style-[style] { .cn-x { @apply ...; } }` format) and rerun `styles:sync`; an override wins over the generated rule for that style.
-- shadcn/ui components in `docs/registry/bases/[base]/ui` come from shadcn's marker source, not the CLI. Update them with `pnpm --filter docs shadcn:sync`, which pins a commit, re-applies our patches and vendors their style rules into `docs/registry/styles/shadcn`.
+- The unregistered shadcn/ui components in `docs/registry/bases/[base]/ui` (the ones not listed in that folder's `_registry.ts`) come from shadcn's marker source, not the CLI. The docs site uses them for its own chrome. Update them with `pnpm --filter docs shadcn:sync`, which pins a commit, re-applies our patches and vendors their style rules into `docs/registry/styles/shadcn`.
 - Docs UI (not examples) imports primitives from `@/styles/[base]-nova/ui/*`, compiled copies that ignore the style switcher. Examples keep importing `@/registry/bases/[base]/ui/*` so previews follow the selected style.
 - Write physical classes (`ml-*`, `pl-*`, `left-*`, `border-l`, `text-left`) like shadcn/ui, and add `cn-rtl-flip` to directional icons. The shadcn CLI converts them to logical classes for projects with `rtl: true`.
 - The CLI skips `compoundVariants`, so use logical classes (`ms-*`, `start-*`, `rounded-s-*`) there.

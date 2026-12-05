@@ -1,0 +1,34 @@
+---
+base: radix
+title: Bid Ticker
+description: A newest-first list of bids on a live lot, showing who bid, refused bids and undone bids.
+---
+
+<ComponentTabs name="bid-ticker-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/bid-ticker
+```
+
+## Usage
+
+```tsx
+import { BidTicker } from "@/components/bid-ticker";
+```
+
+```tsx
+<BidTicker
+  entries={[
+    { id: "1", amount: "16,500", who: "Blue Herons", at: "19:42:08.214" },
+    { id: "2", amount: "16,000", who: "Red Wolves", at: "19:42:03.871" },
+  ]}
+/>
+```
+
+## Entry states
+
+An entry with `refused` shows as a muted row with the reason. An entry with `voided` stays in the list, struck through. `mark` adds a small tag after the name, and `colour` sets the dot.
+
+Pass `onSelect` to turn rows into buttons. With no entries, `empty` and `emptyDescription` set the empty state text.

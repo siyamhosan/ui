@@ -1,0 +1,48 @@
+---
+base: radix
+title: Properties Panel
+description: A stack of collapsible sections with labelled rows, for the side panel of an editor.
+---
+
+<ComponentTabs name="properties-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/properties-panel
+```
+
+## Usage
+
+```tsx
+import {
+  IconChoice,
+  PropertiesPanel,
+  PropertyRow,
+  PropertySection,
+} from "@/components/properties-panel";
+```
+
+```tsx
+<PropertiesPanel>
+  <PropertySection title="Layout">
+    <PropertyRow label="Width" htmlFor="width">
+      <Input id="width" />
+    </PropertyRow>
+  </PropertySection>
+</PropertiesPanel>
+```
+
+## Sections
+
+`PropertySection` collapses. `defaultOpen` sets whether it starts open, and `action` adds a header control such as "Add fill". Give that control its own accessible name.
+
+## Rows
+
+`PropertyRow` puts a short label beside a control. Pass `htmlFor` to tie the label to the control's `id`.
+
+## Icon choice
+
+`IconChoice` is a single-choice group of icon buttons. Each option needs a `label`, which is the tooltip and the accessible name.
+
+`PropertiesPanel` takes a `label` for its landmark name, and defaults to "Properties".

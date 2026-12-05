@@ -1,0 +1,50 @@
+---
+base: radix
+title: Lifecycle Board
+description: A read-mostly board with one column per lifecycle stage, a count for each, and selectable cards.
+---
+
+<ComponentTabs name="lifecycle-board-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/lifecycle-board
+```
+
+## Usage
+
+```tsx
+import { LifecycleBoard, groupByColumn } from "@/components/lifecycle-board";
+```
+
+```tsx
+<LifecycleBoard
+  label="Matches by status"
+  columns={columns}
+  items={groupByColumn(matches, columnKeys, (m) => m.status)}
+  getKey={(m) => m.id}
+  renderCard={(m) => m.title}
+  onSelect={openMatch}
+/>
+```
+
+## Columns and items
+
+`columns` lists the stages, each with a `key`, a `label` and an optional status `tone`. `items` maps a column key to its items, and a missing key is an empty column. `groupByColumn` builds that map from a flat list. Pass a `fallback` key to catch items with an unknown stage.
+
+## Keyboard
+
+Cards are buttons with a single Tab stop. Up and Down move within a column, and Left and Right move across columns.
+
+## Layout
+
+`layout="scroll"` (default) keeps fixed-width columns in one sideways-scrolling row with snap. `layout="grid"` wraps columns to fit, for boards with few stages.
+
+## Moving cards
+
+The board does not move cards between columns. Put a status action on the card or in a detail pane.
+
+## States
+
+`loading` shows placeholders and `emptyColumnLabel` sets the text for an empty column. `selectedKey` marks the open card.

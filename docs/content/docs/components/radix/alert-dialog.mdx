@@ -1,0 +1,59 @@
+---
+base: radix
+title: Alert Dialog
+description: A modal that interrupts to confirm an action, such as a delete that can't be undone.
+---
+
+<ComponentTabs name="alert-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/alert-dialog
+```
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+```
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Delete event</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this event?</AlertDialogTitle>
+      <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction variant="danger">Delete</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## Size
+
+`AlertDialogContent` takes `size="sm"` for a narrower dialog with the footer buttons side by side.
+
+## Media
+
+Put an icon in `AlertDialogMedia` as the first child of `AlertDialogHeader`. It sits above the title, or beside the title and description in the default size on wider screens.
+
+## Button variants
+
+`AlertDialogAction` and `AlertDialogCancel` accept the `variant` and `size` props of [Button](/docs/components/radix/button). The action defaults to `default` and the cancel to `outline`.

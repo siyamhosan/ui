@@ -1,0 +1,37 @@
+---
+base: radix
+title: Content Preview Pane
+description: A read-only preview of an email or post, for checking content before it goes out.
+---
+
+<ComponentTabs name="content-preview-pane-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/content-preview-pane
+```
+
+## Usage
+
+```tsx
+import { ContentPreviewPane } from "@/components/content-preview-pane";
+```
+
+```tsx
+<ContentPreviewPane
+  kind="email"
+  subject="Matchday 3 starts Saturday"
+  body={<p>Hi captain, ...</p>}
+/>
+```
+
+## Behaviour
+
+A toggle switches between desktop and phone width. `body` is any React node, rendered as is, so sanitise any HTML before you pass it. A `null` body shows the empty state.
+
+- `loading` shows placeholder lines in place of the body.
+- `stale` shows a banner that the draft changed since the preview was built.
+- `error` shows a banner and keeps the last frame.
+- `onRefresh` adds a Refresh preview button.
+- `onSendTest` adds a field to send a test email. Reject to show the error. Email only.

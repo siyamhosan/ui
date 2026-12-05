@@ -1,0 +1,51 @@
+---
+base: radix
+title: Select Field
+description: A labelled select that is a searchable list of rich cards by default, or a compact select for short lists, plus a multi-select version.
+---
+
+<ComponentTabs name="select-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/select-field
+```
+
+## Usage
+
+```tsx
+import { MultiSelectField, SelectField } from "@/components/select-field";
+```
+
+```tsx
+<SelectField
+  label="Venue"
+  options={[
+    { value: "berlin", label: "Berlin Arena" },
+    { value: "lisbon", label: "Lisbon Hall" },
+  ]}
+  value={venue}
+  onChange={setVenue}
+/>
+```
+
+## Value
+
+`value` is a string, and `""` means nothing is selected. `emptyLabel` adds a selectable empty option such as "All". `clearable` adds a clear button.
+
+## Compact
+
+Set `searchable={false}` for a compact select for short lists. Options with a `group` are grouped under a heading. `variant="ghost"` drops the border until hover, for dense inspector rows.
+
+## Creatable
+
+With `creatable`, text that matches nothing becomes a "Use this name" row. Picking it sets the value to that text and calls `onCreate` with it. Use `onSearch` and `loading` to search on a server.
+
+## Multi select
+
+`MultiSelectField` takes `value: string[]` and always has a clear button. `maxChips` limits the chips shown, and `allLabel` is the text when every option is chosen.
+
+## Field chrome
+
+Both take the common field props: `label`, `hideLabel`, `description`, `help`, `error`, `required`, `optional`, `hint`, `disabled` and `orientation="horizontal"` for a settings row.

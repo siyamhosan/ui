@@ -1,0 +1,26 @@
+---
+base: radix
+title: Aspect Ratio
+description: A container that keeps its content at a fixed width-to-height ratio, for images and embeds.
+---
+
+<ComponentTabs name="aspect-ratio-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/aspect-ratio
+```
+
+## Usage
+
+```tsx
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+```
+
+```tsx
+<AspectRatio ratio={16 / 9}>
+  <img src="/cover.jpg" alt="Event cover" className="size-full object-cover" />
+</AspectRatio>
+```
+

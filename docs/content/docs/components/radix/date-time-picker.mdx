@@ -1,0 +1,48 @@
+---
+base: radix
+title: Date Time Picker
+description: A popover picker for a date and time in a chosen time zone, with a range version for a start and an end.
+---
+
+<ComponentTabs name="date-time-picker-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/date-time-picker
+```
+
+## Usage
+
+```tsx
+import {
+  DateTimePicker,
+  DateTimeRangePicker,
+} from "@/components/date-time-picker";
+```
+
+```tsx
+<DateTimePicker value={value} onChange={setValue} timeZone="Europe/Berlin" />
+```
+
+This is the bare control. Use the date-time field when you want a label, description and error around it.
+
+## Values and time zones
+
+The value is a UTC ISO string, or `undefined` for none. `timeZone` is the zone people see and pick in, and the picker converts to and from UTC. A chip beside the time shows the zone.
+
+`min` and `max` are UTC ISO bounds. A picked time outside them snaps to the nearest allowed one.
+
+## Picking a time
+
+The popover has a text box at the top that reads phrases such as `tomorrow 5pm`, `in 2h` or `fri 6pm`, a few quick presets, a calendar and a column of times. `minuteStep` sets the gap between rows and defaults to 30. Any minute can still be typed into the Exact time box. A toggle in the footer switches between 12-hour and 24-hour display.
+
+## Ranges
+
+`DateTimeRangePicker` takes `{ start?: string; end?: string }` and shows a start and end box that you can type in or fill from the calendar.
+
+```tsx
+<DateTimeRangePicker value={range} onChange={setRange} timeZone="UTC" clearable />
+```
+
+`clearable`, `disabled`, `invalid`, `required` and `name` work on both.

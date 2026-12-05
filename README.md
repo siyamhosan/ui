@@ -1,6 +1,6 @@
 # [UI](https://ui.bzr.lt)
 
-Accessible shadcn/ui components built with React, TypeScript, and Tailwind CSS. Copy-paste ready, and customizable.
+A shadcn/ui registry of components for admin apps and dashboards, built with React, Radix UI and Tailwind CSS. Copy-paste ready, and customizable.
 
 ## Development
 
@@ -23,9 +23,10 @@ Add the registry to `components.json` in a project that uses shadcn/ui:
 }
 ```
 
-Then install a component by name:
+Install the theme once, then components by name:
 
 ```bash
+npx shadcn@latest add @ui/theme
 npx shadcn@latest add @ui/<name>
 ```
 

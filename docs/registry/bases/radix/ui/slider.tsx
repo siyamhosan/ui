@@ -1,8 +1,13 @@
 "use client";
 
-import { cn } from "cn";
 import { Slider as SliderPrimitive } from "radix-ui";
 import * as React from "react";
+
+import { cn } from "@/registry/bases/radix/lib/utils";
+
+function pick(v: string | string[] | undefined, i: number) {
+  return Array.isArray(v) ? v[i] : v;
+}
 
 function Slider({
   className,
@@ -10,16 +15,23 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  thumbLabel,
+  thumbValueText,
   ...props
-}: React.ComponentProps<typeof SliderPrimitive.Root>) {
+}: React.ComponentProps<typeof SliderPrimitive.Root> & {
+  /** Accessible name for the thumb(s); an array names each thumb in order. */
+  thumbLabel?: string | string[];
+  /** Human-readable value (aria-valuetext), e.g. "1:20 of 4:00". */
+  thumbValueText?: string | string[];
+}) {
   const _values = React.useMemo(
     () =>
       Array.isArray(value)
         ? value
         : Array.isArray(defaultValue)
           ? defaultValue
-          : [min, max],
-    [value, defaultValue, min, max],
+          : [min],
+    [value, defaultValue, min],
   );
 
   return (
@@ -30,25 +42,32 @@ function Slider({
       min={min}
       max={max}
       className={cn(
-        "cn-slider relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col",
+        "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
         className,
       )}
       {...props}
     >
       <SliderPrimitive.Track
         data-slot="slider-track"
-        className="cn-slider-track relative grow overflow-hidden data-horizontal:w-full data-vertical:h-full"
+        className={cn(
+          "relative grow overflow-hidden rounded-full bg-muted data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
+        )}
       >
         <SliderPrimitive.Range
           data-slot="slider-range"
-          className="cn-slider-range absolute select-none data-horizontal:h-full data-vertical:w-full"
+          className={cn(
+            "absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
+          )}
         />
       </SliderPrimitive.Track>
       {Array.from({ length: _values.length }, (_, index) => (
         <SliderPrimitive.Thumb
           data-slot="slider-thumb"
+          // Thumbs are positional, so the index is a stable key.
           key={index}
-          className="cn-slider-thumb block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
+          aria-label={pick(thumbLabel, index)}
+          aria-valuetext={pick(thumbValueText, index)}
+          className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-[var(--depth-thumb)] ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:ring-ring focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>

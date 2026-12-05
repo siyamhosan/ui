@@ -1,0 +1,55 @@
+---
+base: radix
+title: List Row
+description: A dense, keyboard-friendly list row with a leading visual, status column, metadata, selection and hover actions.
+---
+
+<ComponentTabs name="list-row-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/list-row
+```
+
+## Usage
+
+```tsx
+import {
+  ListRow,
+  RowList,
+  RowListHeader,
+  RowStatus,
+} from "@/components/list-row";
+```
+
+```tsx
+<RowList aria-label="Team registrations">
+  <RowListHeader>Team</RowListHeader>
+  <ListRow
+    title="Red Wolves"
+    subtitle="Europe · 5 players"
+    status={<RowStatus tone="success" label="Approved" />}
+    meta="2h ago"
+    onOpen={() => open(team)}
+  />
+</RowList>
+```
+
+## Parts
+
+- `RowList` is the container. It lines up the status and meta columns across every row, and the arrow, Home and End keys move focus between rows.
+- `RowListHeader` is a column header band.
+- `RowGroupHeader` is a band for a group, with a tone glyph, label and count. Place it as a direct child of `RowList`.
+- `RowListEmpty` fills the list when nothing matches.
+- `ListRowSkeleton` is the loading row.
+- `RowStatus` is the status cell: a glyph and label, with a soft pill for warning and error. `live` swaps the glyph for a pulsing dot.
+- `BulkBar` shows the number selected and a Clear button. It shows when `count` is above zero, floating at the bottom or in the flow with `inline`.
+
+## Row props
+
+`leading`, `code`, `title`, `subtitle`, `chips`, `status` and `meta` fill the row. `chipsNarrow` controls chips on narrow rows. `density` is `comfortable` or `compact`.
+
+`onOpen` makes the row a button, and `href` makes it a link. `active` marks the current row in a master and detail view. `onCheckedChange` shows a checkbox, with `checked` for its state and `onCheckboxClick` to read Shift or Ctrl clicks. On a row with `onOpen` and no `href`, the `x` key toggles the checkbox.
+
+`actions` is a tray of icon buttons. It replaces `meta` on hover and focus, or stays visible next to it with `actionsVisible="always"` so touch users can reach it.

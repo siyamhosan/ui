@@ -1,0 +1,53 @@
+---
+base: radix
+title: Number Field
+description: A labelled numeric input with optional stepper buttons, units, prefix and clamping, whose value is a number or null.
+---
+
+<ComponentTabs name="number-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/number-field
+```
+
+## Usage
+
+```tsx
+import { NumberField } from "@/components/number-field";
+```
+
+```tsx
+<NumberField
+  label="Match length"
+  value={length}
+  onChange={setLength}
+  min={10}
+  max={120}
+  units="min"
+  stepper
+/>
+```
+
+## Value
+
+`value` is a number or `null` for empty, never `NaN`. `onChange` always reflects the text: a complete number commits as that number, and empty or incomplete text such as `-`, `.` or `1e` commits `null`. A parent therefore never holds a number the person is no longer seeing. A trailing dot, as in `1.`, is the number 1 and keeps its text while typing.
+
+On blur, the value is clamped to `min` and `max`.
+
+## Stepper
+
+`stepper` adds minus and plus buttons. Hold to repeat, and hold Shift to move ten steps at a time. `step` sets the amount. The buttons are left out of the tab order, since the keyboard covers them.
+
+## Keyboard
+
+Arrow Up and Arrow Down move one step, or ten with Shift. Page Up and Page Down move ten steps. Home and End jump to `min` and `max` when set. In a form, Enter on an out-of-range value clamps it and holds back that submit, so the next Enter sends the clamped value.
+
+## Format
+
+`integer` truncates to whole numbers and rejects junk after the digits. `units` adds a suffix such as "min", and `prefix` adds a muted addon before the input, such as "$". `clearable` adds a clear button. When both `min` and `max` are set, a range indicator shows the position.
+
+## Field props
+
+It takes the shared field props: `label`, `description`, `help`, `error`, `required`, `optional`, `hint`, `disabled` and `orientation`.

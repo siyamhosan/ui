@@ -1,0 +1,44 @@
+---
+base: radix
+title: Entity Picker
+description: A searchable select that loads its options from the server, for picking one or many records from a long list.
+---
+
+<ComponentTabs name="entity-picker-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/entity-picker
+```
+
+## Usage
+
+```tsx
+import { EntityPicker } from "@/components/entity-picker";
+```
+
+```tsx
+<EntityPicker
+  label="Owner"
+  value={owner}
+  onValueChange={setOwner}
+  search={(query, signal) => fetchUsers(query, { signal })}
+/>
+```
+
+`value` is an array of ids. In single mode it holds zero or one. `search` returns options of `{ value, label }`. Typing runs it after a short debounce, and the previous request is aborted through `signal`.
+
+## Many values
+
+`multiple` lets people pick several. Single mode adds a clear button.
+
+## Showing selected labels
+
+A selected id needs a label before any search has returned it. Give `initialOptions` for already-selected records, or `labelFor` to look a label up for a value set from outside.
+
+## Failures
+
+When a search throws, the picker shows `failedText` and a retry button labelled by `retryLabel`. `emptyText` sets the copy for no results. `searchOnOpen` waits for the first open before searching, which helps long forms with many pickers.
+
+It takes the shared field props: `description`, `error`, `required`, `optional` and `disabled`.

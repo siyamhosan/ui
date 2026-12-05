@@ -1,0 +1,39 @@
+---
+base: radix
+title: Check Answers
+description: A review step before a publish or go-live that lists answers, blockers and what happens next.
+---
+
+<ComponentTabs name="check-answers-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/check-answers
+```
+
+## Usage
+
+```tsx
+import { CheckAnswers } from "@/components/check-answers";
+```
+
+```tsx
+<CheckAnswers
+  groups={groups}
+  issues={issues}
+  consequence="The event page becomes public."
+  submitLabel="Go live"
+  confirm={{ title: "Go live?", onConfirm: publish }}
+/>
+```
+
+## Issues
+
+Each issue has a `level`. A `block` issue turns the button off and appears under "What to fix". A `warn` issue is shown but never blocks. Add `action` to an issue to link to the page that fixes it. Set `showIssues={false}` when the page already prints the same list.
+
+## Submit button
+
+Name the button for its result, such as "Go live", never "Submit". It opens a confirm dialog configured by `confirm`. It takes a subset of the `ConfirmDialog` props: `title`, `description`, `impact`, `onConfirm` and the success and error wording.
+
+A row with `onChange` gets a visible Change button.

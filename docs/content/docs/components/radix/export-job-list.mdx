@@ -1,0 +1,43 @@
+---
+base: radix
+title: Export Job List
+description: The history of generated files, with status, progress, size and expiry, and Download or Try again on each row.
+---
+
+<ComponentTabs name="export-job-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/export-job-list
+```
+
+## Usage
+
+```tsx
+import { ExportJobList } from "@/components/export-job-list";
+```
+
+```tsx
+<ExportJobList
+  jobs={jobs}
+  onDownload={(id) => download(id)}
+  onRetryJob={(id) => requestAgain(id)}
+/>
+```
+
+Each job has a `label`, a `format` chip, a `status` and a `createdAt`. A job can also carry `requestedBy`, `sizeBytes`, `expiresAt`, `percent` and an `error`.
+
+## Statuses
+
+The known statuses are `queued`, `running`, `ready`, `failed` and `expired`. A ready file past its `expiresAt` reads as expired. Every row keeps the same columns and height, so a status change never moves the layout.
+
+`statusAlias` maps your own words onto the known ones, such as `{ completed: "ready" }`. An unknown status reads as queued.
+
+## Actions
+
+Ready jobs get Download. `retryOn` sets which statuses offer Try again, and defaults to failed and expired. `retryingId` and `downloadingId` show the button busy on one row.
+
+## States
+
+`loading`, `error` with `onRetry`, and `empty` cover the other states. `empty` takes a node, so you can offer a "New export" action there. `now` fixes the clock for expiry, which is useful in tests.

@@ -1,0 +1,51 @@
+---
+base: radix
+title: Asset Grid
+description: A media library grid or list with selection, per-item menus and loading, error and empty states.
+---
+
+<ComponentTabs name="asset-grid-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/asset-grid
+```
+
+## Usage
+
+```tsx
+import { AssetGrid } from "@/components/asset-grid";
+```
+
+```tsx
+<AssetGrid
+  items={assets}
+  layout="grid"
+  onOpen={(asset) => openPreview(asset)}
+/>
+```
+
+## Assets
+
+Each asset has an `id`, a `title` and a `kind` of `image`, `font`, `video` or `file`. `url` is used for images and posters. Fonts show an "Aa" tile in `fontFamily`, and other kinds use an icon tile. A broken image falls back to the icon.
+
+`disabledReason` dims the asset, shows the reason and blocks opening and picking.
+
+## Layout
+
+`layout` is `grid` or `list`. Pass `onLayoutChange` to show the toggle.
+
+## Selection
+
+Selection is controlled. Pass `selectedIds` and `onSelectionChange` to show checkboxes and a select-all bar. Shift-click selects a range. Ctrl- or Cmd-click on a card ticks it instead of opening it.
+
+## Picker mode
+
+`onPick` turns a card click into choosing that asset, for example a logo for a form. Disabled assets stay unpickable.
+
+## Menus and pending items
+
+`actions` returns menu groups for each asset, in the same shape as `ActionMenu`. `pendingIds` dims an item and shows a spinner while an action runs.
+
+`AssetCard` is exported too, for use on its own.

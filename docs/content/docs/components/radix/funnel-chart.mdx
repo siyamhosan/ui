@@ -1,0 +1,47 @@
+---
+base: radix
+title: Funnel Chart
+description: A funnel drawn as one flowing ribbon, with a count, share and drop-off for each stage.
+---
+
+<ComponentTabs name="funnel-chart-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/funnel-chart
+```
+
+## Usage
+
+```tsx
+import { FunnelChart } from "@/components/funnel-chart";
+```
+
+```tsx
+<FunnelChart
+  ariaLabel="Registration funnel"
+  stages={[
+    { key: "visited", label: "Visited the page", count: 1280 },
+    { key: "submitted", label: "Submitted the form", count: 410 },
+  ]}
+/>
+```
+
+The ribbon's width at each stage follows its count against the first stage. Each row shows the stage number, label, count and share, with the drop since the stage before.
+
+## Highlight
+
+`highlightKey` marks one stage, such as the one that lost the most visits, with a badge in the warning tone. `highlightLabel` sets the badge text.
+
+## Colour
+
+Stages have one blue hue by default. Give a stage a `color` to colour its band, which blends into the next stage.
+
+## Units and motion
+
+`units` changes the words in the screen-reader text, such as `{ one: "visit", many: "visits" }`. Counts roll and the ribbon glides when the stages change, except under reduced motion.
+
+## Accessibility
+
+`ariaLabel` is required. Screen readers get one sentence per stage, and the drawing itself is hidden from them.

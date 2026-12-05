@@ -1,0 +1,33 @@
+---
+base: radix
+title: Column Mapper
+description: An import step that pairs each column of an uploaded file with a target field.
+---
+
+<ComponentTabs name="column-mapper-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/column-mapper
+```
+
+## Usage
+
+```tsx
+import { ColumnMapper } from "@/components/column-mapper";
+```
+
+```tsx
+<ColumnMapper
+  columns={columns}
+  targets={targets}
+  onChange={(source, target, index) => updateColumn(index, target)}
+/>
+```
+
+## Columns and targets
+
+Each `MapColumn` has a `source` header, `samples` from the file and the current `target` key, or `null` to skip it. Each `MapTarget` has a `key`, a `label` and can be `required`. Set `autoMatched` on a column to tag it Auto-matched. `autoMatch(sources, targets)` from `@/components/column-mapper-logic` guesses targets from header names.
+
+The mapper shows missing required fields and duplicate targets, but blocks nothing itself. Use `analyzeMapping` from the same file to disable Continue on the page. `onChange` gets `null` as the target for "do not import". Pass `onClearAll` to show a Clear all button.

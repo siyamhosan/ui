@@ -1,0 +1,55 @@
+---
+base: radix
+title: Inline Add Table
+description: A dense editable table where every cell is an input, with an Add row and a remove button per row.
+---
+
+<ComponentTabs name="inline-add-table-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/inline-add-table
+```
+
+## Usage
+
+```tsx
+import { InlineAddTable } from "@/components/inline-add-table";
+```
+
+```tsx
+<InlineAddTable
+  label="Request headers"
+  rows={rows}
+  onChange={setRows}
+  makeRow={() => ({ id: crypto.randomUUID(), key: "", value: "" })}
+  columns={[
+    {
+      id: "key",
+      header: "Name",
+      cell: (row, { inputProps, update }) => (
+        <Input
+          {...inputProps}
+          value={row.key}
+          onChange={(e) => update({ key: e.target.value })}
+        />
+      ),
+    },
+  ]}
+/>
+```
+
+## Rows and columns
+
+Rows need an `id`. Each column's `cell` renders an input and must spread `inputProps` on it, so the input is named, flagged as invalid and linked to its error. Add focuses the first field of the new row.
+
+## Validation
+
+`validate` returns errors keyed by column id. They show under the cell once `showErrors` is on, usually after a submit attempt.
+
+## Limits and modes
+
+`min` and `max` bound the number of rows. `itemLabel`, `addLabel` and `emptyTitle` change the wording. `fixed` removes the Add row and Remove column for a fixed set of rows. `reorderable` adds move buttons and Alt+Up and Alt+Down.
+
+Use it for short rows of the same shape, such as key and value pairs or URLs. For longer rows, use Repeatable Rows Editor.

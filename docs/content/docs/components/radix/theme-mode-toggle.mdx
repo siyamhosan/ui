@@ -1,0 +1,29 @@
+---
+base: radix
+title: Theme Mode Toggle
+description: An icon button with a menu that switches between system, light and dark mode.
+---
+
+<ComponentTabs name="theme-mode-toggle-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/theme-mode-toggle
+```
+
+## Usage
+
+```tsx
+import { ThemeModeToggle } from "@/components/theme-mode-toggle";
+```
+
+```tsx
+<ThemeModeToggle />
+```
+
+It has no props. The button shows a monitor, sun or moon for the current mode, and its accessible name says which, such as "Dark theme". The menu is a radio group of System, Light and Dark.
+
+## Requirements
+
+The component reads and sets the mode with `useTheme` from `next-themes`, so your app needs a `ThemeProvider` from that package above it. Before the page has mounted it shows the system icon, so the server and client markup match.

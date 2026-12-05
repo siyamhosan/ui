@@ -1,0 +1,45 @@
+---
+base: radix
+title: Evidence Stage
+description: The viewing area for one evidence file, with zoom and pan for images, the browser viewer for PDFs and the URL for links.
+---
+
+<ComponentTabs name="evidence-stage-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/evidence-stage
+```
+
+## Usage
+
+```tsx
+import { EvidenceStage, type StageApi } from "@/components/evidence-stage";
+```
+
+```tsx
+const api = useRef<StageApi>(null);
+
+<div className="grid h-96 grid-rows-[auto_minmax(0,1fr)] gap-2">
+  <EvidenceStage item={item} apiRef={api} />
+</div>
+```
+
+This is the building block inside the evidence viewer's lightbox. Use the evidence viewer for a grid of files. Use the stage alone when you lay out the viewing area yourself.
+
+The stage renders a toolbar row and the view below it, so give it a parent with two rows and a fixed height, as above. Below the `lg` breakpoint the view is 18rem tall.
+
+## Item kinds
+
+- `image` shows a toolbar with zoom controls, Fit and 1:1. Scroll or pinch to zoom, and drag to pan. A broken image shows a labelled fallback.
+- `pdf` uses the browser's built-in viewer. A browser that can't show PDFs inline gets a note with the URL.
+- `link` shows the URL with a note that links open in a new tab. The stage has no link of its own, so place an open button next to it.
+
+## Controlling zoom
+
+`apiRef` receives `{ zoom(dir), fit(), actual() }`. The lightbox uses it to bind the plus, minus, `0` and `1` keys.
+
+## Signed sources
+
+The stage reads `src` as it is, so resolve an item with `resolveSrc` before you pass it in. `useResolvedItem(item)` does this and returns the resolved `item`, a `status` of `loading`, `ready` or `error`, and `retry()`. Render the stage once the status is `ready`.

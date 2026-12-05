@@ -1,0 +1,50 @@
+---
+base: radix
+title: Async Combobox
+description: A search box that loads its options from a function as the user types.
+---
+
+<ComponentTabs name="async-combobox-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/async-combobox
+```
+
+## Usage
+
+```tsx
+import { AsyncCombobox } from "@/components/async-combobox";
+```
+
+```tsx
+<Label htmlFor="city">City</Label>
+<AsyncCombobox
+  id="city"
+  label="City"
+  searchSource={{ search: (query) => findCities(query) }}
+  value={city}
+  onChange={setCity}
+/>
+```
+
+## Query client
+
+Results are fetched with TanStack Query, so render it inside a `QueryClientProvider`.
+
+## Search source
+
+`searchSource.search` receives the query and returns items, or a promise of them. Each item has an `id` and a `label`. `bootstrap` provides the options shown before anything is typed. A rejected search shows as no results.
+
+## Options
+
+- `debounceMs` waits after typing before searching, 200 ms by default.
+- `hasEntriesOnFocus` opens the list on focus, before anything is typed. Set it to `false` to wait for typing.
+- `hasClear` shows a button that clears the value.
+- `emptySearchResultsText` replaces the "No matches." message.
+- `invalid` marks the input as invalid.
+
+## Label
+
+The component has no visible label. The `label` prop names the input and the clear button, for example "Clear City". To show a visible label, render a `Label` with a matching `id` and the same text.

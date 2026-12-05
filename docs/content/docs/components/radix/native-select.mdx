@@ -1,0 +1,35 @@
+---
+base: radix
+title: Native Select
+description: A styled native select element, for forms where the browser's own picker is the better fit.
+---
+
+<ComponentTabs name="native-select-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/native-select
+```
+
+## Usage
+
+```tsx
+import {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
+```
+
+```tsx
+<NativeSelect defaultValue="week">
+  <NativeSelectOption value="day">Day</NativeSelectOption>
+  <NativeSelectOption value="week">Week</NativeSelectOption>
+</NativeSelect>
+```
+
+## Size
+
+`size` is `"default"` or `"sm"`. All other props, `className` included, go to the underlying `select`. The wrapper is `w-fit`; pass `wrapperClassName="w-full"` to make the select fill its container.
+

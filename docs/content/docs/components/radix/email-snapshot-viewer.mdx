@@ -1,0 +1,41 @@
+---
+base: radix
+title: Email Snapshot Viewer
+description: A viewer for a stored email, with an HTML preview in a sandbox, plain text and raw headers.
+---
+
+<ComponentTabs name="email-snapshot-viewer-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/email-snapshot-viewer
+```
+
+## Usage
+
+```tsx
+import { EmailSnapshotViewer } from "@/components/email-snapshot-viewer";
+```
+
+```tsx
+<EmailSnapshotViewer
+  snapshot={{
+    subject: "Your invoice is ready",
+    facts: [{ label: "To", value: "alex@example.com" }],
+    html: "<p>Invoice INV-1042 is ready.</p>",
+  }}
+/>
+```
+
+Tabs show only the parts the snapshot has: HTML, plain text and headers. Without a `text` part, the plain text tab is made from the HTML. `defaultTab` picks the tab that opens first.
+
+## Safe preview
+
+The HTML part is untrusted. It renders only inside a sandboxed iframe with a strict content security policy, so scripts don't run. A toggle switches the preview between desktop and phone width. The preview is 420px tall; set `previewHeight` to fit a smaller container.
+
+Remote images are off by default, because loading one tells the sender the message was opened. Set `remoteImages` to load https images.
+
+## Empty and loading
+
+Pass `snapshot={null}` for no stored message. `emptyLabel` renames the empty state. `masked` says the content is hidden on purpose instead of "not stored". `loading` shows a skeleton, and `error` with `onRetry` shows an error state with a retry button.

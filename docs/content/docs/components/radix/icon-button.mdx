@@ -1,0 +1,39 @@
+---
+base: radix
+title: Icon Button
+description: A small icon-only button with a required accessible name and an optional tooltip, for inline actions such as save, copy and close.
+---
+
+<ComponentTabs name="icon-button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/icon-button
+```
+
+## Usage
+
+```tsx
+import { IconButton } from "@/components/icon-button";
+```
+
+```tsx
+<IconButton aria-label="Copy link" icon={<CopyIcon />} tooltip />
+```
+
+## Accessible name
+
+`aria-label` is required because the button has no visible text. With `tooltip` it is also the tooltip text.
+
+## Tooltip
+
+Set `tooltip` to show the label on hover and keyboard focus. Use `tooltipLabel` when the tip should differ from the label, for example "Copied". For feedback that has to stay open, control it with `tooltipOpen` and `onTooltipOpenChange`. `tooltipSide` picks the side.
+
+## Shortcut chip
+
+`kbd` adds a key chip after the icon and sets `aria-keyshortcuts`. It only displays the key; bind it in your page. The chip is hidden below the `sm` breakpoint, where the button stays square like the other icon buttons.
+
+## Sizes and variants
+
+`size` is `xs`, `sm` (default) or `md`. `variant` is `ghost` (default) or `outline`.

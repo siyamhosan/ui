@@ -1,0 +1,43 @@
+---
+base: radix
+title: Segmented Control
+description: A row of buttons that picks one value, with arrow key navigation, for short filters and view switches.
+---
+
+<ComponentTabs name="segmented-control-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/segmented-control
+```
+
+## Usage
+
+```tsx
+import { SegmentedControl } from "@/components/segmented-control";
+```
+
+```tsx
+<SegmentedControl
+  label="Filter rows by status"
+  value={value}
+  onChange={setValue}
+  options={[
+    { value: "all", label: "All" },
+    { value: "errors", label: "Errors", count: 2 },
+  ]}
+/>
+```
+
+## Options
+
+Each option has a `value` and `label`, and optionally a `count` shown after the label and `disabled`. `value` can be `null` for no selection.
+
+## Keyboard
+
+It is a radio group. One option is a Tab stop, and the arrow keys, Home and End move the selection and skip disabled options.
+
+## Size
+
+`size` is `xs` (default) or `sm`. `label` names the group for screen readers.

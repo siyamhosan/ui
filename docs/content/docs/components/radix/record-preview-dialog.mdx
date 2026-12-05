@@ -1,0 +1,39 @@
+---
+base: radix
+title: Record Preview Dialog
+description: A dialog that previews a record and its list of related items without leaving the page.
+---
+
+<ComponentTabs name="record-preview-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/record-preview-dialog
+```
+
+## Usage
+
+```tsx
+import { RecordPreviewDialog } from "@/components/record-preview-dialog";
+```
+
+```tsx
+<RecordPreviewDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Orbit Gaming"
+  label="players"
+  items={players}
+  getKey={(player) => player.id}
+  renderItem={(player) => player.name}
+/>
+```
+
+## Content
+
+`summary` shows facts about the record above the list, such as badges. `items` is rendered with `renderItem`, one row each, and `getKey` gives each row a stable key. `footer` holds right-aligned actions, such as an "Open record" link.
+
+## States
+
+`label` is the plural noun for the list. `loading`, `fetching`, `error` and `onRetry` are handled, and an empty list shows "No players" unless `emptyState` says otherwise.

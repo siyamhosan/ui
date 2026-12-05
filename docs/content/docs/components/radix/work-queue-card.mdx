@@ -1,0 +1,57 @@
+---
+base: radix
+title: Work Queue Card
+description: A worklist tile that shows how many items wait, how long the oldest has waited, a few previews and a link into the list.
+---
+
+<ComponentTabs name="work-queue-card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/work-queue-card
+```
+
+## Usage
+
+```tsx
+import { WorkQueueCard, WorkQueueGrid } from "@/components/work-queue-card";
+```
+
+```tsx
+<WorkQueueGrid label="Work queues">
+  <WorkQueueCard
+    title="Registrations to review"
+    count={9}
+    oldestAt="2026-11-01T08:00:00Z"
+    href="/registrations"
+    openLabel="Review registrations"
+    emptyLabel="No registrations waiting"
+  />
+</WorkQueueGrid>
+```
+
+`WorkQueueGrid` lays cards out in one column on phones and up to four wide. Its `label` names the group.
+
+## Count and tone
+
+`count` is the number waiting. Counts above `countCap` (99 by default) show as "99+". The tone is a dot plus a word, never colour alone: with a count the card is "Needs attention", with zero it is "Clear". Pass `tone="urgent"` to say it is urgent. A card with work waiting tints its whole surface.
+
+## Other states
+
+| `count` | Shows |
+| --- | --- |
+| a number | The count, tone, oldest wait and previews |
+| `0` | The count and `emptyLabel` |
+| `null` | "You do not have access" |
+| omitted | A link-only tile with `description` and `detail` |
+
+`loading` shows placeholders. `error` shows a message, and Try again when `onRetry` is set.
+
+## Extras
+
+`icon` adds a tile beside the title. `trend` draws a day-by-day line beside the count, oldest first, and `trendLabel` reads it to screen readers. `preview` lists a few rows that link to items. `detail` adds anything under the count. `oldestAt` shows how long the oldest item has waited.
+
+## Link
+
+`href` and `openLabel` make the open button. Without `href`, `disabledReason` is shown in its place.

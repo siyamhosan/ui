@@ -1,0 +1,40 @@
+---
+base: radix
+title: Split Pane
+description: A master and detail layout with a scrolling list on the left and the selected item on the right, which becomes one pane at a time on narrow screens.
+---
+
+<ComponentTabs name="split-pane-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/split-pane
+```
+
+## Usage
+
+```tsx
+import { SplitPane } from "@/components/split-pane";
+```
+
+```tsx
+<SplitPane
+  masterLabel="Teams"
+  detailLabel="Team details"
+  hasSelection={Boolean(active)}
+  onBack={() => setActiveId(null)}
+  master={<TeamList />}
+  detail={<TeamDetail team={active} />}
+/>
+```
+
+## Selection
+
+`hasSelection` says whether an item is selected. Below md it decides which pane is visible, and a Back button calls `onBack`, where you clear the selection. Focus moves to the pane that appears. From md up, `empty` fills the detail pane when nothing is selected.
+
+## Size
+
+`masterWidth` is `sm`, `md` or `lg`, or a CSS track size. `height="fixed"` uses `heightClassName`, which defaults to `h-[32rem]`. `height="well"` ends at the bottom of the page from md up, with `minHeightRem` as its smallest height. Each pane scrolls inside.
+
+`flat` drops the shadow when the pane already sits in a card. `masterLabel` and `detailLabel` name the two regions.

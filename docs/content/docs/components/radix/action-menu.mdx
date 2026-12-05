@@ -1,0 +1,52 @@
+---
+base: radix
+title: Action Menu
+description: A typed overflow menu for a row or a card, built from plain action objects.
+---
+
+<ComponentTabs name="action-menu-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/action-menu
+```
+
+## Usage
+
+```tsx
+import { ActionMenu } from "@/components/action-menu";
+```
+
+```tsx
+<ActionMenu
+  label="Actions for Spring Cup"
+  groups={[
+    [{ id: "edit", label: "Edit", onSelect: () => {} }],
+    [{ id: "delete", label: "Delete", destructive: true, onSelect: () => {} }],
+  ]}
+/>
+```
+
+## Groups
+
+`groups` is a list of groups. A bare array is an untitled group, and `{ label, items }` adds a heading. Groups are separated by a rule, and empty groups and submenus are dropped. Put destructive actions in the last group.
+
+## Action kinds
+
+Each action needs an `id` and a `label`. What else it carries decides how it renders.
+
+- `children` opens a submenu. It wins over `href` and `onSelect`.
+- `href` renders a real link. Absolute http(s) and `mailto:` links open in a new tab.
+- `choice: "checkbox"` renders a check item, and `choice: "radio"` joins the neighbouring radio actions into one group. You hold the state in `checked` and update it in `onSelect`.
+- Anything else runs `onSelect`.
+
+`icon` adds a leading icon, and `destructive` colours the item as dangerous. `shortcut` only shows a hint such as `⌘E`, so bind the key yourself.
+
+## Disabled actions
+
+`disabledReason` disables the action and shows the reason under its label, so the explanation is not hover-only.
+
+## Trigger
+
+The default trigger is an icon button named by `label`. Pass `trigger` to use your own element.

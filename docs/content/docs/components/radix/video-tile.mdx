@@ -1,0 +1,48 @@
+---
+base: radix
+title: Video Tile
+description: A frame for a live or recorded video with a status chip, name chip, fallback panels, stats and an action bar.
+---
+
+<ComponentTabs name="video-tile-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/video-tile
+```
+
+## Usage
+
+```tsx
+import { VideoTile } from "@/components/video-tile";
+```
+
+```tsx
+<VideoTile
+  title="Main stage"
+  subtitle="Camera 1"
+  status="live"
+  media={<video src={src} autoPlay muted />}
+/>
+```
+
+## Status
+
+`status` is `live`, `recording`, `connecting`, `idle`, `offline` or `error`. It sets the chip and decides whether `media` is rendered. Live, recording and idle show the media. Connecting, offline and error show a fallback panel instead, with `error` as the text for a failed feed.
+
+`statusLabel` and `statusTone` rename the chip, for example "Armed" on an idle feed, without changing how the tile behaves. `placeholder` replaces the fallback panel.
+
+## Overlays
+
+`chips` add pills next to the status chip, and `overlay` is a decorative top-right readout, such as an audio meter. Describe the overlay in words with `description`. Keep interactive controls out of the overlay and put them in `actions`.
+
+`chrome="none"` hides the chips, title and overlay, for an archive `<video controls>` that they would cover.
+
+## Footer
+
+`stats` is a row of labelled values with a tone dot. `actions` holds controls such as mute and fullscreen. `footer` is a full-width row below the actions, for a sparkline.
+
+## Selecting
+
+With `onClick` the stage becomes a button, for focusing a feed. `selected` outlines the tile. `aspect` is `16/9`, `4/3` or `9/16`.

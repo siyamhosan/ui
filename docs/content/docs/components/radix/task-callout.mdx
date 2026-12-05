@@ -1,0 +1,35 @@
+---
+base: radix
+title: Task Callout
+description: A warning callout for a task waiting on an admin, with one link to the page that settles it.
+---
+
+<ComponentTabs name="task-callout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/task-callout
+```
+
+## Usage
+
+```tsx
+import { TaskCallout } from "@/components/task-callout";
+```
+
+```tsx
+<TaskCallout
+  title="Final scores need approval"
+  actionLabel="Publish final scores"
+  href="/events/spring-open/results"
+>
+  Round 4 ended 2 hours ago. Check the scores, then publish them.
+</TaskCallout>
+```
+
+The callout has the warning tone and one outline button that links to `href`. Point `href` at the page that finishes the task, and place the callout where people already look, such as an overview.
+
+## Compact
+
+`compact` keeps the callout on one line inside a page. The full size suits an overview list.

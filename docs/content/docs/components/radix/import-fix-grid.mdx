@@ -1,0 +1,53 @@
+---
+base: radix
+title: Import Fix Grid
+description: A spreadsheet-style grid for fixing the rows of a bulk import in place, with status filters, skip and restore.
+---
+
+<ComponentTabs name="import-fix-grid-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/import-fix-grid
+```
+
+## Usage
+
+```tsx
+import {
+  ImportFixGrid,
+  type FixGridField,
+  type FixGridRow,
+} from "@/components/import-fix-grid";
+```
+
+```tsx
+<ImportFixGrid
+  rows={rows}
+  fields={fields}
+  filter={filter}
+  onFilterChange={setFilter}
+  onEdit={(id, key, value) => updateCell(id, key, value)}
+  onSkip={(id) => skip(id)}
+  onRestore={(id) => restore(id)}
+/>
+```
+
+## Rows and fields
+
+Each `FixGridField` is a column. Set `editable` to render its cells as inputs. Each `FixGridRow` has a `status` (`ok`, `warning`, `error` or `skipped`), its `values`, plain-words `messages` shown under the status in the Check column, `fieldIssues` that outline the faulty cells, and an `outcome` that says what the import does with the row.
+
+## Editing
+
+Enter or leaving a cell calls `onEdit`, and Escape undoes the change. The page re-checks the rows and passes the new statuses back.
+
+## Filters and verdict
+
+Status filters with counts narrow the rows through `filter` and `onFilterChange`. A verdict line says whether the import can go on. When there are errors, the "Skip N error rows" button calls `onSkipMany`, or `onSkip` for each row if you do not pass it.
+
+Rows load 50 at a time. For files too large to hold in one list, use Import Fix Paged Grid.
+
+## States
+
+`loading` shows a skeleton and `empty` replaces the default empty state. `toolbar` adds controls at the end of the filter row.

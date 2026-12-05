@@ -1,0 +1,45 @@
+---
+base: radix
+title: Sonner
+description: A toast notification, for short messages that confirm an action or report a problem.
+---
+
+<ComponentTabs name="sonner-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/sonner
+```
+
+## Usage
+
+```tsx
+import { toast } from "sonner";
+
+import { Toaster } from "@/components/ui/sonner";
+```
+
+```tsx
+// Once, near the root of the app
+<Toaster />
+
+// Anywhere
+toast.success("Invitation sent");
+```
+
+## Theme
+
+`Toaster` follows the active theme from `next-themes`, so the app needs a `ThemeProvider`.
+
+## Toasts
+
+`toast` comes from the `sonner` package. It has `success`, `info`, `warning`, `error` and `loading` variants, and accepts a `description` and an `action`.
+
+```tsx
+toast("Event saved", {
+  description: "Spring Summit was updated.",
+  action: { label: "Undo", onClick: () => {} },
+});
+```
+

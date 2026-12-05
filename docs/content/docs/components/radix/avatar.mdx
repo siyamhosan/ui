@@ -1,0 +1,75 @@
+---
+base: radix
+title: Avatar
+description: A round user or team image with an initials fallback, optional status badge and stacked groups.
+---
+
+<ComponentTabs name="avatar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/avatar
+```
+
+## Usage
+
+```tsx
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+  AvatarLazyImage,
+} from "@/components/ui/avatar";
+```
+
+```tsx
+<Avatar>
+  <AvatarImage src="/team.png" alt="Night Owls" />
+  <AvatarFallback>NO</AvatarFallback>
+</Avatar>
+```
+
+## Size
+
+`size` is `sm`, `default` or `lg`.
+
+## Shape
+
+`Avatar` doesn't clip its children, so a different radius goes on the image and the fallback as well as the root.
+
+```tsx
+<Avatar className="rounded-md">
+  <AvatarImage src="/team.png" alt="Night Owls" className="rounded-md" />
+  <AvatarFallback className="rounded-md">NO</AvatarFallback>
+</Avatar>
+```
+
+## Lazy images
+
+`AvatarImage` preloads its image as soon as it renders. In long lists, use `AvatarLazyImage` instead. It loads the image only when it nears the screen and sits over `AvatarFallback`, which stays visible while it loads or if it fails.
+
+```tsx
+<Avatar>
+  <AvatarFallback>NO</AvatarFallback>
+  <AvatarLazyImage src="/team.png" />
+</Avatar>
+```
+
+## Badge
+
+`AvatarBadge` sits on the bottom-right edge, for example to show that someone is online.
+
+```tsx
+<Avatar>
+  <AvatarFallback>NO</AvatarFallback>
+  <AvatarBadge className="bg-success" />
+</Avatar>
+```
+
+## Group
+
+`AvatarGroup` overlaps its avatars. Add `AvatarGroupCount` for the number of people not shown.

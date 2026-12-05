@@ -1,0 +1,37 @@
+---
+base: radix
+title: Searchable Select
+description: A searchable single select with an explicit none option, whose value is null when nothing is chosen.
+---
+
+<ComponentTabs name="searchable-select-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/searchable-select
+```
+
+## Usage
+
+```tsx
+import { SearchableSelect } from "@/components/searchable-select";
+```
+
+```tsx
+<SearchableSelect
+  label="Team"
+  options={teams}
+  value={team}
+  onChange={setTeam}
+  noneLabel="Any team"
+/>
+```
+
+## Value
+
+`value` is `string | null`, never an empty-string sentinel. Choosing the none option calls `onChange(null)`. `noneLabel` is the wording of that option, such as "Any team". It is hidden while searching so the results stay focused.
+
+## Select field props
+
+Everything else is passed to [Select Field](/docs/components/radix/select-field): `label`, `description`, `error`, `placeholder`, `onSearch` and `loading` for server-side search, and the rest.

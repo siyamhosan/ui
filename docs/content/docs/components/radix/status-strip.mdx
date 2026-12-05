@@ -1,0 +1,44 @@
+---
+base: radix
+title: Status Strip
+description: A row of small status marks, one per item, for the matches of a group, the checks of a run or the days of an uptime history.
+---
+
+<ComponentTabs name="status-strip-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/status-strip
+```
+
+## Usage
+
+```tsx
+import { StatusStrip } from "@/components/status-strip";
+```
+
+```tsx
+<StatusStrip
+  label="Matches of Group B"
+  items={[
+    { key: "1", text: "1", label: "Official", tone: "success" },
+    { key: "2", text: "2", label: "In progress", tone: "info", live: true },
+    { key: "3", text: "3", label: "Not started", tone: "neutral" },
+  ]}
+/>
+```
+
+## Items
+
+Each item has a `key`, a short `text` shown on the mark, a `label` that says what its state means in words, and a `tone`. State is never colour alone: the label is the mark's hover text and accessible name. `live` marks an item that is happening now.
+
+`label` on the strip is its accessible name.
+
+## Variants
+
+`chip` (the default) is a wrapping row of numbered squares. `bar` is a thin segmented line that shares the full width, for a list row. A bar is read-only and speaks one summary, such as "10 Official, 1 In progress".
+
+## Selection
+
+Pass `onSelect` to make each chip a button, and `selected` for the current key. The strip is one Tab stop: arrow keys, Home and End move between chips.

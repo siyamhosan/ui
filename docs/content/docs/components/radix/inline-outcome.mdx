@@ -1,0 +1,45 @@
+---
+base: radix
+title: Inline Outcome
+description: The one line under an inline action that says it worked, was refused, failed or had nothing to do.
+---
+
+<ComponentTabs name="inline-outcome-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/inline-outcome
+```
+
+## Usage
+
+```tsx
+import {
+  InlineOutcome,
+  succeeded,
+  failed,
+  refused,
+  noted,
+  type Outcome,
+} from "@/components/inline-outcome";
+```
+
+```tsx
+const [outcome, setOutcome] = useState<Outcome>(null);
+
+<InlineOutcome outcome={outcome} idle="Not emailed yet" />
+```
+
+## Building an outcome
+
+- `succeeded(text)` shows a check mark in the success colour.
+- `failed(error)` shows the error message with an icon.
+- `refused(text)` is for an action that ran but did not do what was asked. It looks like an error.
+- `noted(text)` is for an action that ran and had nothing to do. It shows quietly, without a check mark.
+
+With `outcome={null}`, the `idle` content shows.
+
+## Announcements
+
+Failures use `role="alert"` and are announced at once. Successes and notes are polite live regions. A refusal never shares the style of a note.

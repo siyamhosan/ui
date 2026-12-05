@@ -1,0 +1,47 @@
+---
+base: radix
+title: Hostname Manager
+description: Add, verify and remove custom hostnames, with the DNS records each one needs shown beside its status.
+---
+
+<ComponentTabs name="hostname-manager-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/hostname-manager
+```
+
+## Usage
+
+```tsx
+import {
+  HostnameManager,
+  type ManagedHostname,
+} from "@/components/hostname-manager";
+```
+
+```tsx
+<HostnameManager
+  hostnames={hostnames}
+  onAdd={async (host) => api.addHostname(host)}
+  onVerify={async (id) => api.verifyHostname(id)}
+  onRemove={async (id) => api.removeHostname(id)}
+/>
+```
+
+## Adding
+
+The typed host is cleaned up (lower-cased, with any scheme, path and trailing dot removed), validated and checked against the existing list. A failure shows under the field. The callbacks may throw or reject, and the message appears where the action was.
+
+## Pre-check
+
+Pass `onPreCheck` to require a DNS check first. Add stays off until the check passes for exactly the host typed. The check returns `valid`, the `records` the host needs and an optional `message`.
+
+## Permissions
+
+`can` turns `add`, `verify` and `remove` on or off one by one, and `reasons` says why. `disabledReason` blocks adding and removing with one message.
+
+## Wording
+
+`noun` renames what is managed, for example `{ one: "domain", many: "domains" }`, in lower case, across labels, buttons, messages, the empty state and the remove dialog. `removeLabel` is the verb phrase on the row action and dialog button, "Remove " plus `noun.one` by default, and `removeConfirm` replaces the dialog copy. `emptyState` replaces the empty-state copy. `onDirtyChange` reports a host that is typed but not added, so the page can guard leaving.

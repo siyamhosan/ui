@@ -1,0 +1,43 @@
+---
+base: radix
+title: Evidence Viewer
+description: A thumbnail grid of screenshots, PDFs and links that opens in a lightbox with zoom, next and previous.
+---
+
+<ComponentTabs name="evidence-viewer-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/evidence-viewer
+```
+
+## Usage
+
+```tsx
+import { EvidenceViewer, type EvidenceItem } from "@/components/evidence-viewer";
+```
+
+```tsx
+<EvidenceViewer items={items} />
+```
+
+Each item has an `id`, a `kind` of `image`, `pdf` or `link`, a `name` and a `src`. Clicking a thumbnail opens the lightbox, and focus returns to that thumbnail when it closes.
+
+## Lightbox
+
+Images zoom with the wheel, pinch or the buttons, and drag pans when zoomed. The plus, minus, `0` and `1` keys zoom too. Left and right arrows move between files. PDFs use the browser's viewer, and links show their URL with an Open in new tab button.
+
+A `caption` shows under the name. The lightbox also has a details panel for PDFs, links and any image with more to show:
+
+- `meta` with size, dimensions and a SHA-256 hash.
+- `text`, such as text read from the file.
+- `uploadedBy` and `uploadedAt`.
+
+## Signed links
+
+Give an item `resolveSrc` to fetch a short-lived URL when it is needed. The thumbnail shows a loading state, and a failure shows the image fallback. In the lightbox a failure offers Retry.
+
+## States
+
+`loading`, `error` with `onRetry`, and an empty state are built in. A broken image shows a labelled fallback in the grid, so a dead link is visible instead of blank.

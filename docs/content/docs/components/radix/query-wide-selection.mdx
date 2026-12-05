@@ -1,0 +1,50 @@
+---
+base: radix
+title: Query Wide Selection
+description: Selection state and a banner for selecting every row that matches a query, not only the rows on the current page.
+---
+
+<ComponentTabs name="query-wide-selection-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/query-wide-selection
+```
+
+## Usage
+
+```tsx
+import {
+  EMPTY_SELECTION,
+  QueryWideSelectionBar,
+  isSelected,
+  pageCheckState,
+  setPage,
+  toggleId,
+} from "@/components/query-wide-selection";
+```
+
+```tsx
+const [selection, setSelection] = useState(EMPTY_SELECTION);
+
+<QueryWideSelectionBar
+  selection={selection}
+  onChange={setSelection}
+  pageIds={pageIds}
+  total={248}
+  label="registrations"
+/>
+```
+
+## Selection
+
+`QuerySelection` is one of two shapes. In `ids` mode it lists the chosen ids. In `allMatching` mode every row that matches the query is chosen, and `excluded` lists the ones unticked since.
+
+The helpers keep it consistent: `toggleId` flips one row, `setPage` ticks or unticks a page, `isSelected` and `pageCheckState` feed the checkboxes, and `selectionCount` gives the number to show. Send the query itself to the server when the mode is `allMatching`, not a list of ids.
+
+## Banner
+
+When the whole page is ticked and more rows match, the bar offers "Select all 248 registrations". Once chosen, it shows the count and any excluded rows, with a "Clear selection" button. `meta` adds context after the count. Changes are announced politely.
+
+`applyRangeSelection` is a separate helper for Shift and Ctrl or Cmd clicks. It works on a `Set` of ids, not on a `QuerySelection`.

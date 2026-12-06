@@ -14,62 +14,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "action-row-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/action-row", "@ui/badge", "@ui/button"],
-    files: [
-      {
-        path: "examples/action-row-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "activity-timeline-demo",
     type: "registry:example",
     registryDependencies: ["@ui/activity-timeline"],
     files: [
       {
         path: "examples/activity-timeline-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "admin-embedded-table-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/admin-embedded-table",
-      "@ui/button",
-      "@ui/status-badge",
-    ],
-    files: [
-      {
-        path: "examples/admin-embedded-table-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "admin-empty-state-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/admin-empty-state", "@ui/button"],
-    files: [
-      {
-        path: "examples/admin-empty-state-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "admin-page-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/admin-page", "@ui/button", "@ui/input"],
-    files: [
-      {
-        path: "examples/admin-page-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -109,22 +59,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "app-shell-kit-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: [
-      "@ui/app-shell-kit",
-      "@ui/icon-button",
-      "@ui/switch",
-    ],
-    files: [
-      {
-        path: "examples/app-shell-kit-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "aspect-ratio-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -148,55 +82,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "async-combobox-demo",
-    type: "registry:example",
-    dependencies: ["@tanstack/react-query"],
-    registryDependencies: ["@ui/async-combobox", "@ui/label"],
-    files: [
-      {
-        path: "examples/async-combobox-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "audience-selector-preview-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/audience-selector-preview"],
-    files: [
-      {
-        path: "examples/audience-selector-preview-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "audit-event-table-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/audit-event-logic", "@ui/audit-event-table"],
-    files: [
-      {
-        path: "examples/audit-event-table-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "auth-form-page-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/auth-form-page",
-      "@ui/button",
-      "@ui/text-field",
-    ],
-    files: [
-      {
-        path: "examples/auth-form-page-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "avatar-demo",
     type: "registry:example",
     registryDependencies: ["@ui/avatar"],
@@ -215,17 +100,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/badge-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "bid-ticker-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/bid-ticker"],
-    files: [
-      {
-        path: "examples/bid-ticker-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -265,17 +139,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/breadcrumb-trail-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "browse-filter-bar-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/browse-filter-bar"],
-    files: [
-      {
-        path: "examples/browse-filter-bar-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -359,34 +222,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "change-plan-review-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/change-plan-review"],
-    files: [
-      {
-        path: "examples/change-plan-review-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "chat-timeline-demo",
     type: "registry:example",
-    registryDependencies: ["@ui/chat-timeline", "@ui/chat-types"],
+    registryDependencies: ["@ui/chat-timeline"],
     files: [
       {
         path: "examples/chat-timeline-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "check-answers-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/check-answers"],
-    files: [
-      {
-        path: "examples/check-answers-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -436,17 +277,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "code-editor-field-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/code-editor-field"],
-    files: [
-      {
-        path: "examples/code-editor-field-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "collapse-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -488,17 +318,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/column-mapper-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "column-match-table-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/column-mapper", "@ui/column-match-table"],
-    files: [
-      {
-        path: "examples/column-match-table-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -561,67 +380,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "content-preview-pane-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/content-preview-pane"],
-    files: [
-      {
-        path: "examples/content-preview-pane-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "copy-button-demo",
     type: "registry:example",
     registryDependencies: ["@ui/copy-button"],
     files: [
       {
         path: "examples/copy-button-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "copy-link-list-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/copy-link-list"],
-    files: [
-      {
-        path: "examples/copy-link-list-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "copy-link-list-secret-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/copy-link-list"],
-    files: [
-      {
-        path: "examples/copy-link-list-secret-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "create-page-shell-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/create-page-shell", "@ui/text-field"],
-    files: [
-      {
-        path: "examples/create-page-shell-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "credential-field-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/credential-field"],
-    files: [
-      {
-        path: "examples/credential-field-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -644,17 +408,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/cursor-pager-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "danger-zone-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/danger-zone"],
-    files: [
-      {
-        path: "examples/danger-zone-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -684,7 +437,7 @@ export const examples: Registry["items"] = [
   {
     name: "date-range-field-demo",
     type: "registry:example",
-    registryDependencies: ["@ui/date-range-field", "@ui/datetime-field"],
+    registryDependencies: ["@ui/date-range-field", "@ui/date-time-picker"],
     files: [
       {
         path: "examples/date-range-field-demo.tsx",
@@ -710,54 +463,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/datetime-field-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "detail-header-compact-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/detail-header",
-      "@ui/status-badge",
-    ],
-    files: [
-      {
-        path: "examples/detail-header-compact-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "detail-header-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: [
-      "@ui/button",
-      "@ui/detail-header",
-      "@ui/entity-avatar",
-      "@ui/status-badge",
-      "@ui/tabs",
-    ],
-    files: [
-      {
-        path: "examples/detail-header-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "detail-page-scaffold-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/detail-page-scaffold",
-      "@ui/status-badge",
-    ],
-    files: [
-      {
-        path: "examples/detail-page-scaffold-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -790,17 +495,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "dns-records-table-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/dns-records-table"],
-    files: [
-      {
-        path: "examples/dns-records-table-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "dropdown-menu-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -813,12 +507,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "email-snapshot-viewer-demo",
+    name: "email-preview-demo",
     type: "registry:example",
-    registryDependencies: ["@ui/email-snapshot-viewer"],
+    registryDependencies: ["@ui/email-preview"],
     files: [
       {
-        path: "examples/email-snapshot-viewer-demo.tsx",
+        path: "examples/email-preview-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -839,7 +533,7 @@ export const examples: Registry["items"] = [
     name: "empty-state-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/empty-state"],
+    registryDependencies: ["@ui/button", "@ui/empty-state"],
     files: [
       {
         path: "examples/empty-state-demo.tsx",
@@ -874,56 +568,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "entity-picker-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/entity-picker"],
-    files: [
-      {
-        path: "examples/entity-picker-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "error-summary-demo",
     type: "registry:example",
     registryDependencies: ["@ui/button", "@ui/error-summary", "@ui/text-field"],
     files: [
       {
         path: "examples/error-summary-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "evidence-stage-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/evidence-stage"],
-    files: [
-      {
-        path: "examples/evidence-stage-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "evidence-viewer-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/evidence-viewer"],
-    files: [
-      {
-        path: "examples/evidence-viewer-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "export-job-list-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/export-job-list"],
-    files: [
-      {
-        path: "examples/export-job-list-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1007,17 +657,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "flow-bracket-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/flow-bracket"],
-    files: [
-      {
-        path: "examples/flow-bracket-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "form-field-demo",
     type: "registry:example",
     registryDependencies: ["@ui/form-field", "@ui/input"],
@@ -1040,45 +679,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "form-panel-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/form-panel", "@ui/text-field"],
-    files: [
-      {
-        path: "examples/form-panel-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "funnel-chart-demo",
     type: "registry:example",
     registryDependencies: ["@ui/funnel-chart"],
     files: [
       {
         path: "examples/funnel-chart-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "game-profile-dialog-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/game-profile-dialog"],
-    files: [
-      {
-        path: "examples/game-profile-dialog-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "header-row-picker-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/column-mapping-types", "@ui/header-row-picker"],
-    files: [
-      {
-        path: "examples/header-row-picker-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1091,17 +697,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/hint-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "hostname-manager-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/hostname-manager"],
-    files: [
-      {
-        path: "examples/hostname-manager-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1132,7 +727,7 @@ export const examples: Registry["items"] = [
   {
     name: "image-lightbox-demo",
     type: "registry:example",
-    registryDependencies: ["@ui/evidence-viewer", "@ui/image-lightbox"],
+    registryDependencies: ["@ui/image-lightbox"],
     files: [
       {
         path: "examples/image-lightbox-demo.tsx",
@@ -1147,54 +742,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/image-upload-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "import-fix-grid-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/import-fix-grid", "@ui/import-review-logic"],
-    files: [
-      {
-        path: "examples/import-fix-grid-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "import-fix-paged-grid-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/import-fix-grid", "@ui/import-fix-paged-grid"],
-    files: [
-      {
-        path: "examples/import-fix-paged-grid-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "import-review-table-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/import-review-table",
-      "@ui/input",
-    ],
-    files: [
-      {
-        path: "examples/import-review-table-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "info-panel-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/info-panel", "@ui/meta-list"],
-    files: [
-      {
-        path: "examples/info-panel-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1251,18 +798,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/input-group-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "item-list-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/button", "@ui/item-list", "@ui/status-badge"],
-    files: [
-      {
-        path: "examples/item-list-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1335,17 +870,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "lifecycle-board-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/lifecycle-board"],
-    files: [
-      {
-        path: "examples/lifecycle-board-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "list-row-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -1358,32 +882,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/list-row-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "list-with-edit-panel-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/list-with-edit-panel",
-      "@ui/text-field",
-    ],
-    files: [
-      {
-        path: "examples/list-with-edit-panel-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "live-fault-list-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/live-fault-list"],
-    files: [
-      {
-        path: "examples/live-fault-list-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1433,18 +931,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "lot-hero-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/button", "@ui/icon-button", "@ui/lot-hero"],
-    files: [
-      {
-        path: "examples/lot-hero-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "masked-value-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -1452,28 +938,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/masked-value-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "member-list-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/member-list"],
-    files: [
-      {
-        path: "examples/member-list-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "membership-editor-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/membership-editor"],
-    files: [
-      {
-        path: "examples/membership-editor-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1491,34 +955,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "multi-select-popover-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/multi-select-popover"],
-    files: [
-      {
-        path: "examples/multi-select-popover-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "native-select-demo",
     type: "registry:example",
     registryDependencies: ["@ui/label", "@ui/native-select"],
     files: [
       {
         path: "examples/native-select-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "no-access-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/no-access", "@ui/switch"],
-    files: [
-      {
-        path: "examples/no-access-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1618,83 +1060,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "page-loader-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/page-loader"],
-    files: [
-      {
-        path: "examples/page-loader-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "page-templates-dashboard-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/page-templates"],
-    files: [
-      {
-        path: "examples/page-templates-dashboard-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "page-templates-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/input", "@ui/page-templates"],
-    files: [
-      {
-        path: "examples/page-templates-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "page-templates-more-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/page-templates-more", "@ui/utils"],
-    files: [
-      {
-        path: "examples/page-templates-more-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "page-templates-more-domain-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/page-templates-more"],
-    files: [
-      {
-        path: "examples/page-templates-more-domain-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "page-templates-more-studio-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/page-templates-more"],
-    files: [
-      {
-        path: "examples/page-templates-more-studio-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "page-templates-settings-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/page-templates"],
-    files: [
-      {
-        path: "examples/page-templates-settings-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "pagination-bar-demo",
     type: "registry:example",
     registryDependencies: ["@ui/pagination-bar"],
@@ -1717,67 +1082,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "permissioned-section-nav-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/permissioned-section-nav"],
-    files: [
-      {
-        path: "examples/permissioned-section-nav-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "person-cells-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/person-cells", "@ui/table"],
-    files: [
-      {
-        path: "examples/person-cells-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "playback-controls-demo",
     type: "registry:example",
     registryDependencies: ["@ui/playback-controls"],
     files: [
       {
         path: "examples/playback-controls-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "playback-controls-recordings-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/playback-controls"],
-    files: [
-      {
-        path: "examples/playback-controls-recordings-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "player-id-card-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/badge", "@ui/button", "@ui/player-id-card"],
-    files: [
-      {
-        path: "examples/player-id-card-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "players-can-see-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/players-can-see"],
-    files: [
-      {
-        path: "examples/players-can-see-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1794,21 +1104,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/popover-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "preview-apply-panel-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/preview-apply-panel",
-      "@ui/proposal-lifecycle-logic",
-      "@ui/text-field",
-    ],
-    files: [
-      {
-        path: "examples/preview-apply-panel-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1859,48 +1154,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "proposal-lifecycle-panel-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/proposal-lifecycle-logic",
-      "@ui/proposal-lifecycle-panel",
-    ],
-    files: [
-      {
-        path: "examples/proposal-lifecycle-panel-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "provider-payload-viewer-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/provider-payload-viewer"],
-    files: [
-      {
-        path: "examples/provider-payload-viewer-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "qr-code-demo",
     type: "registry:example",
     registryDependencies: ["@ui/qr-code"],
     files: [
       {
         path: "examples/qr-code-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "query-boundary-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/query-boundary", "@ui/segmented-control"],
-    files: [
-      {
-        path: "examples/query-boundary-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -1928,17 +1187,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "rail-layout-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/rail-layout"],
-    files: [
-      {
-        path: "examples/rail-layout-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "range-filter-input-demo",
     type: "registry:example",
     registryDependencies: ["@ui/range-filter-input"],
@@ -1961,118 +1209,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "reason-field-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/reason-field"],
-    files: [
-      {
-        path: "examples/reason-field-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "reason-presets-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/reason-field", "@ui/reason-presets"],
-    files: [
-      {
-        path: "examples/reason-presets-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "reasoned-action-dialog-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/reasoned-action-dialog"],
-    files: [
-      {
-        path: "examples/reasoned-action-dialog-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "receipt-list-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/receipt-list"],
-    files: [
-      {
-        path: "examples/receipt-list-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "recent-activity-panel-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/recent-activity-panel"],
-    files: [
-      {
-        path: "examples/recent-activity-panel-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "record-page-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/record-page",
-      "@ui/section-card",
-      "@ui/status-badge",
-    ],
-    files: [
-      {
-        path: "examples/record-page-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "record-preview-dialog-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/record-preview-dialog",
-      "@ui/status-badge",
-    ],
-    files: [
-      {
-        path: "examples/record-preview-dialog-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "record-sheet-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/record-sheet",
-      "@ui/status-badge",
-    ],
-    files: [
-      {
-        path: "examples/record-sheet-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "records-table-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/records-table", "@ui/status-badge"],
-    files: [
-      {
-        path: "examples/records-table-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "relative-time-demo",
     type: "registry:example",
     registryDependencies: ["@ui/relative-time"],
@@ -2090,17 +1226,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/release-feed-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "release-list-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/release-list"],
-    files: [
-      {
-        path: "examples/release-list-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2132,103 +1257,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "resource-list-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: [
-      "@ui/button",
-      "@ui/filter-bar",
-      "@ui/list-row",
-      "@ui/resource-list",
-      "@ui/resource-list-state",
-      "@ui/resource-rows-logic",
-    ],
-    files: [
-      {
-        path: "examples/resource-list-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "resource-table-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/resource-list-state",
-      "@ui/resource-table",
-      "@ui/status-badge",
-      "@ui/table-columns",
-    ],
-    files: [
-      {
-        path: "examples/resource-table-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "resource-view-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/resource-view"],
-    files: [
-      {
-        path: "examples/resource-view-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "retry-notice-demo",
     type: "registry:example",
     registryDependencies: ["@ui/retry-notice"],
     files: [
       {
         path: "examples/retry-notice-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "review-decision-panel-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/review-decision-panel", "@ui/status-badge"],
-    files: [
-      {
-        path: "examples/review-decision-panel-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "role-icon-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/role-icon"],
-    files: [
-      {
-        path: "examples/role-icon-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "roster-editor-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/button", "@ui/roster-editor"],
-    files: [
-      {
-        path: "examples/roster-editor-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "route-error-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/route-error"],
-    files: [
-      {
-        path: "examples/route-error-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2246,50 +1280,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "schedule-strip-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/schedule-strip", "@ui/schedule-timeline"],
-    files: [
-      {
-        path: "examples/schedule-strip-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "schedule-timeline-demo",
     type: "registry:example",
     registryDependencies: ["@ui/schedule-timeline"],
     files: [
       {
         path: "examples/schedule-timeline-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "scope-selector-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/scope-selector"],
-    files: [
-      {
-        path: "examples/scope-selector-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "scoped-page-header-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: [
-      "@ui/button",
-      "@ui/scoped-page-header",
-      "@ui/status-badge",
-    ],
-    files: [
-      {
-        path: "examples/scoped-page-header-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2306,46 +1302,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "searchable-select-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/searchable-select"],
-    files: [
-      {
-        path: "examples/searchable-select-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "secret-field-demo",
     type: "registry:example",
     registryDependencies: ["@ui/secret-field"],
     files: [
       {
         path: "examples/secret-field-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "section-card-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/button", "@ui/section-card"],
-    files: [
-      {
-        path: "examples/section-card-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "section-save-card-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/section-save-card", "@ui/text-field"],
-    files: [
-      {
-        path: "examples/section-save-card-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2440,66 +1402,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "settings-layout-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/section-card",
-      "@ui/section-tabs-nav",
-      "@ui/settings-layout",
-    ],
-    files: [
-      {
-        path: "examples/settings-layout-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "settings-row-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/section-card",
-      "@ui/settings-row",
-      "@ui/switch-field",
-      "@ui/text-field",
-    ],
-    files: [
-      {
-        path: "examples/settings-row-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "settings-section-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/settings-section", "@ui/text-field"],
-    files: [
-      {
-        path: "examples/settings-section-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "sheet-demo",
     type: "registry:example",
     registryDependencies: ["@ui/button", "@ui/input", "@ui/label", "@ui/sheet"],
     files: [
       {
         path: "examples/sheet-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "shell-skeleton-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/shell-skeleton"],
-    files: [
-      {
-        path: "examples/shell-skeleton-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2522,17 +1430,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/skeleton-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "sla-badge-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/sla-badge"],
-    files: [
-      {
-        path: "examples/sla-badge-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2605,17 +1502,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "standings-table-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/standings-table"],
-    files: [
-      {
-        path: "examples/standings-table-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "stat-tile-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -2623,17 +1509,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/stat-tile-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "stats-overview-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/stats-overview"],
-    files: [
-      {
-        path: "examples/stats-overview-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2651,12 +1526,12 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "status-page-demo",
+    name: "status-board-demo",
     type: "registry:example",
-    registryDependencies: ["@ui/button", "@ui/status-page"],
+    registryDependencies: ["@ui/status-board"],
     files: [
       {
-        path: "examples/status-page-demo.tsx",
+        path: "examples/status-board-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2690,37 +1565,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/step-rail-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "studio-shell-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: [
-      "@ui/canvas-viewport",
-      "@ui/input",
-      "@ui/layer-list",
-      "@ui/properties-panel",
-      "@ui/studio-shell",
-      "@ui/studio-toolbar",
-    ],
-    files: [
-      {
-        path: "examples/studio-shell-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "studio-toolbar-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/studio-logic", "@ui/studio-toolbar"],
-    files: [
-      {
-        path: "examples/studio-toolbar-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -2793,28 +1637,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "task-callout-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/task-callout"],
-    files: [
-      {
-        path: "examples/task-callout-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "team-cells-demo",
-    type: "registry:example",
-    registryDependencies: ["@ui/table", "@ui/team-cells"],
-    files: [
-      {
-        path: "examples/team-cells-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "text-field-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -2822,6 +1644,17 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/text-field-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "text-presets-demo",
+    type: "registry:example",
+    registryDependencies: ["@ui/text-presets", "@ui/textarea"],
+    files: [
+      {
+        path: "examples/text-presets-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -3013,18 +1846,6 @@ export const examples: Registry["items"] = [
     ],
   },
   {
-    name: "verification-status-panel-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/verification-status-panel"],
-    files: [
-      {
-        path: "examples/verification-status-panel-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
     name: "video-tile-demo",
     type: "registry:example",
     dependencies: ["lucide-react"],
@@ -3043,18 +1864,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/view-state-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "view-toggle-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/utils", "@ui/view-toggle"],
-    files: [
-      {
-        path: "examples/view-toggle-demo.tsx",
         type: "registry:example",
       },
     ],
@@ -3088,34 +1897,6 @@ export const examples: Registry["items"] = [
     files: [
       {
         path: "examples/wizard-dialog-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "work-queue-card-demo",
-    type: "registry:example",
-    dependencies: ["lucide-react"],
-    registryDependencies: ["@ui/work-queue-card"],
-    files: [
-      {
-        path: "examples/work-queue-card-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-  },
-  {
-    name: "workbench-dialog-demo",
-    type: "registry:example",
-    registryDependencies: [
-      "@ui/button",
-      "@ui/selectable-list",
-      "@ui/status-badge",
-      "@ui/workbench-dialog",
-    ],
-    files: [
-      {
-        path: "examples/workbench-dialog-demo.tsx",
         type: "registry:example",
       },
     ],

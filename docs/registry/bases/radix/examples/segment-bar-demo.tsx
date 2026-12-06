@@ -29,7 +29,7 @@ export default function SegmentBarDemo() {
         segments={STEPS}
       />
       <SegmentBar
-        label="Teams by status"
+        label="Projects by status"
         segments={[
           { label: "Approved", value: 120, tone: "success" },
           { label: "Pending", value: 34, tone: "warning" },

@@ -8,7 +8,7 @@ export default function TextareaDemo() {
         <Label htmlFor="textarea-notes">Notes</Label>
         <Textarea
           id="textarea-notes"
-          placeholder="Add notes for the event team."
+          placeholder="Add notes for the project team."
         />
       </div>
       <Textarea aria-label="Invalid" aria-invalid defaultValue="Too vague." />

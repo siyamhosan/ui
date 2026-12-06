@@ -9,18 +9,18 @@ export default function NativeSelectDemo() {
   return (
     <div className="flex flex-wrap items-end justify-center gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="native-select-team">Team</Label>
-        <NativeSelect id="native-select-team" defaultValue="">
+        <Label htmlFor="native-select-workspace">Workspace</Label>
+        <NativeSelect id="native-select-workspace" defaultValue="">
           <NativeSelectOption value="" disabled>
-            Select a team
+            Select a workspace
           </NativeSelectOption>
           <NativeSelectOptGroup label="Operations">
-            <NativeSelectOption value="logistics">Logistics</NativeSelectOption>
-            <NativeSelectOption value="venues">Venues</NativeSelectOption>
+            <NativeSelectOption value="deploys">Deploys</NativeSelectOption>
+            <NativeSelectOption value="orders">Orders</NativeSelectOption>
           </NativeSelectOptGroup>
-          <NativeSelectOptGroup label="Programme">
-            <NativeSelectOption value="speakers">Speakers</NativeSelectOption>
-            <NativeSelectOption value="sponsors">Sponsors</NativeSelectOption>
+          <NativeSelectOptGroup label="Members">
+            <NativeSelectOption value="admins">Admins</NativeSelectOption>
+            <NativeSelectOption value="guests">Guests</NativeSelectOption>
           </NativeSelectOptGroup>
         </NativeSelect>
       </div>

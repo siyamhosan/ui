@@ -61,7 +61,7 @@ describe("upload queue logic", () => {
     expect(fileKind("a.bin", "image/png")).toBe("image");
     expect(fileKind("rules.PDF")).toBe("pdf");
     expect(fileKind("clip.mov")).toBe("video");
-    expect(fileKind("roster.csv")).toBe("sheet");
+    expect(fileKind("members.csv")).toBe("sheet");
     expect(fileKind("notes")).toBe("other");
   });
 

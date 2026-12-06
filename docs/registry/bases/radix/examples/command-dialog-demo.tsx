@@ -49,7 +49,7 @@ export default function CommandDialogDemo() {
             </CommandItem>
             <CommandItem onSelect={() => setOpen(false)}>
               <UsersIcon />
-              Teams
+              Members
             </CommandItem>
           </CommandGroup>
         </CommandList>

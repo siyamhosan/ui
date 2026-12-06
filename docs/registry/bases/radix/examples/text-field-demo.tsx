@@ -31,9 +31,9 @@ export default function TextFieldDemo() {
         mono
       />
       <TextField
-        label="Find a team"
+        label="Find a member"
         hideLabel
-        placeholder="Find a team"
+        placeholder="Find a member"
         leading={<SearchIcon />}
         kbd="/"
         value={search}

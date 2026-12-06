@@ -9,27 +9,27 @@ import { Button } from "@/registry/bases/radix/ui/button";
 export default function WizardDialogDemo() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [venue, setVenue] = useState("");
+  const [location, setLocation] = useState("");
 
   return (
     <>
       <Button
         onClick={() => {
           setName("");
-          setVenue("");
+          setLocation("");
           setOpen(true);
         }}
       >
-        Create event
+        Create project
       </Button>
       <WizardDialog
         open={open}
         onOpenChange={setOpen}
-        title="Create event"
-        finishLabel="Create event"
+        title="Create project"
+        finishLabel="Create project"
         success={{
-          title: "Event created",
-          message: `${name.trim()} is ready for registrations.`,
+          title: "Project created",
+          message: `${name.trim()} is ready to share.`,
         }}
         onFinish={async () => {
           await new Promise((resolve) => setTimeout(resolve, 700));
@@ -38,12 +38,12 @@ export default function WizardDialogDemo() {
           {
             id: "basics",
             title: "Basics",
-            description: "Name it so teams can find it.",
+            description: "Name it so others can find it.",
             validate: () =>
               name.trim().length < 3 ? "Use at least 3 characters." : null,
             content: (
               <TextField
-                label="Event name"
+                label="Project name"
                 value={name}
                 onChange={setName}
                 autoFocus
@@ -51,11 +51,15 @@ export default function WizardDialogDemo() {
             ),
           },
           {
-            id: "venue",
-            title: "Venue",
-            validate: () => (venue.trim() ? null : "Enter a venue."),
+            id: "location",
+            title: "Location",
+            validate: () => (location.trim() ? null : "Enter a location."),
             content: (
-              <TextField label="Venue" value={venue} onChange={setVenue} />
+              <TextField
+                label="Location"
+                value={location}
+                onChange={setLocation}
+              />
             ),
           },
           {
@@ -63,7 +67,7 @@ export default function WizardDialogDemo() {
             title: "Review",
             content: (
               <p className="text-sm">
-                {name} at {venue}.
+                {name} in {location}.
               </p>
             ),
           },

@@ -5,35 +5,35 @@ import { useState } from "react";
 import { NumberField } from "@/registry/bases/radix/components/number-field";
 
 export default function NumberFieldDemo() {
-  const [teams, setTeams] = useState<number | null>(8);
-  const [fee, setFee] = useState<number | null>(25);
-  const [length, setLength] = useState<number | null>(45);
+  const [pageSize, setPageSize] = useState<number | null>(8);
+  const [price, setPrice] = useState<number | null>(25);
+  const [duration, setDuration] = useState<number | null>(45);
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
       <NumberField
-        label="Teams per group"
-        value={teams}
-        onChange={setTeams}
+        label="Items per page"
+        value={pageSize}
+        onChange={setPageSize}
         min={2}
         max={16}
         integer
         stepper
       />
       <NumberField
-        label="Entry fee"
-        value={fee}
-        onChange={setFee}
+        label="Price"
+        value={price}
+        onChange={setPrice}
         min={0}
         step={0.5}
         prefix="$"
         clearable
-        description="Leave empty for free entry."
+        description="Leave empty for no charge."
       />
       <NumberField
-        label="Match length"
-        value={length}
-        onChange={setLength}
+        label="Session length"
+        value={duration}
+        onChange={setDuration}
         min={10}
         max={120}
         step={5}

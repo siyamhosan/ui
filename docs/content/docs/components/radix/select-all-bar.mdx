@@ -23,7 +23,7 @@ import { SelectAllBar, SelectAllCheckbox } from "@/components/select-all-bar";
   state={state}
   selectedCount={selected.length}
   total={items.length}
-  label="teams"
+  label="members"
   onToggle={(checked) => setSelected(checked ? ids : [])}
 />
 ```
@@ -34,6 +34,6 @@ import { SelectAllBar, SelectAllCheckbox } from "@/components/select-all-bar";
 
 ## Bar and checkbox
 
-`SelectAllBar` shows "Select all 12 on this page" and switches to "3 selected" once rows are picked. Its `label` is a plural noun such as "teams", used in the checkbox's accessible name. It is disabled when `total` is 0.
+`SelectAllBar` shows "Select all 12 on this page" and switches to "3 selected" once rows are picked. Its `label` is a plural noun such as "members", used in the checkbox's accessible name. It is disabled when `total` is 0.
 
 `SelectAllCheckbox` is the checkbox alone with a tooltip, for a column header. Its `label` sets the tooltip and accessible name, "Select all on page" by default.

@@ -23,7 +23,7 @@ import { LoadMore } from "@/components/load-more";
   hasMore={query.hasNextPage}
   loading={query.isFetchingNextPage}
   onLoadMore={() => void query.fetchNextPage()}
-  label="Show more teams"
+  label="Show more projects"
 />
 ```
 
@@ -31,7 +31,7 @@ import { LoadMore } from "@/components/load-more";
 
 It renders nothing when `hasMore` is false. While the next page loads, the button stays in place and reads "Loading…".
 
-Word `label` with the thing being listed, such as "Show more teams" or "Show older imports".
+Word `label` with the thing being listed, such as "Show more projects" or "Show older imports".
 
 ## Auto loading
 

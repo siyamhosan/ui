@@ -6,7 +6,7 @@ import { TextAreaField } from "@/registry/bases/radix/components/textarea-field"
 
 export default function TextAreaFieldDemo() {
   const [description, setDescription] = useState(
-    "A one-day open for local teams. Doors open at 9 AM.",
+    "Shown to new members on their first sign-in.",
   );
   const [notes, setNotes] = useState("");
 

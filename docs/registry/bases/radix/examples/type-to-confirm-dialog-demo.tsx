@@ -17,8 +17,8 @@ export default function TypeToConfirmDialogDemo() {
         open={open}
         onOpenChange={setOpen}
         kind="workspace"
-        name="Harbor Events"
-        consequence="All 24 events, their teams and results are deleted. This can't be undone."
+        name="Harbor Workspace"
+        consequence="All 24 projects, their members and reports are deleted. This can't be undone."
         onConfirm={async () => {
           await new Promise((resolve) => setTimeout(resolve, 600));
           return "Workspace deleted.";

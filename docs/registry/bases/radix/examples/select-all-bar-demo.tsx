@@ -9,14 +9,14 @@ import {
 import { Checkbox } from "@/registry/bases/radix/ui/checkbox";
 import { Label } from "@/registry/bases/radix/ui/label";
 
-const TEAMS = ["North Harbor", "Red Lantern", "Paper Tigers", "Low Tide"];
+const PROJECTS = ["Billing portal", "Driver app", "Docs site", "Field app"];
 
 export default function SelectAllBarDemo() {
-  const [selected, setSelected] = useState<string[]>(["Red Lantern"]);
+  const [selected, setSelected] = useState<string[]>(["Driver app"]);
   const state =
     selected.length === 0
       ? false
-      : selected.length === TEAMS.length
+      : selected.length === PROJECTS.length
         ? true
         : "indeterminate";
 
@@ -25,30 +25,30 @@ export default function SelectAllBarDemo() {
       <SelectAllBar
         state={state}
         selectedCount={selected.length}
-        total={TEAMS.length}
-        label="teams"
-        onToggle={(checked) => setSelected(checked ? [...TEAMS] : [])}
+        total={PROJECTS.length}
+        label="projects"
+        onToggle={(checked) => setSelected(checked ? [...PROJECTS] : [])}
       />
       <ul className="grid gap-2">
-        {TEAMS.map((team) => (
-          <li key={team} className="flex items-center gap-2 text-sm">
+        {PROJECTS.map((project) => (
+          <li key={project} className="flex items-center gap-2 text-sm">
             <Checkbox
-              id={team}
-              checked={selected.includes(team)}
+              id={project}
+              checked={selected.includes(project)}
               onCheckedChange={(checked) =>
                 setSelected((s) =>
-                  checked ? [...s, team] : s.filter((t) => t !== team),
+                  checked ? [...s, project] : s.filter((p) => p !== project),
                 )
               }
             />
-            <Label htmlFor={team}>{team}</Label>
+            <Label htmlFor={project}>{project}</Label>
           </li>
         ))}
       </ul>
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <SelectAllCheckbox
           state={state}
-          onToggle={(checked) => setSelected(checked ? [...TEAMS] : [])}
+          onToggle={(checked) => setSelected(checked ? [...PROJECTS] : [])}
         />
         The bare checkbox, for a column header.
       </div>

@@ -20,7 +20,7 @@ export default function CommandDemo() {
         <CommandGroup heading="Suggestions">
           <CommandItem>
             <CalendarIcon />
-            Events
+            Projects
           </CommandItem>
           <CommandItem>
             <UsersIcon />
@@ -28,7 +28,7 @@ export default function CommandDemo() {
           </CommandItem>
           <CommandItem>
             <PlusIcon />
-            New event
+            New project
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
         </CommandGroup>

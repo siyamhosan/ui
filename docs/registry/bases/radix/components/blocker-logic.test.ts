@@ -12,25 +12,25 @@ describe("blockerLine names the section, the field and what is needed", () => {
   test("section, field and message read as one sentence", () => {
     expect(
       blockerLine({
-        section: "Registration",
-        field: "Closes",
-        message: "Set when registration closes.",
+        section: "Billing",
+        field: "Renews",
+        message: "Set when it renews.",
       }),
-    ).toBe("Registration › Closes: set when registration closes.");
+    ).toBe("Billing › Renews: set when it renews.");
   });
 
   test("a field alone leads the line", () => {
     expect(
       blockerLine({
-        field: "Registration window",
-        message: "Set when registration closes",
+        field: "Billing period",
+        message: "Set when the period ends",
       }),
-    ).toBe("Registration window: set when registration closes.");
+    ).toBe("Billing period: set when the period ends.");
   });
 
   test("a message alone stays as written, ended with a full stop", () => {
-    expect(blockerLine({ message: "Add at least one Phase" })).toBe(
-      "Add at least one Phase.",
+    expect(blockerLine({ message: "Add at least one stage" })).toBe(
+      "Add at least one stage.",
     );
     expect(blockerLine({ message: "Pick a team?" })).toBe("Pick a team?");
   });

@@ -28,8 +28,8 @@ export default function CollapseDemo() {
       </button>
       <Collapse id="collapse-demo-panel" open={open}>
         <p className="border-t px-4 py-3 text-muted-foreground">
-          Doors open at 18:00. Check-in closes 15 minutes before the first
-          match. Teams must have a full roster on the day.
+          The office opens at 18:00. Check-in closes 15 minutes before the first
+          meeting. Every project needs a named owner on the day.
         </p>
       </Collapse>
     </div>

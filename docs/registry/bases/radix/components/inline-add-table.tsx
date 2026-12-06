@@ -206,7 +206,7 @@ export function InlineAddTable<T extends RowKeyed>({
                 <TableRow
                   key={row.id}
                   data-row-id={row.id}
-                  data-slot="action-row"
+                  data-slot="row"
                   className="align-top"
                   onKeyDown={(e) => onRowKeyDown(e, row, i)}
                 >

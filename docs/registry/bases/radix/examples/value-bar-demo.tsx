@@ -1,23 +1,23 @@
 import { ValueBar } from "@/registry/bases/radix/components/value-bar";
 
-const TEAMS = [
-  { name: "Harbor Foxes", points: 48 },
-  { name: "Iron Owls", points: 41 },
-  { name: "Night Market", points: 29 },
-  { name: "Tide Riders", points: 12 },
+const PROJECTS = [
+  { name: "Website redesign", tasks: 48 },
+  { name: "Billing API", tasks: 41 },
+  { name: "Mobile app", tasks: 29 },
+  { name: "Docs refresh", tasks: 12 },
 ];
 
 export default function ValueBarDemo() {
   return (
     <ul className="w-full max-w-xs divide-y rounded-lg border">
-      {TEAMS.map((team) => (
+      {PROJECTS.map((project) => (
         <li
-          key={team.name}
+          key={project.name}
           className="flex items-center justify-between px-3 py-2 text-sm"
         >
-          {team.name}
-          <ValueBar value={team.points} max={48}>
-            {team.points} pts
+          {project.name}
+          <ValueBar value={project.tasks} max={48}>
+            {project.tasks} tasks
           </ValueBar>
         </li>
       ))}

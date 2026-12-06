@@ -14,7 +14,7 @@ describe("file-field-logic", () => {
     expect(formatBytes(5 * 1024 * 1024)).toBe("5 MB");
   });
   test("matchesAccept by extension, mime and wildcard", () => {
-    const f = { name: "Teams.CSV", type: "text/csv" };
+    const f = { name: "Members.CSV", type: "text/csv" };
     expect(matchesAccept(f, [".csv"])).toBe(true);
     expect(matchesAccept(f, ["text/csv"])).toBe(true);
     expect(matchesAccept(f, ["image/*"])).toBe(false);

@@ -9,7 +9,7 @@ const CHANNELS = [
   { value: "sms", label: "SMS", description: "Day-of reminders" },
   { value: "push", label: "Push", description: "Schedule changes" },
   { value: "slack", label: "Slack", description: "Team channel updates" },
-  { value: "print", label: "Printed badge", disabled: true },
+  { value: "print", label: "Printed copy", disabled: true },
 ];
 
 export default function SwitchGridFieldDemo() {
@@ -19,7 +19,7 @@ export default function SwitchGridFieldDemo() {
     <SwitchGridField
       className="w-full max-w-xl"
       label="Notification channels"
-      description="Where attendees hear about changes."
+      description="Where people hear about changes."
       items={CHANNELS}
       value={value}
       onChange={setValue}

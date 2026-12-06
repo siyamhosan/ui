@@ -15,8 +15,8 @@ export default function BusyLineDemo() {
         className="relative w-full overflow-hidden rounded-lg border bg-card p-4 text-sm"
       >
         <BusyLine active={active} />
-        <p className="font-medium">Spring Cup</p>
-        <p className="text-muted-foreground">24 teams registered</p>
+        <p className="font-medium">Release 2.4</p>
+        <p className="text-muted-foreground">24 tasks queued</p>
       </div>
       <Button variant="outline" onClick={() => setActive((v) => !v)}>
         {active ? "Stop refreshing" : "Refresh"}

@@ -4,22 +4,22 @@ import { Button } from "@/registry/bases/radix/ui/button";
 export default function CalloutDemo() {
   return (
     <div className="grid w-full max-w-xl gap-3">
-      <Callout tone="info" title="Registration closes in 2 days">
-        Teams can still edit rosters until Friday 18:00.
+      <Callout tone="info" title="Sign-ups close in 2 days">
+        Members can still edit their details until Friday 18:00.
       </Callout>
       <Callout tone="success" title="Schedule published" dismissible>
-        All 12 matches are visible to teams.
+        All 12 deploys are visible to the team.
       </Callout>
       <Callout
         tone="warning"
-        title="3 teams have no roster"
+        title="3 projects have no owner"
         action={
           <Button size="sm" variant="outline">
-            Review teams
+            Review projects
           </Button>
         }
       >
-        They will be skipped when matches are generated.
+        They will be skipped when reports are generated.
       </Callout>
       <Callout tone="error" compact title="Mail queue is stalled.">
         Messages are not being sent.

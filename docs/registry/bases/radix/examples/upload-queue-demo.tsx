@@ -8,17 +8,17 @@ import {
 } from "@/registry/bases/radix/components/upload-queue";
 
 const INITIAL: UploadItem[] = [
-  { id: "1", name: "venue-map.pdf", size: 1_240_000, status: "done" },
+  { id: "1", name: "floor-plan.pdf", size: 1_240_000, status: "done" },
   {
     id: "2",
-    name: "opening-ceremony.mp4",
+    name: "onboarding-walkthrough.mp4",
     size: 48_200_000,
     status: "uploading",
     progress: 62,
   },
   {
     id: "3",
-    name: "teams.csv",
+    name: "members.csv",
     size: 18_400,
     status: "error",
     error: "The connection dropped.",

@@ -90,14 +90,14 @@ describe("legendRows", () => {
   test("a run of parts in one group sits under a header with their sum and share", () => {
     expect(
       legendRows([
-        { label: "landing", value: 2 },
-        { label: "Team", value: 3, group: "Form" },
-        { label: "Player 1", value: 1, group: "Form" },
-        { label: "status", value: 2 },
+        { label: "draft", value: 2 },
+        { label: "Owner", value: 3, group: "Details" },
+        { label: "Member 1", value: 1, group: "Details" },
+        { label: "archived", value: 2 },
       ]),
     ).toEqual([
       { kind: "part", index: 0, nested: false },
-      { kind: "group", label: "Form", value: 4, share: 0.5, first: 1 },
+      { kind: "group", label: "Details", value: 4, share: 0.5, first: 1 },
       { kind: "part", index: 1, nested: true },
       { kind: "part", index: 2, nested: true },
       { kind: "part", index: 3, nested: false },

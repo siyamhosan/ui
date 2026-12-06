@@ -6,35 +6,35 @@ import { RepeatableRowsEditor } from "@/registry/bases/radix/components/repeatab
 import { Input } from "@/registry/bases/radix/ui/input";
 import { Label } from "@/registry/bases/radix/ui/label";
 
-type Phase = { id: string; name: string; size: string };
+type Stage = { id: string; name: string; size: string };
 
 let nextId = 3;
-const makePhase = (name = "", size = ""): Phase => ({
-  id: `phase-${nextId++}`,
+const makeStage = (name = "", size = ""): Stage => ({
+  id: `stage-${nextId++}`,
   name,
   size,
 });
 
 export default function RepeatableRowsEditorDemo() {
-  const [rows, setRows] = useState<Phase[]>([
-    { id: "phase-1", name: "Group stage", size: "16" },
-    { id: "phase-2", name: "Playoffs", size: "8" },
+  const [rows, setRows] = useState<Stage[]>([
+    { id: "stage-1", name: "Draft", size: "12" },
+    { id: "stage-2", name: "Review", size: "4" },
   ]);
 
   return (
     <RepeatableRowsEditor
       className="w-full max-w-xl"
-      label="Phases"
-      itemLabel="Phase"
+      label="Stages"
+      itemLabel="Stage"
       rows={rows}
       onChange={setRows}
-      makeRow={() => makePhase()}
-      onDuplicate={(row) => makePhase(`${row.name} copy`, row.size)}
+      makeRow={() => makeStage()}
+      onDuplicate={(row) => makeStage(`${row.name} copy`, row.size)}
       min={1}
       max={3}
       showErrors
       validate={(row) => ({
-        name: row.name.trim() ? undefined : "Give the phase a name.",
+        name: row.name.trim() ? undefined : "Give the stage a name.",
         size: /^\d+$/.test(row.size) ? undefined : "Use a whole number.",
       })}
       renderRow={(row, { update, errors }) => (
@@ -52,7 +52,7 @@ export default function RepeatableRowsEditorDemo() {
             ) : null}
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor={`${row.id}-size`}>Teams</Label>
+            <Label htmlFor={`${row.id}-size`}>Seats</Label>
             <Input
               id={`${row.id}-size`}
               inputMode="numeric"

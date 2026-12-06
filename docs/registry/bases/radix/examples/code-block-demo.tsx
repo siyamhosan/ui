@@ -3,7 +3,7 @@ import { CodeBlock } from "@/registry/bases/radix/components/code-block";
 const code = `curl https://api.example.com/v1/events \\
   -H "Authorization: Bearer $API_TOKEN" \\
   -H "Content-Type: application/json" \\
-  -d '{"name": "Spring Cup", "teams": 16}'`;
+  -d '{"name": "Spring Launch", "members": 16}'`;
 
 export default function CodeBlockDemo() {
   return (

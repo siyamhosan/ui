@@ -53,7 +53,7 @@ test("drag: one move on release, to the slot (before the row at that index)", ()
   expect(moveToDrop(ids, "x", 0)).toEqual(ids);
 });
 test("announcement names the row and its new position", () => {
-  expect(positionAnnouncement("Standings", ["a", "b", "c"], "b")).toBe(
-    "Standings moved to position 2 of 3.",
+  expect(positionAnnouncement("Tasks", ["a", "b", "c"], "b")).toBe(
+    "Tasks moved to position 2 of 3.",
   );
 });

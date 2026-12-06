@@ -19,7 +19,7 @@ export default function OutcomePanelErrorDemo() {
           <OutcomePanel
             tone="error"
             title="Could not publish the schedule"
-            message="Two matches overlap on Court 3. Fix the overlap and try again."
+            message="Two deploys overlap in staging. Fix the overlap and try again."
             primary={{ label: "Try again", onClick: () => setView("form") }}
           />
         }
@@ -28,7 +28,7 @@ export default function OutcomePanelErrorDemo() {
           <div>
             <h3 className="text-base font-semibold">Publish schedule</h3>
             <p className="text-sm text-muted-foreground">
-              Teams see the match times once it is published.
+              Members see the times once it is published.
             </p>
           </div>
           <Button onClick={() => setView("outcome")}>Publish</Button>

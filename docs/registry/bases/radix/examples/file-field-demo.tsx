@@ -10,8 +10,8 @@ export default function FileFieldDemo() {
   return (
     <div className="w-full max-w-md">
       <FileField
-        label="Teams CSV"
-        description="One team per row."
+        label="Contacts CSV"
+        description="One contact per row."
         accept={[".csv"]}
         maxBytes={1024 * 1024}
         hint="CSV, up to 1 MB"

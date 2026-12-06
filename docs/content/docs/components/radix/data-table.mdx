@@ -20,12 +20,12 @@ import { proportional, type TableColumn } from "@/components/table-columns";
 ```
 
 ```tsx
-const columns: TableColumn<Team>[] = [
-  { key: "name", header: "Team", sortable: true, width: proportional(3) },
-  { key: "players", header: "Players", align: "end" },
+const columns: TableColumn<Project>[] = [
+  { key: "name", header: "Project", sortable: true, width: proportional(3) },
+  { key: "members", header: "Members", align: "end" },
 ];
 
-<DataTable data={teams} columns={columns} idKey="id" />
+<DataTable data={projects} columns={columns} idKey="id" />
 ```
 
 `idKey` names the field that identifies a row. A column's `renderCell` returns custom content, and without it the cell shows the field's value as text.

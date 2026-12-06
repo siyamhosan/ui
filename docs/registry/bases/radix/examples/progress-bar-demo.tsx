@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { ProgressBar } from "@/registry/bases/radix/components/progress-bar";
 
 const bars: ComponentProps<typeof ProgressBar>[] = [
-  { label: "Roster completion", value: 42 },
+  { label: "Profile completion", value: 42 },
   { label: "Uploading photos", value: 68, tone: "info" },
   { label: "Import finished", value: 100, tone: "success" },
   { label: "Storage used", value: 91, tone: "warning" },

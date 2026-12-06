@@ -1,7 +1,7 @@
 ---
 base: radix
 title: Avatar
-description: A round user or team image with an initials fallback, optional status badge and stacked groups.
+description: A round user or workspace image with an initials fallback, optional status badge and stacked groups.
 ---
 
 <ComponentTabs name="avatar-demo" />
@@ -28,8 +28,8 @@ import {
 
 ```tsx
 <Avatar>
-  <AvatarImage src="/team.png" alt="Night Owls" />
-  <AvatarFallback>NO</AvatarFallback>
+  <AvatarImage src="/workspace.png" alt="Northwind" />
+  <AvatarFallback>NW</AvatarFallback>
 </Avatar>
 ```
 
@@ -43,8 +43,8 @@ import {
 
 ```tsx
 <Avatar className="rounded-md">
-  <AvatarImage src="/team.png" alt="Night Owls" className="rounded-md" />
-  <AvatarFallback className="rounded-md">NO</AvatarFallback>
+  <AvatarImage src="/workspace.png" alt="Northwind" className="rounded-md" />
+  <AvatarFallback className="rounded-md">NW</AvatarFallback>
 </Avatar>
 ```
 
@@ -54,8 +54,8 @@ import {
 
 ```tsx
 <Avatar>
-  <AvatarFallback>NO</AvatarFallback>
-  <AvatarLazyImage src="/team.png" />
+  <AvatarFallback>NW</AvatarFallback>
+  <AvatarLazyImage src="/workspace.png" />
 </Avatar>
 ```
 
@@ -65,7 +65,7 @@ import {
 
 ```tsx
 <Avatar>
-  <AvatarFallback>NO</AvatarFallback>
+  <AvatarFallback>NW</AvatarFallback>
   <AvatarBadge className="bg-success" />
 </Avatar>
 ```

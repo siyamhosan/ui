@@ -6,7 +6,7 @@ import { JsonField } from "@/registry/bases/radix/components/json-field";
 
 export default function JsonFieldDemo() {
   const [payload, setPayload] = useState(
-    '{"event":"registration.created","team":"Night Owls"',
+    '{"event":"deploy.created","project":"Atlas"',
   );
 
   return (

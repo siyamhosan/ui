@@ -18,18 +18,18 @@ const STATUS = [
   { value: "rejected", label: "Rejected" },
 ];
 
-const GAMES = [
-  { value: "chess", label: "Chess" },
-  { value: "darts", label: "Darts" },
-  { value: "trivia", label: "Trivia" },
+const TYPES = [
+  { value: "web", label: "Web" },
+  { value: "mobile", label: "Mobile" },
+  { value: "api", label: "API" },
 ];
 
-const REGISTRATIONS = [
-  { id: "1", team: "Night Owls", game: "chess", status: "approved" },
-  { id: "2", team: "Red Foxes", game: "darts", status: "pending" },
-  { id: "3", team: "Blue Herons", game: "trivia", status: "approved" },
-  { id: "4", team: "Iron Wolves", game: "chess", status: "rejected" },
-  { id: "5", team: "Silver Hawks", game: "darts", status: "approved" },
+const REQUESTS = [
+  { id: "1", name: "Billing portal", type: "web", status: "approved" },
+  { id: "2", name: "Driver app", type: "mobile", status: "pending" },
+  { id: "3", name: "Docs site", type: "web", status: "approved" },
+  { id: "4", name: "Orders API", type: "api", status: "rejected" },
+  { id: "5", name: "Field app", type: "mobile", status: "approved" },
 ];
 
 const label = (options: typeof STATUS, value: string) =>
@@ -38,13 +38,13 @@ const label = (options: typeof STATUS, value: string) =>
 export default function FilterBarDemo() {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
-  const [games, setGames] = useState<string[]>([]);
+  const [types, setTypes] = useState<string[]>([]);
 
-  const rows = REGISTRATIONS.filter(
+  const rows = REQUESTS.filter(
     (row) =>
-      row.team.toLowerCase().includes(q.toLowerCase()) &&
+      row.name.toLowerCase().includes(q.toLowerCase()) &&
       (!status || row.status === status) &&
-      (games.length === 0 || games.includes(row.game)),
+      (types.length === 0 || types.includes(row.type)),
   );
 
   const chips: ActiveFilter[] = [
@@ -52,17 +52,17 @@ export default function FilterBarDemo() {
     ...(status
       ? [{ key: "status", label: "Status", value: label(STATUS, status) }]
       : []),
-    ...games.map((game) => ({
-      key: `game:${game}`,
-      label: "Game",
-      value: label(GAMES, game),
+    ...types.map((type) => ({
+      key: `type:${type}`,
+      label: "Type",
+      value: label(TYPES, type),
     })),
   ];
 
   const remove = (key: string) => {
     if (key === "q") setQ("");
     else if (key === "status") setStatus("");
-    else setGames(games.filter((game) => `game:${game}` !== key));
+    else setTypes(types.filter((type) => `type:${type}` !== key));
   };
 
   return (
@@ -71,7 +71,7 @@ export default function FilterBarDemo() {
         <FilterSearch
           value={q}
           onValueChange={setQ}
-          placeholder="Search teams"
+          placeholder="Search projects"
         />
         <FilterSelect
           label="Status"
@@ -81,10 +81,10 @@ export default function FilterBarDemo() {
           allLabel="All statuses"
         />
         <FilterMultiSelect
-          label="Game"
-          value={games}
-          onValueChange={setGames}
-          options={GAMES}
+          label="Type"
+          value={types}
+          onValueChange={setTypes}
+          options={TYPES}
         />
       </FilterBar>
       <ActiveFilters
@@ -93,10 +93,10 @@ export default function FilterBarDemo() {
         onClearAll={() => {
           setQ("");
           setStatus("");
-          setGames([]);
+          setTypes([]);
         }}
         resultCount={rows.length}
-        resultLabel="registrations"
+        resultLabel="requests"
         actions={
           <Button variant="outline" size="xs">
             Save view
@@ -105,13 +105,13 @@ export default function FilterBarDemo() {
       />
       <ul className="divide-y rounded-lg border text-sm">
         {rows.length === 0 ? (
-          <li className="p-3 text-muted-foreground">No registrations match.</li>
+          <li className="p-3 text-muted-foreground">No requests match.</li>
         ) : (
           rows.map((row) => (
             <li key={row.id} className="flex justify-between gap-2 px-3 py-2">
-              <span className="font-medium">{row.team}</span>
+              <span className="font-medium">{row.name}</span>
               <span className="text-muted-foreground">
-                {label(GAMES, row.game)} · {label(STATUS, row.status)}
+                {label(TYPES, row.type)} · {label(STATUS, row.status)}
               </span>
             </li>
           ))

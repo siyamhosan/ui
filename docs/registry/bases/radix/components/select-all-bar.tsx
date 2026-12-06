@@ -49,7 +49,7 @@ export function SelectAllBar({
   selectedCount: number;
   /** Rows on this page. */
   total: number;
-  /** Plural noun, e.g. "teams". */
+  /** Plural noun, e.g. "projects". */
   label: string;
   /** Called with the desired new state: true selects the page, false clears it. */
   onToggle: (checked: boolean) => void;

@@ -20,8 +20,8 @@ export default function WindowScheduleDemo() {
   return (
     <div className="grid w-full max-w-lg gap-6">
       <WindowSchedule
-        label="Open registration"
-        description="Teams can register only between the open and close times."
+        label="Open submissions"
+        description="Submissions are accepted only between the open and close times."
         value={value}
         onChange={setValue}
         timezones={["UTC", "Europe/Lisbon", "Asia/Dhaka"]}

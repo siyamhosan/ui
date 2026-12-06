@@ -10,7 +10,7 @@ import {
 import { Button } from "@/registry/bases/radix/ui/button";
 
 const STEPS = [
-  { id: "upload", label: "Upload file", summary: "teams-2026.csv" },
+  { id: "upload", label: "Upload file", summary: "customers-2026.csv" },
   { id: "columns", label: "Map columns", summary: "1 column not matched" },
   { id: "review", label: "Review rows", summary: "48 rows" },
   { id: "import", label: "Import" },

@@ -33,7 +33,7 @@ const [selection, setSelection] = useState(EMPTY_SELECTION);
   onChange={setSelection}
   pageIds={pageIds}
   total={248}
-  label="registrations"
+  label="invoices"
 />
 ```
 
@@ -45,6 +45,6 @@ The helpers keep it consistent: `toggleId` flips one row, `setPage` ticks or unt
 
 ## Banner
 
-When the whole page is ticked and more rows match, the bar offers "Select all 248 registrations". Once chosen, it shows the count and any excluded rows, with a "Clear selection" button. `meta` adds context after the count. Changes are announced politely.
+When the whole page is ticked and more rows match, the bar offers "Select all 248 invoices". Once chosen, it shows the count and any excluded rows, with a "Clear selection" button. `meta` adds context after the count. Changes are announced politely.
 
 `applyRangeSelection` is a separate helper for Shift and Ctrl or Cmd clicks. It works on a `Set` of ids, not on a `QuerySelection`.

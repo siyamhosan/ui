@@ -9,7 +9,7 @@ UI supports multiple UI base libraries. When creating a component, specify which
 - **Radix UI** (default): `docs/registry/bases/radix/`
 - **Base UI**: `docs/registry/bases/base/`
 
-Every component the registry ships today is in the Radix base: the primitives in `ui/`, and the larger blocks and patterns in `components/`, with shared helpers in `lib/` and `hooks/`. They take their look from the `theme` item (`docs/registry/bases/radix/styles/`), written with plain Tailwind classes and theme tokens rather than `cn-*` markers.
+Every component the registry ships today is in the Radix base: the primitives in `ui/`, and the larger reusable components in `components/`, with shared helpers in `lib/` and `hooks/`. They take their look from the `theme` item (`docs/registry/bases/radix/styles/`), written with plain Tailwind classes and theme tokens rather than `cn-*` markers.
 
 ## Steps
 

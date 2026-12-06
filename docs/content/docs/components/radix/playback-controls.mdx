@@ -15,10 +15,7 @@ npx shadcn@latest add @ui/playback-controls
 ## Usage
 
 ```tsx
-import {
-  PlaybackControls,
-  RecordingList,
-} from "@/components/playback-controls";
+import { PlaybackControls } from "@/components/playback-controls";
 ```
 
 ```tsx
@@ -46,9 +43,3 @@ The arrow keys on the scrubber seek. The skip buttons move 10 seconds. The speed
 ## Loading
 
 `loading` swaps the play button for a spinner and marks the bar busy, for when the media is buffering.
-
-## Recording list
-
-`RecordingList` is a selectable list of recordings with a search box. Each row has a title, meta line, duration and status chip. Pair it with the controls and a video.
-
-<ComponentTabs name="playback-controls-recordings-demo" />

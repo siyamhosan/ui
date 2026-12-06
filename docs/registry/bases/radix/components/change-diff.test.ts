@@ -17,9 +17,12 @@ describe("diffRecords", () => {
     ]);
   });
   test("flattens nested objects to dotted paths", () => {
-    const d = diffRecords({ slot: { court: "A" } }, { slot: { court: "B" } });
+    const d = diffRecords(
+      { address: { city: "A" } },
+      { address: { city: "B" } },
+    );
     expect(d).toEqual([
-      { path: "slot.court", kind: "changed", before: "A", after: "B" },
+      { path: "address.city", kind: "changed", before: "A", after: "B" },
     ]);
   });
   test("create and delete", () => {

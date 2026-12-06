@@ -20,7 +20,7 @@ export function ItemPager({
   total: number;
   onPrev(): void;
   onNext(): void;
-  /** Singular noun for the button names, e.g. "registration". */
+  /** Singular noun for the button names, e.g. "message". */
   label?: string;
   /** Shortcut keys the page binds (e.g. "[" and "]"): a chip in each button, and its `aria-keyshortcuts`. */
   keys?: { prev: string; next: string };

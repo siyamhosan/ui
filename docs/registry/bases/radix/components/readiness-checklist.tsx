@@ -62,7 +62,7 @@ export function ReadinessChecklist({
   /** Finished checks read as done: label crossed out. What is left to do stands out. */
   strikeDone?: boolean;
   empty?: ReactNode;
-  /** Headline when only warnings are left, e.g. "Ready to go live". */
+  /** Headline when only warnings are left, e.g. "Ready to launch". */
   readyText?: string;
   /** A control at the end of the header, e.g. a Dismiss button for a card that can be put away. */
   headerAction?: ReactNode;

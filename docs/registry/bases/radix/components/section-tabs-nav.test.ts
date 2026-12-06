@@ -4,7 +4,7 @@ import {
   formatCount,
   itemAccessibleName,
   visibleItems,
-} from "@/registry/bases/radix/components/section-nav-logic";
+} from "@/registry/bases/radix/components/section-tabs-nav-logic";
 
 describe("section nav", () => {
   test("hides hidden items", () => {

@@ -10,7 +10,7 @@ export default function DisabledReasonDemo() {
       <ReasonButton reason="Add at least one page to publish.">
         Publish site
       </ReasonButton>
-      <ReasonButton kbd="S">Save</ReasonButton>
+      <ReasonButton>Save</ReasonButton>
       <DisabledReason reason="Only owners can delete a project.">
         <Button variant="danger-soft" disabled>
           Delete project

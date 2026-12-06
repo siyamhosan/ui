@@ -1,9 +1,12 @@
 import { expect, test } from "vitest";
 
 import {
+  actionKind,
+  chunkRadios,
+  isExternalHref,
   type MenuAction,
-  nonEmptyGroups,
-  splitDestructive,
+  pruneActions,
+  visibleGroups,
 } from "@/registry/bases/radix/components/action-menu-logic";
 
 const a = (id: string, destructive?: boolean): MenuAction => ({
@@ -12,28 +15,6 @@ const a = (id: string, destructive?: boolean): MenuAction => ({
   destructive,
   onSelect: () => {},
 });
-
-test("drops empty groups", () => {
-  expect(nonEmptyGroups([[], [1], [], [2, 3]])).toEqual([[1], [2, 3]]);
-});
-
-test("splits destructive actions into a last group", () => {
-  const out = splitDestructive([a("x"), a("del", true), a("y")]);
-  expect(out.map((g) => g.map((i) => i.id))).toEqual([["x", "y"], ["del"]]);
-});
-
-test("only destructive yields a single group", () => {
-  expect(splitDestructive([a("del", true)]).length).toBe(1);
-  expect(splitDestructive([])).toEqual([]);
-});
-
-import {
-  actionKind,
-  chunkRadios,
-  isExternalHref,
-  pruneActions,
-  visibleGroups,
-} from "@/registry/bases/radix/components/action-menu-logic";
 
 test("href beats onSelect; a disabled link is a plain item", () => {
   const both = { ...a("x"), href: "/x" };
@@ -46,7 +27,7 @@ test("href beats onSelect; a disabled link is a plain item", () => {
 test("external hrefs", () => {
   expect(isExternalHref("https://a.b")).toBe(true);
   expect(isExternalHref("mailto:a@b.c")).toBe(true);
-  expect(isExternalHref("/teams/1")).toBe(false);
+  expect(isExternalHref("/items/1")).toBe(false);
 });
 
 test("empty submenus and groups with only empty submenus are dropped", () => {

@@ -5,13 +5,13 @@ import { useState } from "react";
 import { InlineEdit } from "@/registry/bases/radix/components/inline-edit";
 
 export default function InlineEditDemo() {
-  const [name, setName] = useState("Spring Cup");
+  const [name, setName] = useState("Spring Launch");
   const [tag, setTag] = useState("");
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">
       <InlineEdit
-        label="Event name"
+        label="Project name"
         value={name}
         validate={(v) => (v.length < 3 ? "Use at least 3 characters." : null)}
         onSave={async (v) => {
@@ -28,7 +28,7 @@ export default function InlineEditDemo() {
       />
       <InlineEdit
         label="Locked name"
-        value="Archived event"
+        value="Archived project"
         disabled
         onSave={() => {}}
       />

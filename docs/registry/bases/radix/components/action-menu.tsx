@@ -154,7 +154,7 @@ export function ActionMenu({
   className,
 }: {
   groups: readonly MenuGroupInput[];
-  /** Accessible name of the default trigger, e.g. "Actions for Alpha FC". */
+  /** Accessible name of the default trigger, e.g. "Actions for Project Alpha". */
   label?: string;
   trigger?: ReactNode;
   className?: string;

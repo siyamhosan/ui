@@ -28,7 +28,7 @@ const STATE: Record<JobState, { tone: StatusTone; label: string }> = {
 };
 
 const BAR = {
-  sent: "bg-success",
+  succeeded: "bg-success",
   failed: "bg-destructive",
   cancelled: "bg-muted-foreground/50",
 } as const;
@@ -46,15 +46,15 @@ export function JobProgress({
   counts: JobCounts;
   /** The job's real state, when counts alone cannot tell; `failed` and `cancelled` win even with work left. */
   hint?: JobHint;
-  /** Forces the displayed state outright (e.g. a domain status the counts cannot express). */
+  /** Forces the displayed state outright. */
   state?: JobState;
   /** Items per minute, for the ETA. */
   perMinute?: number;
   /** Accessible name of the bar. */
   label?: string;
-  /** Legend words for other kinds of job, e.g. `{ sent: "Approved", failed: "Needs a look" }`. */
+  /** Legend words for other kinds of job, e.g. `{ succeeded: "Imported", failed: "Skipped" }`. */
   words?: Partial<
-    Record<"sent" | "failed" | "cancelled" | "remaining", string>
+    Record<"succeeded" | "failed" | "cancelled" | "remaining", string>
   >;
   showState?: boolean;
   className?: string;
@@ -63,12 +63,12 @@ export function JobProgress({
   const state = stateOverride ?? jobState(s, hint);
   const eta = state === "running" ? etaText(s.remaining, perMinute) : null;
   const word = {
-    sent: words?.sent ?? "Sent",
+    succeeded: words?.succeeded ?? "Succeeded",
     failed: words?.failed ?? "Failed",
     cancelled: words?.cancelled ?? "Cancelled",
     remaining: words?.remaining ?? "Remaining",
   };
-  const summary = `${s.processed} of ${s.total} processed: ${s.sent} ${word.sent.toLowerCase()}, ${s.failed} ${word.failed.toLowerCase()}, ${s.cancelled} ${word.cancelled.toLowerCase()}`;
+  const summary = `${s.processed} of ${s.total} processed: ${s.succeeded} ${word.succeeded.toLowerCase()}, ${s.failed} ${word.failed.toLowerCase()}, ${s.cancelled} ${word.cancelled.toLowerCase()}`;
   return (
     <div
       data-slot="job-progress"
@@ -103,7 +103,7 @@ export function JobProgress({
         aria-valuetext={summary}
         className="flex h-2 w-full overflow-hidden rounded-full bg-muted"
       >
-        {(["sent", "failed", "cancelled"] as const).map((k) => (
+        {(["succeeded", "failed", "cancelled"] as const).map((k) => (
           <span
             key={k}
             className={cn(
@@ -117,7 +117,7 @@ export function JobProgress({
       <dl className="flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-muted-foreground">
         {(
           [
-            ["sent", word.sent, s.sent],
+            ["succeeded", word.succeeded, s.succeeded],
             ["failed", word.failed, s.failed],
             ["cancelled", word.cancelled, s.cancelled],
             ["remaining", word.remaining, s.remaining],

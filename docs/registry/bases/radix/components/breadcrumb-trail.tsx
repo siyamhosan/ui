@@ -1,8 +1,7 @@
 "use client";
 
 import { MoreHorizontalIcon } from "lucide-react";
-import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactElement, type ReactNode } from "react";
 
 import {
   collapseCrumbs,
@@ -28,13 +27,25 @@ import { Skeleton } from "@/registry/bases/radix/ui/skeleton";
 
 export type { Crumb } from "@/registry/bases/radix/components/breadcrumb-trail-logic";
 
+export type CrumbLinkProps = {
+  href: string;
+  className?: string;
+  children: ReactNode;
+};
+
+const defaultLink = (props: CrumbLinkProps) => <a {...props} />;
+
 export function BreadcrumbTrail({
   crumbs,
   maxVisible = 4,
+  renderLink = defaultLink,
   className,
 }: {
   crumbs: readonly Crumb[];
+  /** Crumbs shown before the middle ones collapse into a menu. Default 4. */
   maxVisible?: number;
+  /** Renders a link crumb, e.g. a router link. Defaults to a plain anchor. */
+  renderLink?: (props: CrumbLinkProps) => ReactElement;
   className?: string;
 }) {
   const slots = collapseCrumbs(crumbs, maxVisible);
@@ -67,7 +78,7 @@ export function BreadcrumbTrail({
                     {slot.hidden.map((c, hi) =>
                       c.href ? (
                         <DropdownMenuItem key={`${hi}-${c.label}`} asChild>
-                          <Link href={c.href}>{c.label}</Link>
+                          {renderLink({ href: c.href, children: c.label })}
                         </DropdownMenuItem>
                       ) : (
                         <DropdownMenuItem key={`${hi}-${c.label}`} disabled>
@@ -92,9 +103,11 @@ export function BreadcrumbTrail({
                 </span>
               ) : (
                 <BreadcrumbLink asChild>
-                  <Link href={slot.crumb.href} className="max-w-40 truncate">
-                    {slot.crumb.label}
-                  </Link>
+                  {renderLink({
+                    href: slot.crumb.href,
+                    className: "max-w-40 truncate",
+                    children: slot.crumb.label,
+                  })}
                 </BreadcrumbLink>
               )}
             </BreadcrumbItem>

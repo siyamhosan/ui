@@ -10,8 +10,8 @@ const releases: Release[] = [
   {
     version: "0.9.0",
     items: [
-      { id: "1", type: "feature", title: "Bracket export" },
-      { id: "2", type: "fix", title: "Fix seeding crash", body: "bracket" },
+      { id: "1", type: "feature", title: "CSV export" },
+      { id: "2", type: "fix", title: "Fix upload crash", body: "export" },
     ],
   },
   {
@@ -32,7 +32,7 @@ test("type filter drops releases that end up empty", () => {
 
 test("text matches title, body and version", () => {
   expect(
-    filterReleases(releases, { q: "BRACKET", types: [] })[0]?.items,
+    filterReleases(releases, { q: "EXPORT", types: [] })[0]?.items,
   ).toHaveLength(2);
   expect(filterReleases(releases, { q: "0.8", types: [] })[0]?.version).toBe(
     "0.8.1",
@@ -51,7 +51,7 @@ test("untyped changes are kept without a filter and dropped by a type filter", (
     {
       version: "1.0.0",
       items: [
-        { id: "a", title: "Rewrote the importer" },
+        { id: "a", title: "Rewrote the editor" },
         { id: "b", type: "fix", title: "Fix" },
       ],
     },
@@ -63,19 +63,18 @@ test("untyped changes are kept without a filter and dropped by a type filter", (
   expect(splitFixes(r[0]?.items ?? []).headline).toHaveLength(1);
 });
 
-test("a release with only a title and description (the API's notes) shows and searches by its words", () => {
+test("a release with only a title and description shows and searches by its words", () => {
   const notes: Release[] = [
     {
       version: "0.28.0",
-      title: "Connect the admin console",
-      description: "Real sign-in and every section on the API.",
+      title: "Single sign-on",
+      description: "Sign in with your identity provider.",
       items: [],
     },
   ];
   expect(filterReleases(notes, { q: "", types: [] })).toHaveLength(1);
-  expect(filterReleases(notes, { q: "sign-in", types: [] })).toHaveLength(1);
+  expect(filterReleases(notes, { q: "identity", types: [] })).toHaveLength(1);
   expect(filterReleases(notes, { q: "0.28", types: [] })).toHaveLength(1);
-  expect(filterReleases(notes, { q: "bracket", types: [] })).toEqual([]);
-  // It has no kind, so a kind filter leaves it out.
+  expect(filterReleases(notes, { q: "export", types: [] })).toEqual([]);
   expect(filterReleases(notes, { q: "", types: ["fix"] })).toEqual([]);
 });

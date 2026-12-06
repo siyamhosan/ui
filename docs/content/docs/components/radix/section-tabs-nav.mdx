@@ -20,11 +20,12 @@ import { SectionTabsNav } from "@/components/section-tabs-nav";
 
 ```tsx
 <SectionTabsNav
-  aria-label="Event sections"
+  aria-label="Project sections"
   activeKey="overview"
   items={[
     { key: "overview", label: "Overview", href: "/overview" },
-    { key: "teams", label: "Teams", href: "/teams", count: 12 },
+    { key: "members", label: "Members", href: "/members", count: 12 },
+    { key: "settings", label: "Settings", href: "/settings" },
   ]}
 />
 ```
@@ -43,6 +44,6 @@ Items are real links with `aria-current="page"`, not ARIA tabs, so open in a new
 
 ## Variants
 
-`underline` is a tab strip under a header. `rail` is a vertical list from lg up that scrolls as a strip below it. [Settings Layout](/docs/components/radix/settings-layout) uses it. The strip scrolls sideways instead of wrapping.
+`underline` is a tab strip under a header. `rail` is a vertical list from lg up that scrolls as a strip below it. The strip scrolls sideways instead of wrapping.
 
 `aria-label` is required and names the landmark.

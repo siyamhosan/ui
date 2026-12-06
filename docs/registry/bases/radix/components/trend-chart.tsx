@@ -50,7 +50,7 @@ export type TrendPoint = {
   label: string;
   /** Axis text: "5 Nov". */
   short: string;
-  /** A missing or null value is a day with no value: the line joins its neighbours. */
+  /** A missing or null value is a point with no value: the line joins its neighbours. */
   values: Readonly<Record<string, number | null | undefined>>;
 };
 
@@ -85,6 +85,7 @@ export function TrendChart({
   caption,
   series,
   points,
+  xLabel = "Date",
   height = 200,
   format = defaultFormat,
   whole = true,
@@ -97,6 +98,8 @@ export function TrendChart({
   caption: string;
   series: readonly TrendSeries[];
   points: readonly TrendPoint[];
+  /** Header of the first column in the screen reader table. */
+  xLabel?: string;
   /** Plot height in px. */
   height?: number;
   /** Value text on the axis and in the tooltip. */
@@ -105,7 +108,7 @@ export function TrendChart({
   whole?: boolean;
   /** Dashed lines at levels that matter; the axis always reaches them. */
   references?: readonly TrendReference[];
-  /** Most day labels to show; by width when left out. */
+  /** Most axis labels to show; by width when left out. */
   maxLabels?: number;
   legend?: boolean;
   className?: string;
@@ -408,7 +411,7 @@ export function TrendChart({
         <caption>{caption}</caption>
         <thead>
           <tr>
-            <th scope="col">Day</th>
+            <th scope="col">{xLabel}</th>
             {series.map((s) => (
               <th key={s.key} scope="col">
                 {s.label}

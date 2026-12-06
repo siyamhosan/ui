@@ -19,7 +19,7 @@ import { ExternalImageThumb } from "@/components/external-image-thumb";
 ```
 
 ```tsx
-<ExternalImageThumb src={team.logoUrl} alt="Night Owls logo" />
+<ExternalImageThumb src={user.avatarUrl} alt="Profile photo" />
 ```
 
 It shows a skeleton while the image loads and a fallback tile when the URL is missing or fails, so a dead link is visible instead of blank. The image is a plain `img` with no referrer, since remote hosts aren't configured for the Next.js image component.
@@ -30,7 +30,7 @@ It shows a skeleton while the image loads and a fallback tile when the URL is mi
 
 ## Clickable
 
-`onClick` makes the thumb a button and `href` makes it a link. The `alt` text becomes the accessible name.
+`onClick` makes the thumb a button and `href` makes it a link, rendered as a plain anchor. The `alt` text becomes the accessible name.
 
 ## Forced states
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarIcon, MapPinIcon, TrophyIcon } from "lucide-react";
+import { BuildingIcon, SproutIcon, ZapIcon } from "lucide-react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { useState } from "react";
 
@@ -12,44 +12,44 @@ import { cn } from "@/registry/bases/radix/lib/utils";
 
 const options: Option[] = [
   {
-    value: "spring",
-    label: "Spring Open",
-    description: "Single elimination",
-    icon: <TrophyIcon />,
-    badge: "Live",
-    meta: "12 teams",
+    value: "starter",
+    label: "Starter",
+    description: "Hobby projects",
+    icon: <SproutIcon />,
+    meta: "$0",
   },
   {
-    value: "summer",
-    label: "Summer Series",
-    description: "Round robin, 5 stages",
-    icon: <CalendarIcon />,
-    meta: "20 teams",
+    value: "pro",
+    label: "Pro",
+    description: "For small teams",
+    icon: <ZapIcon />,
+    badge: "Popular",
+    meta: "$12",
   },
   {
-    value: "harbour",
-    label: "Harbour Invitational",
-    description: "Invite only",
-    icon: <MapPinIcon />,
-    meta: "8 teams",
+    value: "business",
+    label: "Business",
+    description: "SSO and audit logs",
+    icon: <BuildingIcon />,
+    meta: "$40",
   },
   {
-    value: "archive",
-    label: "Winter Cup 2024",
-    description: "Closed for entries",
+    value: "legacy",
+    label: "Legacy",
+    description: "No longer offered",
     avatar: true,
     disabled: true,
   },
 ];
 
 export default function OptionCardDemo() {
-  const [value, setValue] = useState("spring");
+  const [value, setValue] = useState("pro");
 
   return (
     <RadioGroupPrimitive.Root
       value={value}
       onValueChange={setValue}
-      aria-label="Event"
+      aria-label="Plan"
       className="grid w-full max-w-md gap-2"
     >
       {options.map((option) => {

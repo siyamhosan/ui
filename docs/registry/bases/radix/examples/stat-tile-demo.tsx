@@ -18,7 +18,7 @@ export default function StatTileDemo() {
           variant="strip"
           label="Pending review"
           value={42}
-          unit="teams"
+          unit="users"
           tone="warning"
           delta={{ label: "9 today", direction: "up", good: false }}
           spark={[4, 6, 5, 9, 12, 11, 18, 24, 31, 42]}
@@ -41,13 +41,13 @@ export default function StatTileDemo() {
         <StatTile
           label="Checked in"
           value={96}
-          unit="players"
+          unit="users"
           icon={CheckCircle2Icon}
           tone="success"
           tinted
         />
         <StatTile
-          label="Teams by status"
+          label="Users by status"
           value={160}
           segments={[
             { label: "Approved", value: 120, tone: "success" },

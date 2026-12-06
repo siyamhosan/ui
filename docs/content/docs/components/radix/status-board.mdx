@@ -1,0 +1,50 @@
+---
+base: radix
+title: Status Board
+description: A read-only board with one column per status, a count for each, and selectable cards.
+---
+
+<ComponentTabs name="status-board-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/status-board
+```
+
+## Usage
+
+```tsx
+import { StatusBoard, groupByColumn } from "@/components/status-board";
+```
+
+```tsx
+<StatusBoard
+  label="Tasks by status"
+  columns={columns}
+  items={groupByColumn(tasks, columnKeys, (t) => t.status)}
+  getKey={(t) => t.id}
+  renderCard={(t) => t.title}
+  onSelect={openTask}
+/>
+```
+
+## Columns and items
+
+`columns` lists the columns, each with a `key`, a `label` and an optional status `tone`. `items` maps a column key to its items, and a missing key is an empty column. `groupByColumn` builds that map from a flat list. Pass a `fallback` key to catch items with an unknown column.
+
+## Keyboard
+
+Cards are buttons with a single Tab stop. Up and Down move within a column, and Left and Right move across columns.
+
+## Layout
+
+`layout="scroll"` (default) keeps fixed-width columns in one sideways-scrolling row with snap. `layout="grid"` wraps columns to fit, for boards with few columns.
+
+## Moving cards
+
+The board does not move cards between columns. Put a status action on the card or in a detail pane.
+
+## States
+
+`loading` shows placeholders and `emptyColumnLabel` sets the text for an empty column. `selectedKey` marks the open card.

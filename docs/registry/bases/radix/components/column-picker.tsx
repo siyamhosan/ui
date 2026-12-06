@@ -21,44 +21,60 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/bases/radix/ui/dropdown-menu";
 
-const PREFIX = "column-picker:";
+export type ColumnStorage = Pick<Storage, "getItem" | "setItem">;
 
-function readStored(key: string): unknown {
+function defaultStorage(): ColumnStorage | null {
   try {
-    return JSON.parse(window.localStorage.getItem(PREFIX + key) ?? "null");
+    return window.localStorage;
   } catch {
     return null;
   }
 }
 
-/** Tracks which table columns the viewer shows, remembered in this browser under `storageKey`. */
+function readStored(storage: ColumnStorage | null, key: string): unknown {
+  try {
+    return JSON.parse(storage?.getItem(key) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+/** Tracks which table columns the viewer shows, remembered under `storageKey` in `localStorage` or the `storage` you pass. */
 export function useColumnVisibility(
   storageKey: string,
   choices: readonly ColumnChoice[],
+  storage?: ColumnStorage,
 ) {
   const [shown, setShown] = useState<Set<string>>(() =>
     shownColumns(choices, null),
   );
   const choicesRef = useRef(choices);
+  const storageRef = useRef(storage);
   useEffect(() => {
     choicesRef.current = choices;
+    storageRef.current = storage;
   });
   useEffect(() => {
-    setShown(shownColumns(choicesRef.current, readStored(storageKey)));
+    setShown(
+      shownColumns(
+        choicesRef.current,
+        readStored(storageRef.current ?? defaultStorage(), storageKey),
+      ),
+    );
   }, [storageKey]);
   const keep = useCallback(
     (next: Set<string>) => {
       setShown(next);
       try {
-        window.localStorage.setItem(
-          PREFIX + storageKey,
+        (storage ?? defaultStorage())?.setItem(
+          storageKey,
           JSON.stringify(storedChoice(choices, next)),
         );
       } catch {
         // Blocked or full: the choice lasts until the page is left.
       }
     },
-    [choices, storageKey],
+    [choices, storageKey, storage],
   );
   return {
     shown,

@@ -24,7 +24,7 @@ const MODES: { id: Mode; label: string }[] = [
   { id: "stale", label: "Refresh failed" },
 ];
 
-const TEAMS = ["Harbor Foxes", "Iron Owls", "Night Market", "Tide Riders"];
+const PROJECTS = ["Harbor", "Atlas", "Nimbus", "Meridian"];
 
 export default function ViewStateDemo() {
   const [mode, setMode] = useState<Mode>("content");
@@ -47,8 +47,8 @@ export default function ViewStateDemo() {
         ))}
       </div>
       <ViewState
-        label="teams"
-        count={hasItems ? TEAMS.length : 0}
+        label="projects"
+        count={hasItems ? PROJECTS.length : 0}
         loading={mode === "loading"}
         fetching={mode === "fetching"}
         error={
@@ -63,16 +63,16 @@ export default function ViewStateDemo() {
             : undefined
         }
         emptyState={{
-          title: "No teams yet",
-          description: "Teams appear here once they register.",
+          title: "No projects yet",
+          description: "Projects appear here once they are created.",
         }}
         skeleton="list"
         skeletonRows={3}
       >
         <ul className="divide-y rounded-lg border">
-          {TEAMS.map((team) => (
-            <li key={team} className="px-3 py-2 text-sm">
-              {team}
+          {PROJECTS.map((project) => (
+            <li key={project} className="px-3 py-2 text-sm">
+              {project}
             </li>
           ))}
         </ul>

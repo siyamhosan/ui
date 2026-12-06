@@ -20,7 +20,7 @@ import { RowActions } from "@/components/row-actions";
 
 ```tsx
 <RowActions
-  label="Actions for play.example.test"
+  label="Actions for app.example.test"
   actions={[
     { id: "verify", label: "Verify", onSelect: verify },
     {
@@ -40,11 +40,11 @@ import { RowActions } from "@/components/row-actions";
 
 ## Confirm
 
-An action with `confirm` asks first in a dialog. One dialog serves the whole row. A string returned from `onSelect` becomes the success message, and a thrown error becomes the failure message.
+An action with `confirm` asks first in a dialog. One dialog serves the whole row. A thrown error from `onSelect` becomes the failure message.
 
 ## Disabled and links
 
-`disabledReason` keeps the action visible and says why it is unavailable. `href` makes the action a link instead of calling `onSelect`, and it can't be combined with `confirm`.
+`disabledReason` keeps the action visible and says why it is unavailable. `href` makes the action a plain anchor instead of calling `onSelect`, and it can't be combined with `confirm`.
 
 ## Async actions
 

@@ -1,28 +1,22 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import {
-  firstJump,
-  jumpTo,
-  type Reason,
-  reasonText,
-  toBlockers,
-} from "@/registry/bases/radix/components/blocker-logic";
-import { KbdHint } from "@/registry/bases/radix/components/field-shell";
 import { Hint } from "@/registry/bases/radix/components/hint";
 import { Button } from "@/registry/bases/radix/ui/button";
 
+const hasReason = (reason: ReactNode) =>
+  reason !== undefined && reason !== null && reason !== false && reason !== "";
+
 export function DisabledReason({
-  reason: given,
+  reason,
   shown = false,
   children,
 }: {
-  /** A sentence, or the blockers (section, field, what is needed). */
-  reason?: Reason | null;
+  /** Why the wrapped control is off; nothing is added when empty. */
+  reason?: ReactNode;
   shown?: boolean;
   children: ReactNode;
 }) {
-  const reason = reasonText(given);
-  if (!reason) return <>{children}</>;
+  if (!hasReason(reason)) return <>{children}</>;
   return (
     <Hint content={reason}>
       <span className="inline-flex min-w-0 flex-col">
@@ -34,28 +28,20 @@ export function DisabledReason({
 }
 
 export function ReasonButton({
-  reason: given,
+  reason,
   shown = false,
-  kbd,
   children,
   disabled,
   ...props
 }: ComponentProps<typeof Button> & {
-  /** A sentence, or blockers (section, field, what is needed). With a `focusId` a click jumps to the field. */
-  reason?: Reason | null;
+  /** Why the button is off; while set it stays focusable and blocks clicks. */
+  reason?: ReactNode;
   shown?: boolean;
-  /** Shortcut chip in the label, e.g. "C"; also `aria-keyshortcuts`. Bind the key in the page. */
-  kbd?: string;
 }) {
-  const keys = kbd ?? props["aria-keyshortcuts"];
-  const reason = reasonText(given);
-  const jump = firstJump(toBlockers(given));
-  const chip = kbd ? <KbdHint tone="button">{kbd}</KbdHint> : null;
-  if (!reason)
+  if (!hasReason(reason))
     return (
-      <Button {...props} disabled={disabled} aria-keyshortcuts={keys}>
+      <Button {...props} disabled={disabled}>
         {children}
-        {chip}
       </Button>
     );
   // A given reason replaces native `disabled`, which would drop focus.
@@ -63,13 +49,12 @@ export function ReasonButton({
     <Hint content={reason}>
       <Button
         {...props}
-        aria-keyshortcuts={keys}
-        aria-description={shown ? undefined : reason}
+        aria-description={
+          shown || typeof reason !== "string" ? undefined : reason
+        }
         softDisabled
-        onSoftDisabledClick={jump ? () => jumpTo(jump, document) : undefined}
       >
         {children}
-        {chip}
       </Button>
     </Hint>
   );

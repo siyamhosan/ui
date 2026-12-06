@@ -17,7 +17,7 @@ export type InlineEditProps = {
   value: string;
   /** Persist the new value. Reject to roll back and show the message. */
   onSave(value: string): void | Promise<void>;
-  /** Accessible name, e.g. "Team name". Required: there is no visible label. */
+  /** Accessible name, e.g. "Project name". Required: there is no visible label. */
   label: string;
   placeholder?: string;
   /** Return a message to block saving. */

@@ -2,16 +2,17 @@
 
 import { type ReactNode, useId } from "react";
 
-import type { FieldChrome } from "@/registry/bases/radix/components/form-field";
-
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { FieldDescription, FieldError } from "@/registry/bases/radix/ui/field";
 import { Switch } from "@/registry/bases/radix/ui/switch";
 
-export type SwitchFieldProps = Pick<
-  FieldChrome,
-  "label" | "description" | "error" | "id" | "disabled" | "className"
-> & {
+export type SwitchFieldProps = {
+  label: ReactNode;
+  description?: ReactNode;
+  error?: string | null;
+  id?: string;
+  disabled?: boolean;
+  className?: string;
   checked: boolean;
   onChange(checked: boolean): void;
   name?: string;

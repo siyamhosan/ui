@@ -7,12 +7,12 @@ export default function ConfirmDialogDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <ConfirmButton
-        title="Publish schedule?"
-        description="Teams will be notified by email."
+        title="Publish changelog?"
+        description="Subscribers will be notified by email."
         confirmLabel="Publish"
         impact={[
-          { label: "32 teams notified", detail: "email" },
-          { label: "Public schedule goes live" },
+          { label: "32 subscribers notified", detail: "email" },
+          { label: "Public changelog goes live" },
         ]}
         impactTitle="On publish"
         onConfirm={async () => {
@@ -23,10 +23,10 @@ export default function ConfirmDialogDemo() {
       </ConfirmButton>
       <ConfirmButton
         destructive
-        title="Delete event"
-        description="This permanently deletes the event. It cannot be undone."
-        confirmLabel="Delete event"
-        confirmPhrase="Spring Cup"
+        title="Delete project"
+        description="This permanently deletes the project. It cannot be undone."
+        confirmLabel="Delete project"
+        confirmPhrase="Atlas"
         onConfirm={async () => {
           await new Promise((r) => setTimeout(r, 600));
         }}
@@ -35,12 +35,12 @@ export default function ConfirmDialogDemo() {
       </ConfirmButton>
       <ConfirmButton
         destructive
-        title="Reject registration"
+        title="Reject request"
         confirmLabel="Reject"
         reason={{
-          label: "Reason for the team",
+          label: "Reason for rejecting",
           required: true,
-          placeholder: "Roster incomplete",
+          placeholder: "Details incomplete",
         }}
         onConfirm={async () => {
           await new Promise((r) => setTimeout(r, 600));

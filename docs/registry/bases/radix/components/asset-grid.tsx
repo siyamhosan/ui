@@ -4,8 +4,6 @@ import {
   FileIcon,
   FilmIcon,
   ImageIcon,
-  LayoutGridIcon,
-  ListIcon,
   Loader2Icon,
   TypeIcon,
 } from "lucide-react";
@@ -25,10 +23,10 @@ import {
   selectAllState,
   setAll,
 } from "@/registry/bases/radix/components/asset-grid-logic";
+import { SegmentedControl } from "@/registry/bases/radix/components/segmented-control";
 import { SelectAllBar } from "@/registry/bases/radix/components/select-all-bar";
 import { useRangeSelect } from "@/registry/bases/radix/components/use-range-select";
 import { ViewState } from "@/registry/bases/radix/components/view-state";
-import { ViewToggle } from "@/registry/bases/radix/components/view-toggle";
 import { formatBytes } from "@/registry/bases/radix/lib/format-bytes";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { Checkbox } from "@/registry/bases/radix/ui/checkbox";
@@ -65,8 +63,8 @@ const KIND: Record<
 };
 
 const LAYOUTS = [
-  { value: "grid", label: "Grid view", icon: LayoutGridIcon },
-  { value: "list", label: "List view", icon: ListIcon },
+  { value: "grid", label: "Grid" },
+  { value: "list", label: "List" },
 ] as const;
 
 function Thumb({ asset, compact }: { asset: Asset; compact: boolean }) {
@@ -309,7 +307,7 @@ export function AssetGrid({
             <span className="flex-1" />
           )}
           {onLayoutChange ? (
-            <ViewToggle
+            <SegmentedControl
               label="Layout"
               value={layout}
               options={LAYOUTS}

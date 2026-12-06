@@ -9,16 +9,21 @@ import {
 } from "@/registry/bases/radix/components/use-focus-after-removal";
 import { Button } from "@/registry/bases/radix/ui/button";
 
-const INITIAL = ["Harbor Foxes", "Iron Owls", "Night Market", "Tide Riders"];
+const INITIAL = [
+  "Ada Lovelace",
+  "Grace Hopper",
+  "Alan Turing",
+  "Edsger Dijkstra",
+];
 
 export default function UseFocusAfterRemovalDemo() {
-  const [teams, setTeams] = useState(INITIAL);
+  const [members, setMembers] = useState(INITIAL);
   const listRef = useRef<HTMLUListElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { announcement, noteRemoval } = useFocusAfterRemoval({
     listRef,
     containerRef,
-    count: teams.length,
+    count: members.length,
   });
 
   return (
@@ -29,13 +34,13 @@ export default function UseFocusAfterRemovalDemo() {
     >
       <ul
         ref={listRef}
-        aria-label="Registered teams"
-        className={teams.length ? "divide-y rounded-lg border" : undefined}
+        aria-label="Project members"
+        className={members.length ? "divide-y rounded-lg border" : undefined}
       >
-        {teams.map((name, index) => (
+        {members.map((name, index) => (
           <li
             key={name}
-            data-slot="action-row"
+            data-slot="row"
             className="flex items-center justify-between px-3 py-2 text-sm"
           >
             {name}
@@ -44,7 +49,7 @@ export default function UseFocusAfterRemovalDemo() {
               variant="ghost"
               aria-label={`Remove ${name}`}
               onClick={() => {
-                setTeams((all) => all.filter((t) => t !== name));
+                setMembers((all) => all.filter((m) => m !== name));
                 noteRemoval(index, name);
               }}
             >
@@ -53,10 +58,14 @@ export default function UseFocusAfterRemovalDemo() {
           </li>
         ))}
       </ul>
-      {teams.length === 0 ? (
+      {members.length === 0 ? (
         <div className="p-4 text-center">
-          <p className="mb-2 text-sm text-muted-foreground">No teams left.</p>
-          <Button size="sm" variant="outline" onClick={() => setTeams(INITIAL)}>
+          <p className="mb-2 text-sm text-muted-foreground">No members left.</p>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setMembers(INITIAL)}
+          >
             Reset
           </Button>
         </div>

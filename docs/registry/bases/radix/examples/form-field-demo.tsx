@@ -11,12 +11,12 @@ export default function FormFieldDemo() {
   return (
     <div className="grid w-full max-w-md gap-4">
       <FormField
-        label="Team name"
-        description="Shown on the bracket and in emails."
+        label="Project name"
+        description="Shown on your dashboard and in emails."
         help="Up to 40 characters."
       >
         {({ labelId: _labelId, ...control }) => (
-          <Input {...control} maxLength={40} placeholder="Night Owls" />
+          <Input {...control} maxLength={40} placeholder="Atlas" />
         )}
       </FormField>
       <FormField
@@ -25,7 +25,7 @@ export default function FormFieldDemo() {
         required
       >
         {({ labelId: _labelId, ...control }) => (
-          <Input {...control} type="email" defaultValue="captain@" />
+          <Input {...control} type="email" defaultValue="owner@" />
         )}
       </FormField>
       <FormField label="Notes" optional hint={`${notes.length} / 120`}>

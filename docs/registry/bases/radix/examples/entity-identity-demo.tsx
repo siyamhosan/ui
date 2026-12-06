@@ -16,7 +16,7 @@ export default function EntityIdentityDemo() {
         }
       />
       <EntityIdentity
-        name="Design team"
+        name="Acme Studio"
         secondary="Lisbon, 12 members"
         shape="square"
         size="lg"

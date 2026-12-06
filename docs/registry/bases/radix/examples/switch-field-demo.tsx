@@ -6,50 +6,48 @@ import { useState } from "react";
 import { SwitchField } from "@/registry/bases/radix/components/switch-field";
 
 export default function SwitchFieldDemo() {
-  const [reminders, setReminders] = useState(true);
-  const [visible, setVisible] = useState(false);
-  const [waitlist, setWaitlist] = useState(true);
-  const [earlyCheckIn, setEarlyCheckIn] = useState(false);
+  const [summary, setSummary] = useState(true);
+  const [profilePublic, setProfilePublic] = useState(false);
+  const [notifications, setNotifications] = useState(true);
+  const [twoFactor, setTwoFactor] = useState(false);
 
   return (
     <div className="grid w-full max-w-md gap-4">
       <SwitchField
-        label="Send reminders"
-        description="Email registered teams a day before the event."
-        checked={reminders}
-        onChange={setReminders}
+        label="Send a weekly summary email"
+        description="A digest of recent activity every Monday."
+        checked={summary}
+        onChange={setSummary}
       />
       <SwitchField
         variant="card"
         icon={<BellIcon />}
-        label="Waitlist"
-        description="Let teams join when the event is full."
-        checked={waitlist}
-        onChange={setWaitlist}
+        label="Notifications"
+        description="Push alerts for new messages."
+        checked={notifications}
+        onChange={setNotifications}
         showState
       />
       <SwitchField
         variant="card"
         icon={<EyeIcon />}
-        label="Public schedule"
-        description="Anyone with the link can see the bracket."
+        label="Public profile"
+        description="Anyone with the link can see your profile."
         badge="Beta"
-        checked={visible}
-        onChange={setVisible}
+        checked={profilePublic}
+        onChange={setProfilePublic}
       />
       <SwitchField
-        label="Early check-in"
-        description="Turn this on before the venue opens."
-        checked={earlyCheckIn}
-        onChange={setEarlyCheckIn}
+        label="Two-factor authentication"
+        description="Ask for a code when you sign in."
+        checked={twoFactor}
+        onChange={setTwoFactor}
         error={
-          earlyCheckIn
-            ? undefined
-            : "Early check-in is required for this venue."
+          twoFactor ? undefined : "Required by your organization's policy."
         }
       />
       <SwitchField
-        label="Archive after the event"
+        label="Auto-archive old items"
         checked
         onChange={() => {}}
         disabled

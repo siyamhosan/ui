@@ -1,21 +1,21 @@
 import { ChangeDiff } from "@/registry/bases/radix/components/change-diff";
 
 const before = {
-  status: "scheduled",
-  startsAt: "2026-05-12 16:00",
-  slot: { court: "Court 2", referee: "J. Park" },
-  homeTeam: "Bravo United",
-  awayTeam: "Delta Five",
-  notes: "Bring both kits",
+  status: "draft",
+  dueAt: "2026-05-12 16:00",
+  address: { city: "Lisbon", country: "Portugal" },
+  owner: "Ada Lovelace",
+  reviewer: "Grace Hopper",
+  notes: "Needs a final review",
 };
 
 const after = {
-  status: "scheduled",
-  startsAt: "2026-05-13 18:30",
-  slot: { court: "Court 1", referee: "J. Park" },
-  homeTeam: "Bravo United",
-  awayTeam: "Delta Five",
-  broadcast: true,
+  status: "draft",
+  dueAt: "2026-05-13 18:30",
+  address: { city: "Porto", country: "Portugal" },
+  owner: "Ada Lovelace",
+  reviewer: "Grace Hopper",
+  pinned: true,
 };
 
 export default function ChangeDiffDemo() {
@@ -26,13 +26,13 @@ export default function ChangeDiffDemo() {
       after={after}
       labels={{
         status: "Status",
-        startsAt: "Start time",
-        "slot.court": "Court",
-        "slot.referee": "Referee",
-        homeTeam: "Home",
-        awayTeam: "Away",
+        dueAt: "Due date",
+        "address.city": "City",
+        "address.country": "Country",
+        owner: "Owner",
+        reviewer: "Reviewer",
         notes: "Notes",
-        broadcast: "Broadcast",
+        pinned: "Pinned",
       }}
     />
   );

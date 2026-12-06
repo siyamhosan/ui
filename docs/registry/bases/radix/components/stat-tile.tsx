@@ -11,6 +11,7 @@ import {
   SegmentBar,
   type Tone,
 } from "@/registry/bases/radix/components/segment-bar";
+import { Sparkline } from "@/registry/bases/radix/components/sparkline";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { TONE_VAR } from "@/registry/bases/radix/ui/badge";
 import { Skeleton } from "@/registry/bases/radix/ui/skeleton";
@@ -71,61 +72,10 @@ function DeltaText({ delta }: { delta: Delta }) {
   );
 }
 
-function Sparkline({
-  points,
-  tone,
-}: {
-  points: readonly number[];
-  tone: Tone;
-}) {
-  const id = React.useId();
-  if (points.length < 2) return null;
-  const w = 100;
-  const h = 28;
-  const min = Math.min(...points);
-  const max = Math.max(...points);
-  const span = max - min || 1;
-  const xy = points.map((p, i) => {
-    const x = (i / (points.length - 1)) * w;
-    const y = h - 3 - ((p - min) / span) * (h - 6);
-    return [x, y] as const;
-  });
-  const line = xy.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
-  const last = xy[xy.length - 1];
-  return (
-    <svg
-      data-slot="stat-spark"
-      viewBox={`0 0 ${w} ${h}`}
-      preserveAspectRatio="none"
-      className={cn("h-7 w-full overflow-visible", TONE_TEXT[tone])}
-      aria-hidden
-    >
-      <defs>
-        <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="currentColor" stopOpacity="0.12" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={`${line} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} />
-      <path
-        d={line}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        vectorEffect="non-scaling-stroke"
-        strokeLinejoin="round"
-      />
-      {last ? (
-        <circle cx={last[0]} cy={last[1]} r="0" fill="currentColor" />
-      ) : null}
-    </svg>
-  );
-}
-
 type StatTileProps = {
   label: React.ReactNode;
   value: React.ReactNode;
-  /** Small suffix after the numeral, e.g. "teams", "%", "ms". */
+  /** Small suffix after the numeral, e.g. "users", "%", "ms". */
   unit?: string;
   /** Second figure after the numeral, e.g. a rate. Muted unless a tone says it needs attention. */
   secondary?: { label: React.ReactNode; tone?: Tone };
@@ -245,7 +195,13 @@ function StatTile({
           {segments ? (
             <SegmentBar segments={segments} />
           ) : spark ? (
-            <Sparkline points={spark} tone={tone} />
+            <Sparkline
+              values={spark}
+              tone={tone}
+              width={120}
+              height={28}
+              tooltip={false}
+            />
           ) : null}
           {hint || stale ? (
             <span className="flex items-center gap-2 text-[11px] text-muted-foreground">
@@ -356,5 +312,5 @@ function StatStrip({
   );
 }
 
-export { Sparkline, StatStrip, StatTile };
+export { StatStrip, StatTile };
 export type { Delta, Segment, StatTileProps, StripColumns };

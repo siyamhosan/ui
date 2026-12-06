@@ -31,7 +31,7 @@ import { TrendChart } from "@/components/trend-chart";
 
 ## Data
 
-`series` lists the lines, each with a `key`, `label` and `tone`. `points` lists the days, oldest first. A point's `values` maps series keys to numbers. `label` is the full day, read by screen readers and shown in the tooltip, and `short` is the axis text. A missing or null value is a day with no value, and the line joins its neighbours.
+`series` lists the lines, each with a `key`, `label` and `tone`. `points` lists the points along the x axis, oldest first. A point's `values` maps series keys to numbers. `label` is the full label, read by screen readers and shown in the tooltip, and `short` is the axis text. A missing or null value is a point with no value, and the line joins its neighbours.
 
 `area` adds a soft fill under a line, and `total` shows a figure beside the label in the legend.
 
@@ -41,7 +41,7 @@ import { TrendChart } from "@/components/trend-chart";
 
 ## Axis and format
 
-Counts step by whole numbers. Pass `whole={false}` for rates. `format` sets the value text on the axis and in the tooltip, and `maxLabels` limits the day labels.
+Counts step by whole numbers. Pass `whole={false}` for rates. `format` sets the value text on the axis and in the tooltip, and `maxLabels` limits the axis labels. `xLabel` names the first column of the table that screen readers get, "Date" by default.
 
 ## Size
 

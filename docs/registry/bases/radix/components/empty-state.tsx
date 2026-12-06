@@ -1,29 +1,12 @@
-import type { ComponentProps, ComponentType, ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 
-import { FilterXIcon, PlusIcon } from "lucide-react";
+import { FilterXIcon } from "lucide-react";
 
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { TONE_VAR } from "@/registry/bases/radix/ui/badge";
 import { Button } from "@/registry/bases/radix/ui/button";
 
-type Heading = "h1" | "h2" | "h3" | "p";
 export type EmptyTone = "success" | "warning" | "error" | "info" | "neutral";
-
-export function PrimaryButton({
-  icon: Icon = PlusIcon,
-  children,
-  className,
-  ...props
-}: Omit<ComponentProps<typeof Button>, "variant"> & {
-  icon?: ComponentType<{ className?: string }> | null;
-}) {
-  return (
-    <Button data-slot="primary-button" className={className} {...props}>
-      {Icon ? <Icon aria-hidden /> : null}
-      {children}
-    </Button>
-  );
-}
 
 function Motif({
   kind,
@@ -100,19 +83,19 @@ export type EmptyStateProps = {
   title: string;
   description?: ReactNode;
   icon?: ComponentType<{ className?: string }>;
-  /** Primary + secondary actions, rendered in a row. Use PrimaryButton for the main one. */
+  /** Actions shown in a row under the description. */
   actions?: ReactNode;
-  /** sm = inline/compact (tables, dialogs); md = full page area. */
+  /** Compact for tables and dialogs, or full for a page area. */
   size?: "sm" | "md";
-  /** Keep the page heading outline intact. Default "p". */
-  headingLevel?: Heading;
-  /** Set when the state replaces content after a load, so it is announced. */
+  /** Heading element for the title, so the page outline stays intact. */
+  headingLevel?: "h1" | "h2" | "h3" | "p";
+  /** Announces the state to screen readers when it replaces content after a load. */
   live?: boolean;
-  /** Hairline-framed panel (default) or bare. */
+  /** Draws a hairline frame around the panel. */
   bordered?: boolean;
-  /** Motif geometry. */
+  /** Shape drawn behind the icon tile. */
   motif?: "stack" | "rings";
-  /** Small accent only (a dot on the icon tile). Default neutral. */
+  /** Adds a small accent dot to the icon tile. */
   tone?: EmptyTone;
   className?: string;
 };
@@ -196,7 +179,6 @@ export function NoResultsState({
   title?: string;
   description?: ReactNode;
   size?: "sm" | "md";
-  /** false when it already sits inside a card. */
   bordered?: boolean;
   className?: string;
 }) {
@@ -215,9 +197,10 @@ export function NoResultsState({
           : "Try changing or clearing your search.")
       }
       actions={
-        <PrimaryButton size="sm" icon={FilterXIcon} onClick={onClear}>
+        <Button size="sm" onClick={onClear}>
+          <FilterXIcon aria-hidden />
           {clearLabel}
-        </PrimaryButton>
+        </Button>
       }
       className={className}
     />

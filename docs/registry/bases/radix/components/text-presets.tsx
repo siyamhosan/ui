@@ -4,23 +4,23 @@ import { CheckIcon } from "lucide-react";
 
 import {
   isPresetOn,
-  type ReasonPreset,
+  type TextPreset,
   togglePreset,
-} from "@/registry/bases/radix/components/reason-presets-logic";
+} from "@/registry/bases/radix/components/text-presets-logic";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { Toggle } from "@/registry/bases/radix/ui/toggle";
 
-export type { ReasonPreset } from "@/registry/bases/radix/components/reason-presets-logic";
+export type { TextPreset } from "@/registry/bases/radix/components/text-presets-logic";
 
-export function ReasonPresets({
+export function TextPresets({
   presets,
   value,
   onChange,
-  label = "Ready-made reasons",
+  label = "Quick add",
   disabled,
   className,
 }: {
-  presets: readonly ReasonPreset[];
+  presets: readonly TextPreset[];
   value: string;
   onChange(value: string): void;
   label?: string;
@@ -30,7 +30,7 @@ export function ReasonPresets({
   if (presets.length === 0) return null;
   return (
     <fieldset
-      data-slot="reason-presets"
+      data-slot="text-presets"
       className={cn("grid gap-1.5 border-0 p-0", className)}
     >
       <legend className="mb-1.5 text-sm font-medium">{label}</legend>

@@ -5,25 +5,25 @@ export default function BreadcrumbTrailDemo() {
     <div className="grid w-full max-w-xl gap-6">
       <BreadcrumbTrail
         crumbs={[
-          { label: "Workspace", href: "#" },
-          { label: "Events", href: "#" },
-          { label: "Spring Cup" },
+          { label: "Home", href: "#" },
+          { label: "Projects", href: "#" },
+          { label: "Acme" },
         ]}
       />
       <BreadcrumbTrail
         crumbs={[
-          { label: "Workspace", href: "#" },
-          { label: "Events", href: "#" },
-          { label: "2026", href: "#" },
-          { label: "Spring Cup", href: "#" },
-          { label: "Teams", href: "#" },
-          { label: "North Harbor" },
+          { label: "Home", href: "#" },
+          { label: "Projects", href: "#" },
+          { label: "Acme", href: "#" },
+          { label: "Settings", href: "#" },
+          { label: "Members", href: "#" },
+          { label: "Billing" },
         ]}
       />
       <BreadcrumbTrail
         crumbs={[
-          { label: "Workspace", href: "#" },
-          { label: "Events", href: "#" },
+          { label: "Home", href: "#" },
+          { label: "Projects", href: "#" },
           { label: "", loading: true },
         ]}
       />

@@ -67,11 +67,12 @@ export function LoadingButton({
       <ReasonButton
         {...props}
         type={type}
-        reason={reason}
+        reason={reasonText(reason)}
         className={className}
-        kbd={kbd}
+        aria-keyshortcuts={kbd ?? props["aria-keyshortcuts"]}
       >
         {children}
+        {kbd ? <KbdHint tone="button">{kbd}</KbdHint> : null}
       </ReasonButton>
     );
   const loadingLabel = loadingText !== undefined ? loadingText : children;

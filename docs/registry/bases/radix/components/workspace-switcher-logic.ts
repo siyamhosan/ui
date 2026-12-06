@@ -1,6 +1,6 @@
 import type { Option } from "@/registry/bases/radix/components/option-card";
 
-/** One place the user can work in (an organisation, a project, an event...). */
+/** One place the user can work in (an organisation or a project). */
 export type WorkspaceOption = {
   id: string;
   label: string;

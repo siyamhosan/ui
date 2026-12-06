@@ -8,6 +8,8 @@ import {
   RotateCwIcon,
 } from "lucide-react";
 
+import type { StatusTone } from "@/registry/bases/radix/components/status-badge";
+
 import { IconButton } from "@/registry/bases/radix/components/icon-button";
 import {
   clampSeek,
@@ -17,11 +19,6 @@ import {
   markerPercent,
   nextRate,
 } from "@/registry/bases/radix/components/playback-logic";
-import { SelectableList } from "@/registry/bases/radix/components/selectable-list";
-import {
-  StatusBadge,
-  type StatusTone,
-} from "@/registry/bases/radix/components/status-badge";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { TONE_VAR } from "@/registry/bases/radix/ui/badge";
 import { Button } from "@/registry/bases/radix/ui/button";
@@ -170,54 +167,5 @@ export function PlaybackControls({
         {formatRate(rate)}
       </Button>
     </fieldset>
-  );
-}
-
-export type Recording = {
-  id: string;
-  title: string;
-  /** e.g. "Cam 2 · 3 Nov, 18:02". */
-  meta: string;
-  durationSec: number;
-  status: { tone: StatusTone; label: string };
-};
-
-export function RecordingList({
-  recordings,
-  activeId,
-  onActiveChange,
-  loading,
-  className,
-}: {
-  recordings: readonly Recording[];
-  activeId?: string | null;
-  onActiveChange: (id: string) => void;
-  loading?: boolean;
-  className?: string;
-}) {
-  return (
-    <SelectableList
-      className={className}
-      label="recordings"
-      items={recordings}
-      getId={(r) => r.id}
-      activeId={activeId}
-      onActiveChange={(id) => onActiveChange(id)}
-      loading={loading}
-      searchText={(r) => `${r.title} ${r.meta}`}
-      emptyTitle="No recordings yet"
-      emptyDescription="Recordings appear here once a feed has been captured."
-      getRow={(r) => ({
-        title: r.title,
-        subtitle: `${r.meta} · ${formatClock(r.durationSec)}`,
-        status: (
-          <StatusBadge
-            tone={r.status.tone}
-            label={r.status.label}
-            density="compact"
-          />
-        ),
-      })}
-    />
   );
 }

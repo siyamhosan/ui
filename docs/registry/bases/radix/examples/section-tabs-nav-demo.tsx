@@ -41,7 +41,7 @@ export default function SectionTabsNavDemo() {
   return (
     <SectionTabsNav
       className="w-full max-w-xl"
-      aria-label="Communications sections"
+      aria-label="Inbox sections"
       items={ITEMS}
       activeKey={active}
       onNavigate={setActive}

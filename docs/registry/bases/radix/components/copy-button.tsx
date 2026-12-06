@@ -91,7 +91,7 @@ type CopyButtonProps = Omit<
     value?: string;
     /** Resolve the text on click (a fresh invite link, a signed URL). A rejection shows "Copy failed". */
     getValue?: () => string | Promise<string>;
-    /** Accessible name, e.g. "Copy team id". For `text` it is also the visible label. */
+    /** Accessible name, e.g. "Copy ID". For `text` it is also the visible label. */
     label?: string;
     /** `icon` is a bare morphing icon, `inline` a mono well that copies as a whole, `text` a labelled button. */
     variant?: "icon" | "inline" | "text";

@@ -1,4 +1,4 @@
-import { EmailSnapshotViewer } from "@/registry/bases/radix/components/email-snapshot-viewer";
+import { EmailPreview } from "@/registry/bases/radix/components/email-preview";
 
 const HTML = `
 <h2 style="margin:0 0 8px">Your invoice is ready</h2>
@@ -7,12 +7,12 @@ const HTML = `
 <p><a href="#">View invoice</a></p>
 `;
 
-export default function EmailSnapshotViewerDemo() {
+export default function EmailPreviewDemo() {
   return (
     <div className="w-full max-w-2xl">
-      <EmailSnapshotViewer
+      <EmailPreview
         previewHeight={240}
-        snapshot={{
+        message={{
           subject: "Your invoice for May",
           facts: [
             { label: "From", value: "billing@example.com" },

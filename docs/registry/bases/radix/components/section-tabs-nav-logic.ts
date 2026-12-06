@@ -2,7 +2,7 @@ export type SectionNavItem = {
   key: string;
   label: string;
   href: string;
-  /** Count pill, e.g. failed deliveries. */
+  /** Count pill, e.g. unread items. */
   count?: number;
   /** Colours the count: warning or error. */
   countTone?: "warning" | "error";

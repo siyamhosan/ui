@@ -8,12 +8,6 @@ import {
 } from "lucide-react";
 import { type ComponentType, useId, useRef, useState } from "react";
 
-import {
-  ActionRow,
-  ActionRowLine,
-  ActionRowList,
-  ActionRowSkeleton,
-} from "@/registry/bases/radix/components/action-row";
 import { ConfirmDialog } from "@/registry/bases/radix/components/confirm-dialog";
 import {
   addedLabel,
@@ -25,8 +19,12 @@ import {
   revokeVerb,
 } from "@/registry/bases/radix/components/credential-list-logic";
 import { EmptyState } from "@/registry/bases/radix/components/empty-state";
+import {
+  ListRow,
+  ListRowSkeleton,
+  RowList,
+} from "@/registry/bases/radix/components/list-row";
 import { RelativeTime } from "@/registry/bases/radix/components/relative-time";
-import { SectionCard } from "@/registry/bases/radix/components/section-card";
 import {
   RemovalAnnouncer,
   useFocusAfterRemoval,
@@ -34,6 +32,15 @@ import {
 import { ViewState } from "@/registry/bases/radix/components/view-state";
 import { Badge } from "@/registry/bases/radix/ui/badge";
 import { Button } from "@/registry/bases/radix/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/registry/bases/radix/ui/card";
 
 export type Credential = {
   id: string;
@@ -113,6 +120,7 @@ export function CredentialList({
     listRef,
     containerRef,
     count: items.length,
+    rowSelector: '[data-slot="list-row"]',
   });
   const renderItem = (c: Credential) => {
     const Icon = ICON[c.kind];
@@ -144,7 +152,7 @@ export function CredentialList({
       </>
     ) : null;
     return (
-      <ActionRow
+      <ListRow
         key={c.id}
         leading={
           <span className="grid size-8 place-items-center rounded-md bg-muted text-muted-foreground">
@@ -152,11 +160,24 @@ export function CredentialList({
           </span>
         }
         title={c.name}
-        badges={c.current ? <Badge variant="success">Current</Badge> : null}
-        trailing={
-          c.current ? (
-            <span className="text-xs text-muted-foreground">In use</span>
-          ) : onRevoke ? (
+        chips={c.current ? <Badge variant="success">Current</Badge> : null}
+        chipsNarrow
+        subtitle={
+          usage || c.details?.length ? (
+            <>
+              {usage ? <span className="block truncate">{usage}</span> : null}
+              {c.details?.length ? (
+                <span className="block truncate font-mono">
+                  {c.details.join(" · ")}
+                </span>
+              ) : null}
+            </>
+          ) : undefined
+        }
+        meta={c.current ? <span className="text-xs">In use</span> : undefined}
+        actionsVisible="always"
+        actions={
+          !c.current && onRevoke ? (
             <Button
               variant="outline"
               size="sm"
@@ -167,31 +188,77 @@ export function CredentialList({
             </Button>
           ) : null
         }
-      >
-        {usage ? <ActionRowLine>{usage}</ActionRowLine> : null}
-        {c.details?.length ? (
-          <ActionRowLine className="font-mono">
-            {c.details.join(" · ")}
-          </ActionRowLine>
-        ) : null}
-      </ActionRow>
+      />
     );
   };
 
+  const summary =
+    max !== undefined && !loading
+      ? `${description ?? ""} ${capLabel(items.length, max)}.`.trim()
+      : description;
+
   return (
-    <SectionCard
+    <Card
       data-slot="credential-list"
       aria-busy={loading || undefined}
-      title={title}
-      description={
-        max !== undefined && !loading
-          ? `${description ?? ""} ${capLabel(items.length, max)}.`.trim()
-          : description
-      }
       className={className}
-      bodyClassName="flex flex-col gap-3 p-3"
-      footer={
-        others.length > 0 && onRevokeOthers && !loading ? (
+    >
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        {summary ? <CardDescription>{summary}</CardDescription> : null}
+        {add ? (
+          <CardAction>
+            <span className="flex flex-col items-end gap-0.5">
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={loading || Boolean(addReason)}
+                aria-describedby={addReason ? reasonId : undefined}
+                onClick={add.onClick}
+              >
+                <PlusIcon aria-hidden />
+                {add.label}
+              </Button>
+              {addReason ? (
+                <span id={reasonId} className="text-xs text-muted-foreground">
+                  {addReason}
+                </span>
+              ) : null}
+            </span>
+          </CardAction>
+        ) : null}
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <ViewState
+          label="credentials"
+          count={loading ? 0 : items.length}
+          loading={loading}
+          error={error}
+          onRetry={onRetry}
+          skeleton={
+            <RowList aria-hidden>
+              <ListRowSkeleton />
+              <ListRowSkeleton />
+            </RowList>
+          }
+          empty={
+            <EmptyState
+              size="sm"
+              icon={KeyRoundIcon}
+              title={emptyLabel}
+              bordered={false}
+            />
+          }
+        >
+          <div ref={listRef}>
+            <RowList>{items.map(renderItem)}</RowList>
+          </div>
+        </ViewState>
+        <div ref={containerRef} tabIndex={-1} className="outline-none" />
+        <RemovalAnnouncer message={announcement} />
+      </CardContent>
+      {others.length > 0 && onRevokeOthers && !loading ? (
+        <CardFooter>
           <Button
             variant="outline"
             size="sm"
@@ -199,57 +266,8 @@ export function CredentialList({
           >
             {revokeOthersLabel}
           </Button>
-        ) : undefined
-      }
-      actions={
-        add ? (
-          <span className="flex flex-col items-end gap-0.5">
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={loading || Boolean(addReason)}
-              aria-describedby={addReason ? reasonId : undefined}
-              onClick={add.onClick}
-            >
-              <PlusIcon aria-hidden />
-              {add.label}
-            </Button>
-            {addReason ? (
-              <span id={reasonId} className="text-xs text-muted-foreground">
-                {addReason}
-              </span>
-            ) : null}
-          </span>
-        ) : null
-      }
-    >
-      <ViewState
-        label="credentials"
-        count={loading ? 0 : items.length}
-        loading={loading}
-        error={error}
-        onRetry={onRetry}
-        skeleton={
-          <ActionRowList aria-hidden>
-            <ActionRowSkeleton />
-            <ActionRowSkeleton />
-          </ActionRowList>
-        }
-        empty={
-          <EmptyState
-            size="sm"
-            icon={KeyRoundIcon}
-            title={emptyLabel}
-            bordered={false}
-          />
-        }
-      >
-        <div ref={listRef}>
-          <ActionRowList>{items.map(renderItem)}</ActionRowList>
-        </div>
-      </ViewState>
-      <div ref={containerRef} tabIndex={-1} className="outline-none" />
-      <RemovalAnnouncer message={announcement} />
+        </CardFooter>
+      ) : null}
       {ask ? (
         <ConfirmDialog
           open={ask.open}
@@ -282,6 +300,6 @@ export function CredentialList({
           }}
         />
       ) : null}
-    </SectionCard>
+    </Card>
   );
 }

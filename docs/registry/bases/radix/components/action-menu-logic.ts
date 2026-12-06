@@ -54,12 +54,6 @@ export function pruneActions(
   return out;
 }
 
-export function nonEmptyGroups<T>(
-  groups: readonly (readonly T[])[],
-): (readonly T[])[] {
-  return groups.filter((g) => g.length > 0);
-}
-
 export function visibleGroups(groups: readonly MenuGroupInput[]): MenuGroup[] {
   return groups
     .map((g): MenuGroup => {
@@ -84,13 +78,4 @@ export function chunkRadios(
     else out.push(a);
   }
   return out;
-}
-
-export function splitDestructive(
-  actions: readonly MenuAction[],
-): (readonly MenuAction[])[] {
-  return nonEmptyGroups([
-    actions.filter((a) => !a.destructive),
-    actions.filter((a) => a.destructive),
-  ]);
 }

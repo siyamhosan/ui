@@ -36,9 +36,9 @@ export function CursorPager({
   onPageSizeChange?(size: number): void;
   newerLabel?: string;
   olderLabel?: string;
-  /** Plural noun for the nav name, e.g. "audit events". */
+  /** Plural noun for the nav name, e.g. "items". */
   label?: string;
-  /** Quiet text on the left, e.g. "Showing 50 events". Announced politely. */
+  /** Quiet text on the left, e.g. "Showing 50 items". Announced politely. */
   summary?: string;
   busy?: boolean;
   className?: string;

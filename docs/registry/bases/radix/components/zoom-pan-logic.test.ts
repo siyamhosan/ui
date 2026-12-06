@@ -7,12 +7,12 @@ import {
   pdfSrc,
   wheelFactor,
   zoomAt,
-} from "@/registry/bases/radix/components/evidence-zoom-logic";
+} from "@/registry/bases/radix/components/zoom-pan-logic";
 
 const stage = { w: 400, h: 300 };
 const fit = fitSize({ w: 800, h: 600 }, stage);
 
-describe("evidence zoom", () => {
+describe("document zoom", () => {
   test("fit contains and never upscales", () => {
     expect(fit).toEqual({ w: 400, h: 300 });
     expect(fitSize({ w: 100, h: 50 }, stage)).toEqual({ w: 100, h: 50 });

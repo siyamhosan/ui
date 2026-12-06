@@ -20,10 +20,10 @@ import { SelectableList } from "@/components/selectable-list";
 
 ```tsx
 <SelectableList
-  label="teams"
-  items={teams}
-  getId={(team) => team.id}
-  getRow={(team) => ({ title: team.name, subtitle: team.owner })}
+  label="documents"
+  items={documents}
+  getId={(doc) => doc.id}
+  getRow={(doc) => ({ title: doc.name, subtitle: doc.author })}
   activeId={activeId}
   onActiveChange={setActiveId}
 />

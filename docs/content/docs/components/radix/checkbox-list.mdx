@@ -20,10 +20,13 @@ import { CheckboxList } from "@/components/checkbox-list";
 
 ```tsx
 <CheckboxList
-  label="Events"
+  label="Notifications"
   value={value}
   onChange={setValue}
-  items={[{ id: "spring", label: "Spring Cup", hint: "Live" }]}
+  items={[
+    { id: "email", label: "Email", hint: "Default" },
+    { id: "slack", label: "Slack", disabledReason: "Connect Slack first." },
+  ]}
 />
 ```
 

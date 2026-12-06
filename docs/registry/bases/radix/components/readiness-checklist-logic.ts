@@ -18,7 +18,7 @@ export type ReadinessState =
 export type ReadinessItem = {
   id: string;
   state: ReadinessState;
-  /** What was checked, e.g. "Registration window configured". */
+  /** What was checked, e.g. "Billing details added". */
   label: string;
   /** Why it is in this state, or what is missing. */
   detail?: string;

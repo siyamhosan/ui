@@ -18,22 +18,22 @@ export default function ActionMenuDemo() {
   return (
     <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-lg border px-4 py-3">
       <div className="grid gap-0.5">
-        <p className="text-sm font-medium">Spring Cup</p>
-        <p className="text-xs text-muted-foreground">12 teams, Saturday</p>
+        <p className="text-sm font-medium">Q3 report</p>
+        <p className="text-xs text-muted-foreground">Edited 2 hours ago</p>
       </div>
       <ActionMenu
-        label="Actions for Spring Cup"
+        label="Actions for Q3 report"
         groups={[
           [
             {
               id: "open",
-              label: "Open event",
+              label: "Open",
               href: "#",
               icon: EyeIcon,
             },
             {
               id: "docs",
-              label: "Event guide",
+              label: "Help",
               href: "https://example.com/guide",
               icon: ExternalLinkIcon,
             },
@@ -45,8 +45,8 @@ export default function ActionMenuDemo() {
                 { id: "copy", label: "Copy link", onSelect: () => {} },
                 {
                   id: "mail",
-                  label: "Email invite",
-                  href: "mailto:team@example.com",
+                  label: "Email link",
+                  href: "mailto:share@example.com",
                 },
                 {
                   id: "public",
@@ -92,7 +92,7 @@ export default function ActionMenuDemo() {
           [
             {
               id: "delete",
-              label: "Delete event",
+              label: "Delete",
               icon: Trash2Icon,
               destructive: true,
               onSelect: () => {},

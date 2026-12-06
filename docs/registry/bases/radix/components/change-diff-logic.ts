@@ -1,7 +1,7 @@
 export type DiffKind = "added" | "removed" | "changed" | "unchanged";
 
 export type DiffEntry = {
-  /** Dotted path, e.g. "slot.court". */
+  /** Dotted path, e.g. "address.city". */
   path: string;
   kind: DiffKind;
   before?: unknown;

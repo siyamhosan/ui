@@ -1,7 +1,7 @@
 ---
 base: radix
 title: Readiness Checklist
-description: A checklist with a summary and progress bar that shows what is ready, needs attention or blocks going live.
+description: A checklist with a summary and progress bar that shows what is done, needs attention or is blocked.
 ---
 
 <ComponentTabs name="readiness-checklist-demo" />
@@ -20,15 +20,15 @@ import { ReadinessChecklist } from "@/components/readiness-checklist";
 
 ```tsx
 <ReadinessChecklist
-  title="Ready to go live"
+  title="Ready to launch"
   items={[
-    { id: "rules", state: "done", label: "Rules published" },
+    { id: "account", state: "done", label: "Account setup" },
     {
-      id: "venue",
+      id: "billing",
       state: "blocked",
-      label: "Venue not confirmed",
-      detail: "Add a venue before publishing.",
-      action: { label: "Fix", onClick: openVenue },
+      label: "Payment method missing",
+      detail: "Add a payment method before launching.",
+      action: { label: "Fix", onClick: openBilling },
     },
   ]}
 />

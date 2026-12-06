@@ -35,21 +35,21 @@ describe("resolveViewState", () => {
 
 describe("viewStateAnnouncement", () => {
   const say = (i: Parameters<typeof resolveViewState>[0], fetching = false) =>
-    viewStateAnnouncement(resolveViewState(i), "teams", fetching);
+    viewStateAnnouncement(resolveViewState(i), "projects", fetching);
 
   test("covers each rung", () => {
-    expect(say({ count: 0, loading: true })).toBe("Loading teams");
-    expect(say({ count: 0, failed: true })).toBe("Could not load teams");
-    expect(say({ count: 0 })).toBe("No teams");
+    expect(say({ count: 0, loading: true })).toBe("Loading projects");
+    expect(say({ count: 0, failed: true })).toBe("Could not load projects");
+    expect(say({ count: 0 })).toBe("No projects");
     expect(say({ count: 0, filtered: true })).toBe(
-      "No teams match your filters",
+      "No projects match your filters",
     );
-    expect(say({ count: 3, failed: true })).toBe("Could not refresh teams");
+    expect(say({ count: 3, failed: true })).toBe("Could not refresh projects");
   });
 
   test("content is silent unless refetching", () => {
     expect(say({ count: 3 })).toBe("");
-    expect(say({ count: 3 }, true)).toBe("Updating teams");
+    expect(say({ count: 3 }, true)).toBe("Updating projects");
   });
 });
 

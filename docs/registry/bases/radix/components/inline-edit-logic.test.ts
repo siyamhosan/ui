@@ -9,18 +9,20 @@ const required = (v: string) => (v ? null : "Required");
 
 describe("resolveCommit", () => {
   test("unchanged (ignoring whitespace) is a noop", () => {
-    expect(resolveCommit("  Team A ", "Team A")).toEqual({ kind: "noop" });
+    expect(resolveCommit("  Project A ", "Project A")).toEqual({
+      kind: "noop",
+    });
   });
   test("validation failure is reported", () => {
-    expect(resolveCommit("  ", "Team A", required)).toEqual({
+    expect(resolveCommit("  ", "Project A", required)).toEqual({
       kind: "invalid",
       message: "Required",
     });
   });
   test("valid change saves the trimmed value", () => {
-    expect(resolveCommit(" Team B ", "Team A", required)).toEqual({
+    expect(resolveCommit(" Project B ", "Project A", required)).toEqual({
       kind: "save",
-      value: "Team B",
+      value: "Project B",
     });
   });
 });

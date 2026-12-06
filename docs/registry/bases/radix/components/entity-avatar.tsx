@@ -36,7 +36,7 @@ export type EntityAvatarProps = {
   /** A small copy of the image shown instead of `imageUrl`; the original loads only if it fails. */
   thumbUrl?: string | null;
   size?: EntityAvatarSize;
-  /** Round for people, rounded square for teams and organisations. */
+  /** Round for people, rounded square for groups and organisations. */
   shape?: "circle" | "square";
   /** Initials fallback: a stable colour from the name (default) or quiet grey. */
   fallback?: "color" | "muted";

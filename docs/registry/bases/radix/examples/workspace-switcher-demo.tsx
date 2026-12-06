@@ -6,31 +6,31 @@ import { WorkspaceSwitcher } from "@/registry/bases/radix/components/workspace-s
 import { pushRecent } from "@/registry/bases/radix/components/workspace-switcher-logic";
 
 const ORGS = [
-  { id: "harbor", label: "Harbor Events", description: "2 events" },
-  { id: "campus", label: "Campus League", description: "1 event" },
-  { id: "night", label: "Night Market Co", description: "No events yet" },
-  { id: "river", label: "Riverside Club", description: "1 event" },
-  { id: "summit", label: "Summit Runners", description: "1 event" },
-  { id: "valley", label: "Valley Chess", description: "1 event" },
+  { id: "harbor", label: "Harbor Studio", description: "2 projects" },
+  { id: "campus", label: "Campus Lab", description: "1 project" },
+  { id: "night", label: "Night Market Co", description: "No projects yet" },
+  { id: "river", label: "Riverside Group", description: "1 project" },
+  { id: "summit", label: "Summit Works", description: "1 project" },
+  { id: "valley", label: "Valley Co", description: "1 project" },
 ];
 
-const EVENTS: Record<string, { id: string; label: string }[]> = {
+const PROJECTS: Record<string, { id: string; label: string }[]> = {
   harbor: [
-    { id: "spring", label: "Spring Open" },
-    { id: "autumn", label: "Autumn Cup" },
+    { id: "spring", label: "Website Redesign" },
+    { id: "autumn", label: "Mobile App" },
   ],
-  campus: [{ id: "finals", label: "Campus Finals" }],
+  campus: [{ id: "finals", label: "Research Portal" }],
   night: [],
-  river: [{ id: "regatta", label: "Summer Regatta" }],
-  summit: [{ id: "trail", label: "Trail 10K" }],
-  valley: [{ id: "rapid", label: "Rapid Open" }],
+  river: [{ id: "regatta", label: "Booking Tool" }],
+  summit: [{ id: "trail", label: "Trail Maps" }],
+  valley: [{ id: "rapid", label: "Rapid Prototypes" }],
 };
 
 export default function WorkspaceSwitcherDemo() {
   const [org, setOrg] = useState("harbor");
-  const [event, setEvent] = useState("spring");
+  const [project, setProject] = useState("spring");
   const [recents, setRecents] = useState<string[]>(["campus", "harbor"]);
-  const events = EVENTS[org] ?? [];
+  const projects = PROJECTS[org] ?? [];
 
   return (
     <WorkspaceSwitcher
@@ -42,18 +42,18 @@ export default function WorkspaceSwitcherDemo() {
         recentIds: recents,
         onChange: (id) => {
           setOrg(id);
-          setEvent(EVENTS[id]?.[0]?.id ?? "");
+          setProject(PROJECTS[id]?.[0]?.id ?? "");
           setRecents((r) => pushRecent(r, id));
         },
       }}
       secondary={{
-        label: "Event",
-        items: events,
-        value: event,
-        onChange: setEvent,
-        disabledReason: events.length
+        label: "Project",
+        items: projects,
+        value: project,
+        onChange: setProject,
+        disabledReason: projects.length
           ? undefined
-          : "This organisation has no events.",
+          : "This organisation has no projects.",
       }}
     />
   );

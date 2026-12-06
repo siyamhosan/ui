@@ -1,7 +1,7 @@
 ---
 base: radix
 title: Status Strip
-description: A row of small status marks, one per item, for the matches of a group, the checks of a run or the days of an uptime history.
+description: A row of small status marks, one per item, for the deployments in a region, the checks of a run or the days of an uptime history.
 ---
 
 <ComponentTabs name="status-strip-demo" />
@@ -20,11 +20,11 @@ import { StatusStrip } from "@/components/status-strip";
 
 ```tsx
 <StatusStrip
-  label="Matches of Group B"
+  label="Deployments in region"
   items={[
-    { key: "1", text: "1", label: "Official", tone: "success" },
+    { key: "1", text: "1", label: "Deployed", tone: "success" },
     { key: "2", text: "2", label: "In progress", tone: "info", live: true },
-    { key: "3", text: "3", label: "Not started", tone: "neutral" },
+    { key: "3", text: "3", label: "Queued", tone: "neutral" },
   ]}
 />
 ```
@@ -37,7 +37,7 @@ Each item has a `key`, a short `text` shown on the mark, a `label` that says wha
 
 ## Variants
 
-`chip` (the default) is a wrapping row of numbered squares. `bar` is a thin segmented line that shares the full width, for a list row. A bar is read-only and speaks one summary, such as "10 Official, 1 In progress".
+`chip` (the default) is a wrapping row of numbered squares. `bar` is a thin segmented line that shares the full width, for a list row. A bar is read-only and speaks one summary, such as "10 Deployed, 1 In progress".
 
 ## Selection
 

@@ -9,26 +9,26 @@ import {
 
 const LANES: ScheduleLane[] = [
   {
-    id: "main",
-    label: "Main stage",
+    id: "a",
+    label: "Room A",
     items: [
       {
-        id: "m1",
-        label: "Alpha vs Bravo",
+        id: "s1",
+        label: "Planning",
         startsAt: "2026-11-02T06:30:00Z",
         endsAt: "2026-11-02T08:30:00Z",
         tone: "success",
       },
       {
-        id: "m2",
-        label: "Casa vs Delta",
+        id: "s2",
+        label: "Design review",
         startsAt: "2026-11-02T09:00:00Z",
         endsAt: "2026-11-02T11:00:00Z",
         tone: "info",
       },
       {
-        id: "m3",
-        label: "Final",
+        id: "s3",
+        label: "Demo",
         startsAt: "2026-11-02T13:00:00Z",
         endsAt: "2026-11-02T15:30:00Z",
         tone: "warning",
@@ -36,34 +36,34 @@ const LANES: ScheduleLane[] = [
     ],
   },
   {
-    id: "second",
-    label: "Stage 2",
+    id: "b",
+    label: "Room B",
     items: [
       {
-        id: "m4",
-        label: "Echo vs Fox",
+        id: "s4",
+        label: "Interviews",
         startsAt: "2026-11-02T06:30:00Z",
         endsAt: "2026-11-02T08:30:00Z",
       },
       {
-        id: "m5",
-        label: "Gamma vs Hex",
+        id: "s5",
+        label: "Workshop",
         startsAt: "2026-11-02T07:00:00Z",
         endsAt: "2026-11-02T09:00:00Z",
       },
       {
-        id: "m6",
-        label: "India vs Jade",
+        id: "s6",
+        label: "Training",
         startsAt: "2026-11-02T07:30:00Z",
         endsAt: "2026-11-02T09:30:00Z",
       },
     ],
   },
-  { id: "third", label: "Stage 3", items: [] },
+  { id: "c", label: "Room C", items: [] },
 ];
 
 export default function ScheduleTimelineDemo() {
-  const [selected, setSelected] = useState<string | undefined>("m2");
+  const [selected, setSelected] = useState<string | undefined>("s2");
 
   return (
     <ScheduleTimeline
@@ -73,7 +73,7 @@ export default function ScheduleTimelineDemo() {
       windowEnd="2026-11-02T16:00:00Z"
       timezone="UTC"
       nowMs={Date.parse("2026-11-02T08:15:00Z")}
-      itemNoun="matches"
+      itemNoun="sessions"
       selectedId={selected}
       onSelect={setSelected}
     />

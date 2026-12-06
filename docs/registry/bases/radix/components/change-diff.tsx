@@ -100,7 +100,7 @@ export function ChangeDiff({
 }: {
   before?: Record<string, unknown> | null;
   after?: Record<string, unknown> | null;
-  /** Dotted path to human label, e.g. { "slot.court": "Court" }. Falls back to the path. */
+  /** Dotted path to human label, e.g. { "address.city": "City" }. Falls back to the path. */
   labels?: Record<string, string>;
   /** Per-path renderer, e.g. dates through LocalTime. */
   format?: Record<string, (value: unknown) => ReactNode>;

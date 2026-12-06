@@ -26,15 +26,15 @@ export default function PlaybackControlsDemo() {
   return (
     <PlaybackControls
       className="w-full max-w-xl"
-      label="Match recording"
+      label="Video playback"
       playing={playing}
       currentSec={currentSec}
       durationSec={DURATION}
       rate={rate}
       markers={[
-        { atSec: 120, label: "Round start", tone: "info" },
-        { atSec: 310, label: "Timeout", tone: "warning" },
-        { atSec: 560, label: "Dispute", tone: "error" },
+        { atSec: 120, label: "Intro", tone: "info" },
+        { atSec: 310, label: "Chapter 2", tone: "warning" },
+        { atSec: 560, label: "Outro", tone: "error" },
       ]}
       onToggle={() => setPlaying((p) => !p)}
       onSeek={setCurrentSec}

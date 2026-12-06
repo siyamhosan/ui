@@ -1,7 +1,7 @@
 ---
 base: radix
 title: Item Pager
-description: Previous and next buttons with a "3 of 12" readout, for stepping through a queue of records.
+description: Previous and next buttons with a "3 of 12" readout, for stepping through a list of records.
 ---
 
 <ComponentTabs name="item-pager-demo" />
@@ -22,7 +22,7 @@ import { ItemPager } from "@/components/item-pager";
 <ItemPager
   index={index}
   total={items.length}
-  label="registration"
+  label="message"
   onPrev={() => setIndex((i) => i - 1)}
   onNext={() => setIndex((i) => i + 1)}
 />
@@ -34,6 +34,6 @@ import { ItemPager } from "@/components/item-pager";
 
 ## Labels and shortcuts
 
-`label` is the singular noun used in the button names, such as "Previous registration".
+`label` is the singular noun used in the button names, such as "Previous message".
 
 `keys` shows a key chip in each button and sets `aria-keyshortcuts`, and turns on tooltips. It does not bind the keys. Handle them in your page.

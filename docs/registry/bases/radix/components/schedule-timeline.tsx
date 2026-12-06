@@ -48,7 +48,7 @@ export type ScheduleItem = {
   id: string;
   startsAt: string;
   endsAt: string;
-  /** Short text inside the bar, e.g. "Alpha vs Bravo". */
+  /** Short text inside the bar, e.g. "Design review". */
   label: string;
   tone?: StatusTone;
   /** With `days`: the key of the column the bar sits in (its day). Default: the column its start falls in. */
@@ -64,11 +64,11 @@ export type ScheduleHeading = {
 
 export type ScheduleLane = {
   id: string;
-  /** Row heading, e.g. a stage, pitch or group. Long headings wrap; they are never cut off. */
+  /** Row heading, e.g. a room, person or machine. Long headings wrap; they are never cut off. */
   label: string;
-  /** The full name when `label` is a short form (e.g. a phase's short name); read out and shown on hover. */
+  /** The full name when `label` is a short form (e.g. an abbreviated name); read out and shown on hover. */
   fullLabel?: string;
-  /** Headings over this lane, outermost first (e.g. phase, then day). */
+  /** Headings over this lane, outermost first (e.g. floor, then day). */
   groups?: readonly ScheduleHeading[];
   items: readonly ScheduleItem[];
 };
@@ -334,6 +334,7 @@ export function ScheduleTimeline({
   hideLaneLabels,
   days,
   axis = "window",
+  showSky = false,
   overlapAt = 3,
   itemNoun = "items",
   label = "Schedule",
@@ -355,6 +356,8 @@ export function ScheduleTimeline({
   hideLaneLabels?: boolean;
   /** `window` spans `windowStart` to `windowEnd`; `time-of-day` is a clock-time axis in `timezone`. */
   axis?: "window" | "time-of-day";
+  /** Tints the axis by time of day and marks sunrise, noon, sunset and midnight. */
+  showSky?: boolean;
   /** Items running at once in a lane that count as an overlap and show a warning. Default 3. */
   overlapAt?: number;
   /** What the items are, for the overlap line: "3 slots run at the same time, …". */
@@ -393,17 +396,19 @@ export function ScheduleTimeline({
           key: t.minute,
           percent: t.percent,
           label: clockLabel(t.minute),
-          marker: skyMarker(t.minute),
+          marker: showSky ? skyMarker(t.minute) : null,
         }))
       : axisTicks(c.start, c.end, timezone).map((t) => ({
           key: t.atMs,
           percent: t.percent,
           label: formatInstant(t.atMs, { format: hourFmt, timeZone: timezone }),
-          marker: skyMarker(clockMinute(t.atMs, timezone)),
+          marker: showSky ? skyMarker(clockMinute(t.atMs, timezone)) : null,
         })),
-    sky: skyGradient(
-      skyStops(clock ? clockRanges(clock) : windowRange(c, timezone)),
-    ),
+    sky: showSky
+      ? skyGradient(
+          skyStops(clock ? clockRanges(clock) : windowRange(c, timezone)),
+        )
+      : null,
     breaks: clockMarks?.breaks ?? [],
     now:
       clock || nowMs === undefined ? null : nowPercent(nowMs, c.start, c.end),

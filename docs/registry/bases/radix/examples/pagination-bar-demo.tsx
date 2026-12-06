@@ -11,7 +11,7 @@ export default function PaginationBarDemo() {
   return (
     <PaginationBar
       className="w-full max-w-2xl"
-      label="teams"
+      label="projects"
       page={page}
       pageSize={pageSize}
       total={412}

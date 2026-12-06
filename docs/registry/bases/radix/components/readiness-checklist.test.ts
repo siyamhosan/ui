@@ -48,8 +48,8 @@ test("only optional warnings left: ready, with the count to look at", () => {
     { id: "a", state: "done", label: "A" },
     { id: "d", state: "warn", label: "D" },
   ]);
-  expect(readinessHeadline(warnOnly, "Ready to go live")).toBe(
-    "Ready to go live; 1 optional item needs attention",
+  expect(readinessHeadline(warnOnly, "Ready to launch")).toBe(
+    "Ready to launch; 1 optional item needs attention",
   );
   const two = summarizeReadiness([
     { id: "d", state: "warn", label: "D" },

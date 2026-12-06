@@ -26,7 +26,7 @@ export function StatusStrip({
   className,
 }: {
   items: readonly StatusStripItem[];
-  /** Accessible name of the whole strip, e.g. "Matches of Group B". */
+  /** Accessible name of the whole strip, e.g. "Deployments in region". */
   label: string;
   variant?: "bar" | "chip";
   selected?: string | null;

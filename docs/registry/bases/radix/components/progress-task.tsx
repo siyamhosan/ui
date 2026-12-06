@@ -32,7 +32,7 @@ export function ProgressTask({
   title: string;
   description?: string;
   status: TaskStatus;
-  /** Wording for the badge when the server's status has no match (e.g. "Dry run complete"). */
+  /** Badge wording that replaces the default label for the status. */
   statusLabel?: string;
   steps?: readonly TaskStep[];
   /** 0-100. Omit while running for an indeterminate bar. */

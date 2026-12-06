@@ -30,9 +30,7 @@ Show a disabled control with a reason instead of hiding it.
 
 `ReasonButton` is a button that stays focusable while a `reason` is set. It looks off and blocks clicks, and the reason shows on hover and on keyboard focus. Without a reason it's a plain button, so `disabled` can still cover other causes such as a pending request.
 
-`kbd` adds a shortcut chip to the label and sets `aria-keyshortcuts`. Bind the key yourself.
-
-The reason can also be a list of blockers. When one has a `focusId`, clicking the button jumps to that field.
+The reason is a string or any React node. The screen-reader description is only set for a string.
 
 ## Wrapping any control
 

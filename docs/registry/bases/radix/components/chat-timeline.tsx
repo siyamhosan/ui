@@ -18,22 +18,52 @@ import {
   useState,
 } from "react";
 
-import type { ChatEvent } from "@/registry/bases/radix/lib/chat-types";
-
 import {
   isNearBottom,
   layoutTimeline,
 } from "@/registry/bases/radix/components/chat-timeline-logic";
 import { IconButton } from "@/registry/bases/radix/components/icon-button";
 import { LocalTime } from "@/registry/bases/radix/components/local-time";
-import { StatusBadge } from "@/registry/bases/radix/components/status-badge";
 import { formatBytes } from "@/registry/bases/radix/lib/format-bytes";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { Spinner } from "@/registry/bases/radix/ui/spinner";
 
-export type UseMediaSrc = (mxc: string | undefined) => string | undefined;
+export type ChatReaction = {
+  key: string;
+  count: number;
+  mine: boolean;
+};
 
-const usePlainSrc: UseMediaSrc = (src) => src;
+export type ChatEvent = {
+  id: string;
+  sender: {
+    userId: string;
+    displayName: string;
+    /** Marks the viewer's own messages, which sit on the right. */
+    isOwn?: boolean;
+    /** Shown next to the sender's name at the start of a run. */
+    badge?: ReactNode;
+  };
+  ts: number;
+  kind: "text" | "image" | "file" | "notice" | "redacted";
+  body: string;
+  media?: {
+    url: string;
+    name: string;
+    size?: number;
+    mime?: string;
+  };
+  replyTo?: { id: string; displayName?: string; body?: string };
+  reactions: ChatReaction[];
+  /** True while a local echo is still sending. */
+  pending?: boolean;
+  /** True when a local echo failed to send. */
+  failed?: boolean;
+};
+
+export type ResolveMediaUrl = (url: string | undefined) => string | undefined;
+
+const identity: ResolveMediaUrl = (url) => url || undefined;
 
 export type ChatTimelineProps = {
   /** Oldest first. */
@@ -44,8 +74,8 @@ export type ChatTimelineProps = {
   loadingOlder?: boolean;
   /** Called when the reader scrolls to the top while `hasMore`. */
   onLoadOlder?: () => void;
-  /** Resolves media addresses to viewable URLs. */
-  useMediaSrc?: UseMediaSrc;
+  /** Maps a media URL to the URL to display, e.g. to add a signature. */
+  resolveMediaUrl?: ResolveMediaUrl;
   /** A picture was clicked: open it (`useImageLightbox`). */
   onOpenImage?: (event: ChatEvent, src: string, from: HTMLElement) => void;
   /** Hover action "Reply"; omit to hide it. */
@@ -61,7 +91,7 @@ export function ChatTimeline({
   hasMore = false,
   loadingOlder = false,
   onLoadOlder,
-  useMediaSrc = usePlainSrc,
+  resolveMediaUrl = identity,
   onOpenImage,
   onReply,
   empty,
@@ -150,7 +180,7 @@ export function ChatTimeline({
                   event={entry.event}
                   runStart={entry.runStart}
                   runEnd={entry.runEnd}
-                  useMediaSrc={useMediaSrc}
+                  resolveMediaUrl={resolveMediaUrl}
                   onOpenImage={onOpenImage}
                   onReply={onReply}
                   onMediaLoad={onMediaLoad}
@@ -180,7 +210,7 @@ const MessageRow = memo(function MessageRow({
   event,
   runStart,
   runEnd,
-  useMediaSrc,
+  resolveMediaUrl,
   onOpenImage,
   onReply,
   onMediaLoad,
@@ -188,7 +218,7 @@ const MessageRow = memo(function MessageRow({
   event: ChatEvent;
   runStart: boolean;
   runEnd: boolean;
-  useMediaSrc: UseMediaSrc;
+  resolveMediaUrl: ResolveMediaUrl;
   onOpenImage?: ChatTimelineProps["onOpenImage"];
   onReply?: ChatTimelineProps["onReply"];
   onMediaLoad: () => void;
@@ -200,29 +230,27 @@ const MessageRow = memo(function MessageRow({
         <span className="break-words">{event.body}</span>
       </li>
     );
-  const fromTeam = event.sender.isTeam;
+  const fromOwn = event.sender.isOwn;
   return (
     <li
       data-event-id={event.id}
       className={cn(
         "group/msg relative flex min-w-0 flex-col",
-        fromTeam ? "items-end" : "items-start",
+        fromOwn ? "items-end" : "items-start",
         runStart ? "mt-3" : "mt-0.5",
       )}
     >
       {runStart ? (
         <span className="mb-0.5 flex items-center gap-1.5 px-1 text-xs font-medium text-muted-foreground">
           {event.sender.displayName}
-          {fromTeam ? (
-            <StatusBadge tone="neutral" label="Team" density="compact" />
-          ) : null}
+          {event.sender.badge}
         </span>
       ) : null}
       <div
         className={cn(
           "relative max-w-[min(82%,36rem)] min-w-0 rounded-2xl text-sm",
           event.kind === "image" ? "" : "px-3 py-2",
-          fromTeam ? "bg-brand-soft" : "bg-surface-sunken",
+          fromOwn ? "bg-brand-soft" : "bg-surface-sunken",
           event.failed && "ring-1 ring-destructive/60",
           event.pending && "opacity-70",
         )}
@@ -239,7 +267,7 @@ const MessageRow = memo(function MessageRow({
         ) : null}
         <MessageBody
           event={event}
-          useMediaSrc={useMediaSrc}
+          resolveMediaUrl={resolveMediaUrl}
           onOpenImage={onOpenImage}
           onMediaLoad={onMediaLoad}
         />
@@ -247,7 +275,7 @@ const MessageRow = memo(function MessageRow({
           <div
             className={cn(
               "absolute -top-3 opacity-0 transition-opacity group-focus-within/msg:opacity-100 group-hover/msg:opacity-100",
-              fromTeam ? "-start-10" : "-end-10",
+              fromOwn ? "-start-10" : "-end-10",
             )}
           >
             <IconButton
@@ -293,12 +321,12 @@ const MessageRow = memo(function MessageRow({
 
 function MessageBody({
   event,
-  useMediaSrc,
+  resolveMediaUrl,
   onOpenImage,
   onMediaLoad,
 }: {
   event: ChatEvent;
-  useMediaSrc: UseMediaSrc;
+  resolveMediaUrl: ResolveMediaUrl;
   onOpenImage?: ChatTimelineProps["onOpenImage"];
   onMediaLoad: () => void;
 }) {
@@ -313,28 +341,28 @@ function MessageBody({
     return (
       <ChatImage
         event={event}
-        useMediaSrc={useMediaSrc}
+        resolveMediaUrl={resolveMediaUrl}
         onOpenImage={onOpenImage}
         onLoad={onMediaLoad}
       />
     );
   if (event.kind === "file")
-    return <ChatFile event={event} useMediaSrc={useMediaSrc} />;
+    return <ChatFile event={event} resolveMediaUrl={resolveMediaUrl} />;
   return <p className="break-words whitespace-pre-wrap">{event.body}</p>;
 }
 
 function ChatImage({
   event,
-  useMediaSrc,
+  resolveMediaUrl,
   onOpenImage,
   onLoad,
 }: {
   event: ChatEvent;
-  useMediaSrc: UseMediaSrc;
+  resolveMediaUrl: ResolveMediaUrl;
   onOpenImage?: ChatTimelineProps["onOpenImage"];
   onLoad: () => void;
 }) {
-  const src = useMediaSrc(event.media?.url);
+  const src = resolveMediaUrl(event.media?.url);
   const name = event.media?.name || "Picture";
   if (!src)
     return (
@@ -362,12 +390,12 @@ function ChatImage({
 
 function ChatFile({
   event,
-  useMediaSrc,
+  resolveMediaUrl,
 }: {
   event: ChatEvent;
-  useMediaSrc: UseMediaSrc;
+  resolveMediaUrl: ResolveMediaUrl;
 }) {
-  const src = useMediaSrc(event.media?.url);
+  const src = resolveMediaUrl(event.media?.url);
   const name = event.media?.name || event.body || "File";
   return (
     <span className="flex min-w-0 items-center gap-2">

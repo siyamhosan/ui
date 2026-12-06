@@ -1,48 +1,31 @@
 "use client";
 
-import {
-  DownloadIcon,
-  ExternalLinkIcon,
-  FileTextIcon,
-  LinkIcon,
-} from "lucide-react";
+import { ExternalLinkIcon, ImageOffIcon } from "lucide-react";
 import {
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
   type RefObject,
   useCallback,
   useEffect,
+  useImperativeHandle,
   useRef,
   useState,
 } from "react";
 
-import {
-  EvidenceImage,
-  EvidenceStage,
-  SrcLoading,
-  type StageApi,
-  useResolvedItem,
-} from "@/registry/bases/radix/components/evidence-stage";
-import {
-  clampIndex,
-  type EvidenceItem,
-  hasDetails,
-  imageItems,
-  metaSummary,
-  moveIndex,
-  shortHash,
-} from "@/registry/bases/radix/components/evidence-viewer-logic";
 import { TruncatedText } from "@/registry/bases/radix/components/hint";
 import {
   ImagePreviewContext,
   type ShowImage,
 } from "@/registry/bases/radix/components/image-preview-context";
-import {
-  MetaItem,
-  MetaList,
-} from "@/registry/bases/radix/components/meta-list";
-import { RelativeTime } from "@/registry/bases/radix/components/relative-time";
 import { isTextEntryTarget } from "@/registry/bases/radix/components/use-editor-shortcuts";
+import {
+  stageTouchAction,
+  useZoomPan,
+} from "@/registry/bases/radix/components/use-zoom-pan";
+import { ZoomControls } from "@/registry/bases/radix/components/zoom-controls";
+import { stepZoom } from "@/registry/bases/radix/components/zoom-controls-logic";
+import { actualScale } from "@/registry/bases/radix/components/zoom-pan-logic";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { Button } from "@/registry/bases/radix/ui/button";
 import {
@@ -53,12 +36,55 @@ import {
   DialogTitle,
 } from "@/registry/bases/radix/ui/dialog";
 
+export type LightboxImage = {
+  id: string;
+  src: string;
+  alt: string;
+  /** Heading shown above the image; defaults to `alt`. */
+  title?: string;
+  /** Extra content shown in a details column beside the image. */
+  meta?: ReactNode;
+};
+
+type StageApi = {
+  zoom(dir: 1 | -1): void;
+  fit(): void;
+  actual(): void;
+};
+
+const clampIndex = (index: number, length: number) =>
+  length <= 0 ? 0 : Math.min(Math.max(Math.trunc(index) || 0, 0), length - 1);
+
+const STAGE_BOX =
+  "relative min-h-0 overflow-hidden rounded-lg border border-edge bg-muted/30";
+
+// Browsers block top-level navigation to data: URLs, so those can only be downloaded.
+const opensInTab = (image: LightboxImage) =>
+  Boolean(image.src) && !/^\s*data:/i.test(image.src);
+
+function Thumbnail({ image }: { image: LightboxImage }) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  if (failedSrc === image.src)
+    return (
+      <ImageOffIcon aria-hidden className="size-6 text-muted-foreground" />
+    );
+  return (
+    <img
+      src={image.src}
+      alt=""
+      loading="lazy"
+      onError={() => setFailedSrc(image.src)}
+      className="size-full object-cover"
+    />
+  );
+}
+
 function Filmstrip({
-  items,
+  images,
   index,
   onIndex,
 }: {
-  items: readonly EvidenceItem[];
+  images: readonly LightboxImage[];
   index: number;
   onIndex(next: number): void;
 }) {
@@ -72,162 +98,148 @@ function Filmstrip({
   return (
     <ul
       ref={strip}
-      data-slot="evidence-filmstrip"
-      aria-label="All files"
+      data-slot="image-lightbox-filmstrip"
+      aria-label="All images"
       className="flex h-16 min-w-0 gap-2 overflow-x-auto overscroll-contain"
     >
-      {items.map((it, i) => {
-        const Icon = it.kind === "pdf" ? FileTextIcon : LinkIcon;
-        return (
-          <li key={it.id} className="shrink-0">
-            <button
-              type="button"
-              aria-label={`${it.name}, file ${i + 1} of ${items.length}`}
-              aria-current={i === index}
-              onClick={() => onIndex(i)}
-              className={cn(
-                "grid size-16 cursor-pointer place-items-center overflow-hidden rounded-md border bg-muted/30 transition-[border-color,opacity] duration-[var(--dur-base)] ease-[var(--ease-out-strong)] outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                i === index
-                  ? "border-foreground"
-                  : "border-edge opacity-70 hover:opacity-100",
-              )}
-            >
-              {it.kind === "image" ? (
-                <EvidenceImage
-                  item={it}
-                  decorative
-                  className="size-full object-cover"
-                />
-              ) : (
-                <Icon aria-hidden className="size-6 text-muted-foreground" />
-              )}
-            </button>
-          </li>
-        );
-      })}
+      {images.map((image, i) => (
+        <li key={image.id} className="shrink-0">
+          <button
+            type="button"
+            aria-label={`${image.title ?? image.alt}, image ${i + 1} of ${images.length}`}
+            aria-current={i === index}
+            onClick={() => onIndex(i)}
+            className={cn(
+              "grid size-16 cursor-pointer place-items-center overflow-hidden rounded-md border bg-muted/30 transition-[border-color,opacity] duration-[var(--dur-base)] ease-[var(--ease-out-strong)] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              i === index
+                ? "border-foreground"
+                : "border-edge opacity-70 hover:opacity-100",
+            )}
+          >
+            <Thumbnail image={image} />
+          </button>
+        </li>
+      ))}
     </ul>
   );
 }
 
-// Browsers block top-level navigation to data: URLs, so those can only be downloaded.
-function opensInTab(item: EvidenceItem) {
-  return Boolean(item.src) && !/^\s*data:/i.test(item.src ?? "");
-}
-
-function LightboxBody({
-  source,
-  stageApi,
+function ImageStage({
+  image,
+  apiRef,
 }: {
-  source: EvidenceItem;
-  stageApi: RefObject<StageApi | null>;
+  image: LightboxImage;
+  apiRef: Ref<StageApi>;
 }) {
-  const { item, status, retry } = useResolvedItem(source);
-  const details = hasDetails(item);
+  const stageEl = useRef<HTMLDivElement>(null);
+  const imgEl = useRef<HTMLImageElement>(null);
+  const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const { fit, view, smooth, dragging, zoomTo, reset, handlers, zoomed } =
+    useZoomPan(stageEl, natural);
+
+  const readNatural = (img: HTMLImageElement) =>
+    setNatural({ w: img.naturalWidth || 1, h: img.naturalHeight || 1 });
+
+  // A cached image can finish loading before React attaches onLoad.
+  useEffect(() => {
+    const img = imgEl.current;
+    if (img?.complete && img.naturalWidth) readNatural(img);
+  }, [image.src]);
+
+  // Re-created every render on purpose: the commands close over the latest view.
+  useImperativeHandle(apiRef, () => ({
+    zoom: (dir) => zoomTo(stepZoom(view.scale, dir)),
+    fit: reset,
+    actual: () => natural && zoomTo(actualScale(natural, fit)),
+  }));
+
   return (
-    <div
-      className={cn(
-        "grid min-h-0 min-w-0 gap-4 overflow-y-auto overscroll-contain lg:overflow-hidden",
-        details && "lg:grid-cols-[minmax(0,1fr)_16rem]",
-      )}
-    >
-      <div className="grid min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
-        {status === "ready" ? (
-          <EvidenceStage key={item.id} item={item} apiRef={stageApi} />
+    <>
+      <div
+        data-slot="image-lightbox-toolbar"
+        className="flex h-8 min-w-0 items-center gap-2"
+      >
+        <ZoomControls value={view.scale} onChange={zoomTo} />
+        <Button
+          type="button"
+          variant="ghost"
+          size="xs"
+          disabled={!natural}
+          onClick={reset}
+        >
+          Fit
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="xs"
+          disabled={!natural}
+          onClick={() => natural && zoomTo(actualScale(natural, fit))}
+        >
+          1:1
+        </Button>
+        <span className="ml-auto hidden truncate text-xs text-muted-foreground sm:inline">
+          Scroll or pinch to zoom, drag to pan
+        </span>
+      </div>
+      <div
+        ref={stageEl}
+        data-slot="image-lightbox-stage"
+        role="group"
+        aria-label={`Preview of ${image.alt}`}
+        aria-busy={!natural && !failed}
+        className={cn(
+          STAGE_BOX,
+          "grid h-72 place-items-center select-none lg:h-full",
+          zoomed
+            ? dragging
+              ? "cursor-grabbing"
+              : "cursor-grab"
+            : "cursor-zoom-in",
+        )}
+        style={{ touchAction: stageTouchAction(zoomed) }}
+        {...handlers}
+      >
+        {failed ? (
+          <div
+            role="img"
+            aria-label={`${image.alt} could not be loaded`}
+            className="grid place-items-center gap-1 text-xs text-muted-foreground"
+          >
+            <ImageOffIcon aria-hidden className="size-6" />
+            Image unavailable
+          </div>
         ) : (
-          <>
-            <div className="h-8" aria-hidden />
-            <div className="grid min-h-0 place-items-center rounded-lg border border-edge bg-muted/30">
-              {status === "loading" ? (
-                <SrcLoading className="size-full" />
-              ) : (
-                <div
-                  role="alert"
-                  className="grid justify-items-center gap-2 p-4 text-center text-sm"
-                >
-                  <p className="text-muted-foreground">
-                    Could not get a link to this file.
-                  </p>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={retry}
-                  >
-                    Retry
-                  </Button>
-                </div>
-              )}
-            </div>
-          </>
+          <img
+            ref={imgEl}
+            src={image.src}
+            alt={image.alt}
+            draggable={false}
+            onLoad={(e) => readNatural(e.currentTarget)}
+            onError={() => setFailed(true)}
+            style={{
+              width: natural ? fit.w : undefined,
+              height: natural ? fit.h : undefined,
+              transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
+            }}
+            className={cn(
+              "max-w-none opacity-0 will-change-transform",
+              natural && "opacity-100",
+              smooth &&
+                !dragging &&
+                "transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out-strong)] motion-reduce:transition-none",
+            )}
+          />
         )}
       </div>
-      {details ? (
-        <div className="grid min-h-0 min-w-0 content-start gap-3 lg:overflow-y-auto">
-          <MetaList>
-            <MetaItem label="Type">{item.kind.toUpperCase()}</MetaItem>
-            <MetaItem label="Details" placeholder="Unknown">
-              {metaSummary(item.meta)}
-            </MetaItem>
-            {item.uploadedBy ? (
-              <MetaItem label="Added by">{item.uploadedBy}</MetaItem>
-            ) : null}
-            {item.uploadedAt ? (
-              <MetaItem label="Added">
-                <RelativeTime value={item.uploadedAt} />
-              </MetaItem>
-            ) : null}
-            <MetaItem
-              label="SHA-256"
-              mono
-              copy={item.meta?.sha256}
-              placeholder="Not recorded"
-            >
-              {item.meta?.sha256 ? shortHash(item.meta.sha256) : null}
-            </MetaItem>
-          </MetaList>
-          {item.text ? (
-            <section className="grid gap-1">
-              <h3 className="text-xs font-medium text-muted-foreground">
-                Text found in file
-              </h3>
-              <pre
-                // Lets keyboard users scroll this region.
-                tabIndex={0}
-                className="max-h-48 overflow-auto rounded-lg border border-edge bg-muted/40 p-2 font-mono text-xs whitespace-pre-wrap outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-              >
-                {item.text}
-              </pre>
-            </section>
-          ) : null}
-          {status === "ready" && item.src ? (
-            <Button asChild variant="outline" size="sm">
-              {item.kind === "link" && opensInTab(item) ? (
-                <a href={item.src} target="_blank" rel="noopener noreferrer">
-                  <ExternalLinkIcon aria-hidden />
-                  Open in new tab
-                </a>
-              ) : (
-                <a
-                  href={item.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download={item.name}
-                >
-                  <DownloadIcon aria-hidden />
-                  Download
-                </a>
-              )}
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
-    </div>
+    </>
   );
 }
 
 export type ImageLightboxProps = {
-  items: readonly EvidenceItem[];
-  /** Current item. Clamped into the list, so a stale index never breaks. */
+  images: readonly LightboxImage[];
+  /** Current image. Clamped into the list, so a stale index never breaks. */
   index: number;
   onIndexChange(next: number): void;
   open: boolean;
@@ -239,7 +251,7 @@ export type ImageLightboxProps = {
 };
 
 export function ImageLightbox({
-  items,
+  images,
   index,
   onIndexChange,
   open,
@@ -248,10 +260,10 @@ export function ImageLightbox({
   openOriginal,
 }: ImageLightboxProps) {
   const stageApi = useRef<StageApi>(null);
-  const safe = clampIndex(index, items.length);
-  const item = items[safe];
+  const safe = clampIndex(index, images.length);
+  const image = images[safe];
   const go = (delta: number) =>
-    onIndexChange(moveIndex(safe, delta, items.length));
+    onIndexChange(clampIndex(safe + delta, images.length));
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (isTextEntryTarget(e.target)) return;
@@ -268,10 +280,10 @@ export function ImageLightbox({
   };
 
   return (
-    <Dialog open={open && item !== undefined} onOpenChange={onOpenChange}>
+    <Dialog open={open && image !== undefined} onOpenChange={onOpenChange}>
       <DialogContent
         data-slot="image-lightbox"
-        // Fixed height: the stage, side panel and filmstrip never resize between files.
+        // Fixed height: the stage, details column and filmstrip never resize between images.
         className="h-[min(92dvh,46rem)] grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden sm:max-w-5xl"
         onKeyDown={onKeyDown}
         onCloseAutoFocus={(e) => {
@@ -282,33 +294,27 @@ export function ImageLightbox({
           }
         }}
       >
-        {item ? (
+        {image ? (
           <>
             <DialogHeader className="pr-8">
               <DialogTitle>
-                <TruncatedText>{item.name}</TruncatedText>
+                <TruncatedText>{image.title ?? image.alt}</TruncatedText>
               </DialogTitle>
-              {item.caption ? (
-                <p className="truncate text-sm text-muted-foreground">
-                  {item.caption}
-                </p>
-              ) : null}
               <DialogDescription asChild>
                 <div className="flex h-8 items-center gap-3">
-                  {items.length > 1 ? (
+                  {images.length > 1 ? (
                     <span
                       aria-live="polite"
                       className="shrink-0 text-xs tabular-nums"
                     >
-                      {safe + 1} of {items.length}
+                      {safe + 1} of {images.length}
                     </span>
                   ) : null}
                   <span className="hidden truncate text-xs sm:inline">
-                    {items.length > 1 ? "Arrow keys switch files" : ""}
-                    {items.length > 1 && item.kind === "image" ? ", " : ""}
-                    {item.kind === "image" ? "+ - 0 1 zoom" : ""}
+                    {images.length > 1 ? "Arrow keys switch images, " : ""}+ - 0
+                    1 zoom
                   </span>
-                  {openOriginal && item.kind === "image" && opensInTab(item) ? (
+                  {openOriginal && opensInTab(image) ? (
                     <Button
                       asChild
                       variant="outline"
@@ -316,7 +322,7 @@ export function ImageLightbox({
                       className="ml-auto shrink-0"
                     >
                       <a
-                        href={item.src}
+                        href={image.src}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -328,9 +334,23 @@ export function ImageLightbox({
                 </div>
               </DialogDescription>
             </DialogHeader>
-            <LightboxBody key={item.id} source={item} stageApi={stageApi} />
-            {items.length > 1 ? (
-              <Filmstrip items={items} index={safe} onIndex={onIndexChange} />
+            <div
+              className={cn(
+                "grid min-h-0 min-w-0 gap-4 overflow-y-auto overscroll-contain lg:overflow-hidden",
+                image.meta && "lg:grid-cols-[minmax(0,1fr)_16rem]",
+              )}
+            >
+              <div className="grid min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
+                <ImageStage key={image.id} image={image} apiRef={stageApi} />
+              </div>
+              {image.meta ? (
+                <div className="grid min-h-0 min-w-0 content-start gap-3 text-sm lg:overflow-y-auto">
+                  {image.meta}
+                </div>
+              ) : null}
+            </div>
+            {images.length > 1 ? (
+              <Filmstrip images={images} index={safe} onIndex={onIndexChange} />
             ) : (
               <div />
             )}
@@ -344,20 +364,24 @@ export function ImageLightbox({
 /** Controls an image lightbox imperatively; spread `lb.props` into `ImageLightbox` once. */
 export function useImageLightbox() {
   const [state, setState] = useState<{
-    items: readonly EvidenceItem[];
+    images: readonly LightboxImage[];
     index: number;
     open: boolean;
-  }>({ items: [], index: 0, open: false });
+  }>({ images: [], index: 0, open: false });
   const opener = useRef<HTMLElement | null>(null);
   const show = useCallback(
-    (items: readonly EvidenceItem[], index = 0, from?: HTMLElement | null) => {
+    (
+      images: readonly LightboxImage[],
+      index = 0,
+      from?: HTMLElement | null,
+    ) => {
       opener.current = from ?? (document.activeElement as HTMLElement | null);
-      setState({ items, index, open: true });
+      setState({ images, index, open: true });
     },
     [],
   );
   const props: ImageLightboxProps = {
-    items: state.items,
+    images: state.images,
     index: state.index,
     open: state.open,
     onIndexChange: (index) => setState((s) => ({ ...s, index })),
@@ -369,11 +393,11 @@ export function useImageLightbox() {
 
 export function ImagePreviewProvider({ children }: { children: ReactNode }) {
   const lb = useImageLightbox();
-  const { show: showItems } = lb;
+  const { show: showImages } = lb;
   const show = useCallback<ShowImage>(
     (image, from) =>
-      showItems(imageItems([{ src: image.src, name: image.name }]), 0, from),
-    [showItems],
+      showImages([{ id: image.src, src: image.src, alt: image.name }], 0, from),
+    [showImages],
   );
   return (
     <ImagePreviewContext.Provider value={show}>

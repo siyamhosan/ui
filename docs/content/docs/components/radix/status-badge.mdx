@@ -19,7 +19,7 @@ import { StatusBadge, StatusDot } from "@/components/status-badge";
 ```
 
 ```tsx
-<StatusBadge status="in_progress" />
+<StatusBadge status="in_progress" toneMap={tones} />
 <StatusBadge tone="success" label="Confirmed" />
 ```
 
@@ -27,23 +27,17 @@ import { StatusBadge, StatusDot } from "@/components/status-badge";
 
 Pass `tone` and `label` to set both yourself. Tones are `success`, `warning`, `error`, `info` and `neutral`.
 
-Pass `status` instead and the badge looks up the tone, and turns `in_progress` into "In progress" for the label. Unknown statuses are neutral.
+Pass `status` with a `toneMap` instead and the badge looks up the tone, and turns `in_progress` into "In progress" for the label. Statuses missing from the map are neutral.
 
 ## Your own statuses
 
-Build a registry once with `createStatusRegistry`, then pass it with a `domain`.
-
 ```tsx
-import { createStatusRegistry, StatusBadge } from "@/components/status-badge";
+const tones = { confirmed: "success", waitlisted: "warning" } as const;
 
-const registry = createStatusRegistry({
-  registration: { confirmed: "success", waitlisted: "warning" },
-});
-
-<StatusBadge registry={registry} domain="registration" status="waitlisted" />;
+<StatusBadge status="waitlisted" toneMap={tones} />;
 ```
 
-For a one-off map, pass `toneMap` with `status`. The label is then the raw status, so pass `label` too. `toneFromStatus` does the same lookup outside the component.
+Pass `label` to override the text. `toneFromStatus` does the same lookup outside the component.
 
 ## Live and compact
 

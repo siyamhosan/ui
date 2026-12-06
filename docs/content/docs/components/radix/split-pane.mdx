@@ -20,12 +20,12 @@ import { SplitPane } from "@/components/split-pane";
 
 ```tsx
 <SplitPane
-  masterLabel="Teams"
-  detailLabel="Team details"
+  masterLabel="Messages"
+  detailLabel="Message"
   hasSelection={Boolean(active)}
   onBack={() => setActiveId(null)}
-  master={<TeamList />}
-  detail={<TeamDetail team={active} />}
+  master={<MessageList />}
+  detail={<MessageView message={active} />}
 />
 ```
 
@@ -35,6 +35,6 @@ import { SplitPane } from "@/components/split-pane";
 
 ## Size
 
-`masterWidth` is `sm`, `md` or `lg`, or a CSS track size. `height="fixed"` uses `heightClassName`, which defaults to `h-[32rem]`. `height="well"` ends at the bottom of the page from md up, with `minHeightRem` as its smallest height. Each pane scrolls inside.
+`masterWidth` is `sm`, `md` or `lg`, or a CSS track size. `heightClassName` sets the height and defaults to `h-[32rem]`. Each pane scrolls inside.
 
 `flat` drops the shadow when the pane already sits in a card. `masterLabel` and `detailLabel` name the two regions.

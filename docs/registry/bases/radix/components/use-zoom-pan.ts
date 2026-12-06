@@ -24,7 +24,7 @@ import {
   type View,
   wheelFactor,
   zoomAt,
-} from "@/registry/bases/radix/components/evidence-zoom-logic";
+} from "@/registry/bases/radix/components/zoom-pan-logic";
 
 const OWNS_SPACE =
   "input,textarea,select,button,a[href],summary,[contenteditable=''],[contenteditable='true']," +

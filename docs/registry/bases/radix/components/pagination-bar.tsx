@@ -39,7 +39,7 @@ type PaginationBarProps = {
   pageSizes?: readonly number[];
   onPageChange: (page: number) => void;
   onPageSizeChange?: (pageSize: number) => void;
-  /** Plural noun for the range label and aria-label, e.g. "teams". */
+  /** Plural noun for the range label and aria-label, e.g. "items". */
   label?: string;
   /** Request in flight: keeps prior rows visible, disables controls, sets aria-busy. */
   busy?: boolean;

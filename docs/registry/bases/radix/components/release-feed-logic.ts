@@ -34,7 +34,7 @@ export const RELEASE_TYPES: Record<
 
 export type ReleaseFilters = { q: string; types: readonly ReleaseType[] };
 
-// A release that never had items is matched by its title and description.
+// A release with no items is matched by its title and description; it has no type to match.
 export function filterReleases(
   releases: readonly Release[],
   { q, types }: ReleaseFilters,
@@ -54,8 +54,6 @@ export function filterReleases(
           (i.body?.toLowerCase().includes(needle) ?? false)),
     );
     if (items.length > 0) out.push({ ...r, items });
-    // A release told only by its own title and description (the API's
-    // version notes carry no items): match its words; it has no type to match.
     else if (r.items.length === 0 && types.length === 0) {
       const words = `${r.title ?? ""} ${r.description ?? ""}`.toLowerCase();
       if (needle === "" || versionHit || words.includes(needle)) out.push(r);

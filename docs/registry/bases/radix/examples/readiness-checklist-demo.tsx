@@ -5,43 +5,29 @@ export default function ReadinessChecklistDemo() {
     <ReadinessChecklist
       className="w-full max-w-lg"
       title="Launch checklist"
-      readyText="Ready to go live"
+      readyText="Ready to launch"
       items={[
+        { id: "email", state: "done", label: "Verify email" },
         {
-          id: "window",
-          state: "done",
-          label: "Registration window configured",
-          detail: "Opens 1 Mar, closes 15 Mar",
-        },
-        {
-          id: "rules",
-          state: "done",
-          label: "Rules published",
-        },
-        {
-          id: "teams",
+          id: "team",
           state: "warn",
-          label: "Team count below target",
-          detail: "28 of 32 teams registered",
-          action: { label: "View teams", href: "#" },
+          label: "Invite teammates",
+          detail: "2 of 5 seats filled",
+          action: { label: "Invite", href: "#" },
         },
         {
-          id: "venue",
+          id: "billing",
           state: "blocked",
-          label: "Venue not confirmed",
-          detail: "Add a venue before publishing the schedule",
-          action: { label: "Fix", ariaLabel: "Add a venue", onClick: () => {} },
+          label: "Add payment method",
+          detail: "Add a payment method before launching",
+          action: {
+            label: "Fix",
+            ariaLabel: "Add a payment method",
+            onClick: () => {},
+          },
         },
-        {
-          id: "stream",
-          state: "pending",
-          label: "Stream details added",
-        },
-        {
-          id: "sponsors",
-          state: "skipped",
-          label: "Sponsor logos uploaded",
-        },
+        { id: "domain", state: "pending", label: "Connect a domain" },
+        { id: "sample", state: "skipped", label: "Import sample data" },
       ]}
     />
   );

@@ -2,9 +2,9 @@ export type MapTarget = {
   key: string;
   label: string;
   required?: boolean;
-  /** Heading the target is listed under in the picker ("Team", "Player"). */
+  /** Heading the target is listed under in the picker ("Contact", "Company"). */
   group?: string;
-  /** Many columns may map here (e.g. "New Custom field · Text"); never "matched twice". */
+  /** Many columns may map here (e.g. "New custom field"); never "matched twice". */
   many?: boolean;
 };
 

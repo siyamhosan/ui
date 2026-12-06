@@ -20,15 +20,15 @@ import { JobProgress } from "@/components/job-progress";
 
 ```tsx
 <JobProgress
-  counts={{ total: 1200, sent: 640, failed: 12 }}
+  counts={{ total: 1200, succeeded: 640, failed: 12 }}
   perMinute={120}
-  label="Invitations"
+  label="Import"
 />
 ```
 
 ## Counts
 
-`counts` has `total`, `sent` and optional `failed` and `cancelled`. Values are clamped, so a bad payload cannot overflow the bar. The legend shows every count in words, so colour is never the only cue.
+`counts` has `total`, `succeeded` and optional `failed` and `cancelled`. Values are clamped, so a bad payload cannot overflow the bar. The legend shows every count in words, so colour is never the only cue.
 
 ## State
 
@@ -40,4 +40,4 @@ The state badge is worked out from the counts: queued, running, completed, compl
 
 ## Wording
 
-`words` renames the legend entries for jobs that are not sends, for example `{ sent: "Approved", failed: "Needs a look" }`. `label` is the accessible name of the bar.
+`words` renames the legend entries for other kinds of job, for example `{ succeeded: "Imported", failed: "Skipped" }`. `label` is the accessible name of the bar.

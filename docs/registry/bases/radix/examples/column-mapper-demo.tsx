@@ -9,27 +9,27 @@ import {
 } from "@/registry/bases/radix/components/column-mapper";
 
 const TARGETS: MapTarget[] = [
-  { key: "team", label: "Team name", required: true },
+  { key: "name", label: "Full name", required: true },
   { key: "email", label: "Contact email", required: true },
-  { key: "tag", label: "Tag" },
+  { key: "company", label: "Company" },
   { key: "city", label: "City" },
 ];
 
 const INITIAL: MapColumn[] = [
   {
-    source: "Team",
-    samples: ["Red Wolves", "Night Owls"],
+    source: "Name",
+    samples: ["Ada Lovelace", "Alan Turing"],
     autoMatched: true,
-    target: "team",
+    target: "name",
   },
   {
-    source: "Contact",
-    samples: ["cap@wolves.example", "lead@owls.example"],
+    source: "Email",
+    samples: ["ada@example.com", "alan@example.com"],
     target: null,
   },
   {
     source: "Notes",
-    samples: ["Late sign-up", "Needs a referee"],
+    samples: ["Met at the conference", "Follow up in May"],
     target: null,
   },
 ];

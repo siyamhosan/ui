@@ -1,9 +1,8 @@
 "use client";
 
-import type { EvidenceItem } from "@/registry/bases/radix/components/evidence-viewer-logic";
-
 import {
   ImageLightbox,
+  type LightboxImage,
   useImageLightbox,
 } from "@/registry/bases/radix/components/image-lightbox";
 
@@ -12,28 +11,23 @@ function svg(color: string, label: string) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(s)}`;
 }
 
-const ITEMS: EvidenceItem[] = [
+const IMAGES: LightboxImage[] = [
   {
     id: "front",
-    kind: "image",
-    name: "front.svg",
     src: svg("#0284c7", "Front"),
-    caption: "Shelf A, photographed on arrival",
-    uploadedBy: "Sam Lee",
-    meta: { width: 800, height: 500 },
+    alt: "Front view",
+    title: "front.svg",
+    meta: (
+      <dl className="grid gap-1">
+        <dt className="text-xs text-muted-foreground">Caption</dt>
+        <dd>Shelf A, photographed on arrival</dd>
+        <dt className="text-xs text-muted-foreground">Size</dt>
+        <dd>800 × 500</dd>
+      </dl>
+    ),
   },
-  {
-    id: "back",
-    kind: "image",
-    name: "back.svg",
-    src: svg("#16a34a", "Back"),
-  },
-  {
-    id: "side",
-    kind: "image",
-    name: "side.svg",
-    src: svg("#d97706", "Side"),
-  },
+  { id: "back", src: svg("#16a34a", "Back"), alt: "Back view" },
+  { id: "side", src: svg("#d97706", "Side"), alt: "Side view" },
 ];
 
 export default function ImageLightboxDemo() {
@@ -41,16 +35,20 @@ export default function ImageLightboxDemo() {
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
-      {ITEMS.map((item, i) => (
+      {IMAGES.map((image, i) => (
         <button
-          key={item.id}
+          key={image.id}
           type="button"
-          aria-label={`Open ${item.name}`}
-          onClick={(e) => lightbox.show(ITEMS, i, e.currentTarget)}
+          aria-label={`Open ${image.alt}`}
+          onClick={(e) => lightbox.show(IMAGES, i, e.currentTarget)}
           className="overflow-hidden rounded-lg border border-edge shadow-[var(--depth-sm)] outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
         >
           {/* Data URLs cannot go through next/image. */}
-          <img src={item.src} alt="" className="block h-24 w-36 object-cover" />
+          <img
+            src={image.src}
+            alt=""
+            className="block h-24 w-36 object-cover"
+          />
         </button>
       ))}
       <ImageLightbox {...lightbox.props} />

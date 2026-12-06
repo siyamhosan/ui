@@ -11,7 +11,7 @@ export default function EntityAvatarDemo() {
         <EntityAvatar name="Ben Okafor" size="sm" />
         <EntityAvatar name="Chen Wei" size="md" />
         <EntityAvatar name="Dara Novak" size="lg" />
-        <EntityAvatar name="Night Owls" size="xl" shape="square" />
+        <EntityAvatar name="Acme Studio" size="xl" shape="square" />
         <EntityAvatar name="Unknown" size="lg" fallback="muted" />
       </div>
       <AvatarStack

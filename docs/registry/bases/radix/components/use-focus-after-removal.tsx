@@ -4,7 +4,8 @@ import { type RefObject, useCallback, useEffect, useState } from "react";
 
 import { focusIndexAfterRemoval } from "@/registry/bases/radix/components/focus-after-removal-logic";
 
-const ROW = '[data-slot="action-row"]';
+const DEFAULT_ROW = '[data-slot="row"]';
+const defaultAnnounce = (name: string) => `Removed ${name}`;
 const FOCUSABLE =
   'button:not([disabled]), a[href], [role="combobox"]:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -18,10 +19,16 @@ export function useFocusAfterRemoval({
   listRef,
   containerRef,
   count,
+  rowSelector = DEFAULT_ROW,
+  announce = defaultAnnounce,
 }: {
   listRef: RefObject<HTMLElement | null>;
   containerRef: RefObject<HTMLElement | null>;
   count: number;
+  /** CSS selector that matches each row inside the list. */
+  rowSelector?: string;
+  /** Builds the screen reader message for a removed item. */
+  announce?: (name: string) => string;
 }) {
   const [pending, setPending] = useState<{
     index: number;
@@ -32,9 +39,9 @@ export function useFocusAfterRemoval({
   const noteRemoval = useCallback(
     (index: number, name: string) => {
       setPending({ index, count });
-      setSpoken((s) => ({ text: `Removed ${name}`, n: s.n + 1 }));
+      setSpoken((s) => ({ text: announce(name), n: s.n + 1 }));
     },
-    [count],
+    [count, announce],
   );
 
   useEffect(() => {
@@ -43,11 +50,11 @@ export function useFocusAfterRemoval({
     const row =
       target === null
         ? null
-        : listRef.current?.querySelectorAll<HTMLElement>(ROW)[target];
+        : listRef.current?.querySelectorAll<HTMLElement>(rowSelector)[target];
     const control = row?.querySelector<HTMLElement>(FOCUSABLE);
     (control ?? containerRef.current)?.focus();
     setPending(null);
-  }, [pending, count, listRef, containerRef]);
+  }, [pending, count, listRef, containerRef, rowSelector]);
 
   return {
     announcement: freshAnnouncement(spoken.text, spoken.n),

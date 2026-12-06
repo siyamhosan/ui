@@ -20,7 +20,7 @@ export const STATUS: Record<
 > = {
   queued: { tone: "neutral", bar: "default", label: "Queued" },
   running: { tone: "info", bar: "info", label: "Running" },
-  succeeded: { tone: "success", bar: "success", label: "Done" },
+  succeeded: { tone: "success", bar: "success", label: "Succeeded" },
   failed: { tone: "error", bar: "error", label: "Failed" },
 };
 

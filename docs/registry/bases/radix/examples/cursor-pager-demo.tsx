@@ -14,8 +14,8 @@ export default function CursorPagerDemo() {
   return (
     <CursorPager
       className="w-full max-w-xl"
-      label="audit events"
-      summary={`Events ${offset + 1}-${to}, newest first`}
+      label="items"
+      summary={`Items ${offset + 1}-${to}, newest first`}
       hasNewer={offset > 0}
       hasOlder={to < TOTAL}
       pageSize={size}

@@ -14,23 +14,21 @@ const FINDINGS: Finding[] = [
   {
     id: "2",
     severity: "error",
-    message: "Captain is missing",
-    detail: "Every team needs a captain before check-in.",
+    message: "Image is missing alt text",
     action: (
       <Button size="sm" variant="outline">
-        Assign
+        Fix
       </Button>
     ),
   },
   {
     id: "3",
     severity: "warning",
-    message: "Roster has 4 players",
-    detail: "The format needs at least 5.",
+    message: "Page title is longer than 60 characters",
   },
   { id: "4", severity: "warning", message: "Contact email not verified" },
-  { id: "5", severity: "info", message: "Team has no description" },
-  { id: "6", severity: "info", message: "No social links added" },
+  { id: "5", severity: "info", message: "No meta description" },
+  { id: "6", severity: "info", message: "Favicon uses a low-resolution PNG" },
 ];
 
 export default function FindingsListDemo() {

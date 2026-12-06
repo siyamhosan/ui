@@ -1,7 +1,7 @@
 ---
 base: radix
 title: Schedule Timeline
-description: A time axis with bars across one or more lanes, such as stages or pitches, with a now line and overlap warnings.
+description: A time axis with bars across one or more lanes, such as rooms, people or machines, with a now line and overlap warnings.
 ---
 
 <ComponentTabs name="schedule-timeline-demo" />
@@ -20,7 +20,7 @@ import { ScheduleTimeline } from "@/components/schedule-timeline";
 
 ```tsx
 <ScheduleTimeline
-  lanes={[{ id: "main", label: "Main stage", items }]}
+  lanes={[{ id: "main", label: "Room A", items }]}
   windowStart="2026-11-02T06:00:00Z"
   windowEnd="2026-11-02T16:00:00Z"
   timezone="UTC"
@@ -33,7 +33,7 @@ Each lane has a `label` and its `items`. Overlapping bars stack inside their lan
 
 ## Overlaps
 
-Two staggered items are normal and show nothing. Items running at once in a lane count as an overlap from `overlapAt` (default 3). The bars get a warning icon and a dashed edge, and the lane gets a line such as "3 matches run at the same time". `itemNoun` names the items in that line.
+Two staggered items are normal and show nothing. Items running at once in a lane count as an overlap from `overlapAt` (default 3). The bars get a warning icon and a dashed edge, and the lane gets a line such as "3 sessions run at the same time". `itemNoun` names the items in that line.
 
 ## Several days
 
@@ -45,7 +45,11 @@ Pass `days` to put days side by side, one column per day with its own axis. A ba
 
 ## Groups
 
-Lane `groups` add heading columns, such as a phase and then a day, that span the lanes under them. List them outermost first.
+Lane `groups` add heading columns, such as a floor and then a day, that span the lanes under them. List them outermost first.
+
+## Time of day tint
+
+`showSky` tints the axis by time of day and marks sunrise, noon, sunset and midnight on the tick labels. It is off by default.
 
 ## Bars
 

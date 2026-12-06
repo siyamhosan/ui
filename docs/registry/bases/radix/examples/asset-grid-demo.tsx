@@ -16,7 +16,7 @@ const BANNER = `data:image/svg+xml,${encodeURIComponent(
 const assets: Asset[] = [
   {
     id: "1",
-    title: "Spring Cup banner",
+    title: "Launch banner",
     kind: "image",
     url: BANNER,
     sizeBytes: 482_000,

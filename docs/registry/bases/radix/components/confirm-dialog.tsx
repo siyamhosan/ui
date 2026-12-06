@@ -36,9 +36,9 @@ import {
   OutcomeStage,
 } from "@/registry/bases/radix/components/outcome-panel";
 import {
-  type ReasonPreset,
-  ReasonPresets,
-} from "@/registry/bases/radix/components/reason-presets";
+  type TextPreset,
+  TextPresets,
+} from "@/registry/bases/radix/components/text-presets";
 import { useOutcomeFlow } from "@/registry/bases/radix/components/use-outcome-flow";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import {
@@ -56,7 +56,7 @@ import { Textarea } from "@/registry/bases/radix/ui/textarea";
 
 export type ConfirmImpact = {
   label: ReactNode;
-  /** Quiet second line or trailing detail, e.g. "3 matches scheduled". */
+  /** Quiet second line or trailing detail, e.g. "3 items affected". */
   detail?: ReactNode;
   icon?: ReactNode;
 };
@@ -72,7 +72,7 @@ export type ConfirmDialogProps = OutcomeOverrides & {
   destructive?: boolean;
   /** External pending flag (e.g. mutation.isPending). Combined with the internal one. */
   loading?: boolean;
-  /** The confirm button's label while it runs, e.g. "Seating 16,758 teams…". */
+  /** The confirm button's label while it runs, e.g. "Deleting 12 files…". */
   pendingLabel?: ReactNode;
   /** A line shown while it runs: what is happening and roughly how long it takes. */
   pendingNote?: ReactNode;
@@ -85,9 +85,9 @@ export type ConfirmDialogProps = OutcomeOverrides & {
     label?: string;
     placeholder?: string;
     required?: boolean;
-    /** Ready-made reasons shown as chips above the field; each adds one line. */
-    presets?: readonly ReasonPreset[];
-    /** Heading of the chips. Default "Ready-made reasons". */
+    /** Quick add shown as chips above the field; each adds one line. */
+    presets?: readonly TextPreset[];
+    /** Heading of the chips. Default "Quick add". */
     presetsLabel?: string;
   };
   /** Called with the trimmed reason text on every edit (and "" on reset). */
@@ -392,7 +392,7 @@ export function ConfirmDialog({
               </div>
             ) : null}
             {reason?.presets?.length ? (
-              <ReasonPresets
+              <TextPresets
                 presets={reason.presets}
                 label={reason.presetsLabel}
                 value={note}

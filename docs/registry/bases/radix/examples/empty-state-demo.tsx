@@ -1,13 +1,13 @@
 "use client";
 
-import { InboxIcon } from "lucide-react";
+import { InboxIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 
 import {
   EmptyState,
   NoResultsState,
-  PrimaryButton,
 } from "@/registry/bases/radix/components/empty-state";
+import { Button } from "@/registry/bases/radix/ui/button";
 
 export default function EmptyStateDemo() {
   const [filters, setFilters] = useState(2);
@@ -18,7 +18,12 @@ export default function EmptyStateDemo() {
         icon={InboxIcon}
         title="No projects yet"
         description="Projects you create show up here."
-        actions={<PrimaryButton size="sm">New project</PrimaryButton>}
+        actions={
+          <Button size="sm">
+            <PlusIcon aria-hidden />
+            New project
+          </Button>
+        }
       />
       {filters > 0 ? (
         <NoResultsState activeCount={filters} onClear={() => setFilters(0)} />
@@ -27,9 +32,9 @@ export default function EmptyStateDemo() {
           title="Filters cleared"
           description="All results are showing again."
           actions={
-            <PrimaryButton size="sm" icon={null} onClick={() => setFilters(2)}>
+            <Button size="sm" onClick={() => setFilters(2)}>
               Apply filters again
-            </PrimaryButton>
+            </Button>
           }
         />
       )}

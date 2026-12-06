@@ -25,7 +25,7 @@ import { VirtualTable } from "@/components/virtual-table";
   row={(index) => rows[index]}
   rowKey={(row) => row.id}
   columns={[
-    { key: "team", header: "Team", className: "w-40", cell: (row) => row.team },
+    { key: "name", header: "Name", className: "w-40", cell: (row) => row.name },
     { key: "city", header: "City", cell: (row) => row.city },
   ]}
 />

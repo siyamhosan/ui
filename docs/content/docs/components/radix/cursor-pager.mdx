@@ -1,7 +1,7 @@
 ---
 base: radix
 title: Cursor Pager
-description: Newer and older buttons for feeds that have no page numbers or totals, such as audit logs.
+description: Newer and older buttons for feeds that have no page numbers or totals.
 ---
 
 <ComponentTabs name="cursor-pager-demo" />
@@ -20,8 +20,8 @@ import { CursorPager } from "@/components/cursor-pager";
 
 ```tsx
 <CursorPager
-  label="audit events"
-  summary="Showing 50 events"
+  label="items"
+  summary="Showing 50 items"
   hasNewer={Boolean(prevCursor)}
   hasOlder={Boolean(nextCursor)}
   onNewer={() => load(prevCursor)}

@@ -153,15 +153,7 @@ export function OneTimeSecret({
             {onAcknowledgedChange ? null : (
               <ReasonButton
                 size="sm"
-                reason={
-                  acked
-                    ? undefined
-                    : {
-                        field: "Confirmation",
-                        message: ACK_FIRST,
-                        focusId: `${id}-ack`,
-                      }
-                }
+                reason={acked ? undefined : ACK_FIRST}
                 onClick={onDismiss}
               >
                 Done

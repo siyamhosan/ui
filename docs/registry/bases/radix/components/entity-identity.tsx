@@ -24,7 +24,7 @@ const AVATAR_SIZE: Record<keyof typeof TEXT, EntityAvatarSize> = {
   lg: "xl",
 };
 
-export function externalLinkProps(external?: boolean) {
+function externalLinkProps(external?: boolean) {
   return external
     ? ({ target: "_blank", rel: "noopener noreferrer" } as const)
     : {};

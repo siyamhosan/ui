@@ -1,20 +1,14 @@
 import type { ComponentType, ReactNode } from "react";
 
 import {
-  genericStatusRegistry,
   statusLabel,
-  type StatusRegistry,
   type StatusTone,
 } from "@/registry/bases/radix/components/status-tone-logic";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { Badge, TONE_VAR } from "@/registry/bases/radix/ui/badge";
 
-export type { StatusRegistry, StatusTone };
-export {
-  createStatusRegistry,
-  genericStatusRegistry,
-  statusLabel,
-} from "@/registry/bases/radix/components/status-tone-logic";
+export type { StatusTone };
+export { statusLabel } from "@/registry/bases/radix/components/status-tone-logic";
 
 export function toneFromStatus<S extends string>(
   map: Partial<Record<S, StatusTone>>,
@@ -64,8 +58,6 @@ export function StatusDot({
 export function StatusBadge({
   tone,
   status,
-  domain = "generic",
-  registry = genericStatusRegistry,
   toneMap,
   label,
   icon: Icon,
@@ -77,10 +69,7 @@ export function StatusBadge({
 }: {
   tone?: StatusTone;
   status?: string;
-  /** With `status`: which domain of the registry to look in. */
-  domain?: string;
-  /** Registry built with `createStatusRegistry`; defaults to generic statuses. */
-  registry?: StatusRegistry;
+  /** Maps `status` to a tone; unmapped statuses are neutral. */
   toneMap?: Record<string, StatusTone>;
   label?: ReactNode;
   /** Replaces the dot. */
@@ -93,12 +82,7 @@ export function StatusBadge({
   className?: string;
 }) {
   const resolved: StatusTone =
-    tone ??
-    (status && toneMap
-      ? toneFromStatus(toneMap, status)
-      : status
-        ? registry.tone(domain, status)
-        : "neutral");
+    tone ?? (status && toneMap ? toneFromStatus(toneMap, status) : "neutral");
   const compact = density === "compact";
   return (
     <Badge

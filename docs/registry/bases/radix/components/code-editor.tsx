@@ -22,9 +22,6 @@ import { Label } from "@/registry/bases/radix/ui/label";
 
 export type CodeEditorLanguage = "typescript" | "json";
 
-/** @deprecated Use `CodeEditorLanguage`. */
-export type MapperSourceEditorLanguage = CodeEditorLanguage;
-
 export type CodeEditorProps = {
   label: string;
   htmlName: string;
@@ -41,9 +38,6 @@ export type CodeEditorProps = {
   isInvalid?: boolean;
 };
 
-/** @deprecated Use `CodeEditorProps`. */
-export type MapperSourceEditorProps = CodeEditorProps;
-
 export type ExpandableCodeEditorProps = {
   label: string;
   htmlName: string;
@@ -59,9 +53,6 @@ export type ExpandableCodeEditorProps = {
   ariaDescribedBy?: string;
   isInvalid?: boolean;
 };
-
-/** @deprecated Use `ExpandableCodeEditorProps`. */
-export type MapperSourceEditorFieldProps = ExpandableCodeEditorProps;
 
 const lineHeightPx = 20;
 const editorPaddingPx = 12;
@@ -341,9 +332,3 @@ export function ExpandableCodeEditor({
     </>
   );
 }
-
-/** @deprecated Use `CodeEditor`. */
-export const MapperSourceEditor = CodeEditor;
-
-/** @deprecated Use `ExpandableCodeEditor`. */
-export const MapperSourceEditorField = ExpandableCodeEditor;

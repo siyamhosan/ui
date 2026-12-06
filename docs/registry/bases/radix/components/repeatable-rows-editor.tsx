@@ -269,8 +269,7 @@ export function RepeatableRowsEditor<T extends RowKeyed>({
               <li
                 key={row.id}
                 ref={register(row.id)}
-                // The shared focus-after-removal hook finds rows by this slot.
-                data-slot="action-row"
+                data-slot="row"
                 onKeyDown={(e) => onRowKeyDown(e, row, i)}
                 className={cn(
                   "min-w-0",

@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { RowActions } from "@/registry/bases/radix/components/row-actions";
 
-const DOMAINS = ["play.example.test", "cup.example.test"];
+const DOMAINS = ["app.example.test", "docs.example.test"];
 
 export default function RowActionsDemo() {
   const [removed, setRemoved] = useState<string[]>([]);
@@ -43,7 +43,7 @@ export default function RowActionsDemo() {
                     {
                       id: "primary",
                       label: "Make primary",
-                      disabledReason: domain.startsWith("play")
+                      disabledReason: domain.startsWith("app")
                         ? "Already primary."
                         : undefined,
                       onSelect: () => setLog(`${domain} is now primary.`),
@@ -61,7 +61,6 @@ export default function RowActionsDemo() {
                       },
                       onSelect: () => {
                         setRemoved((r) => [...r, domain]);
-                        return `${domain} removed.`;
                       },
                     },
                   ]

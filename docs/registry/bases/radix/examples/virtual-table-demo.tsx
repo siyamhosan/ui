@@ -11,9 +11,9 @@ import {
 
 type Registration = {
   id: number;
-  team: string;
+  name: string;
   city: string;
-  players: number;
+  members: number;
   status: "confirmed" | "pending" | "cancelled";
 };
 
@@ -28,20 +28,20 @@ const TONE: Record<Registration["status"], StatusTone> = {
 
 const registration = (index: number): Registration => ({
   id: index + 1,
-  team: `Team ${String(index + 1).padStart(4, "0")}`,
+  name: `Project ${String(index + 1).padStart(4, "0")}`,
   city: CITIES[index % CITIES.length] ?? "",
-  players: 5 + (index % 4),
+  members: 5 + (index % 4),
   status: STATUSES[index % STATUSES.length] ?? "pending",
 });
 
 const COLUMNS: VirtualColumn<Registration>[] = [
-  { key: "team", header: "Team", className: "w-40", cell: (r) => r.team },
+  { key: "name", header: "Name", className: "w-40", cell: (r) => r.name },
   { key: "city", header: "City", className: "w-32", cell: (r) => r.city },
   {
-    key: "players",
-    header: "Players",
+    key: "members",
+    header: "Members",
     className: "w-24",
-    cell: (r) => r.players,
+    cell: (r) => r.members,
   },
   {
     key: "status",

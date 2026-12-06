@@ -4,38 +4,42 @@ const releases = [
   {
     version: "2.5.0",
     pending: true,
-    title: "Bracket editor",
+    title: "Board editor",
     items: [
       {
         id: "a",
         type: "feature",
-        title: "Drag teams between bracket slots",
-        body: "Seeds update as you drop.",
+        title: "Drag cards between columns",
+        body: "Order updates as you drop.",
       },
     ],
   },
   {
     version: "2.4.0",
     releasedAt: "2026-03-10T12:00:00Z",
-    title: "Faster schedules",
-    description: "Schedules build faster and handle venue conflicts.",
+    title: "Faster reports",
+    description: "Reports build faster and handle sharing conflicts.",
     items: [
       {
         id: "b",
         type: "feature",
-        title: "Publish schedules to teams by email",
+        title: "Send reports to members by email",
       },
       {
         id: "c",
         type: "improvement",
-        title: "Venue conflicts are listed before you publish",
+        title: "Sharing conflicts are listed before you send",
       },
       {
         id: "d",
         type: "fix",
-        title: "Match times shifted by an hour in March",
+        title: "Report times shifted by an hour in March",
       },
-      { id: "e", type: "fix", title: "Duplicate team names are now rejected" },
+      {
+        id: "e",
+        type: "fix",
+        title: "Duplicate member names are now rejected",
+      },
     ],
   },
   {

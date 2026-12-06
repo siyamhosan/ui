@@ -1,7 +1,6 @@
 "use client";
 
 import { ImageOffIcon } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/registry/bases/radix/lib/utils";
@@ -12,7 +11,7 @@ const ASPECT = {
   square: "aspect-square",
   video: "aspect-video",
   wide: "aspect-[3/1]",
-  /** 3:4, a player photo at card size. */
+  /** 3:4, a portrait photo at card size. */
   portrait: "aspect-[3/4]",
   /** Natural ratio of the image; the box grows to fit (logos of unknown shape). */
   auto: "",
@@ -123,13 +122,13 @@ export function ExternalImageThumb({
     "rounded-[inherit] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
   if (href)
     return (
-      <Link
+      <a
         href={href}
         aria-label={alt || undefined}
         className={cn("inline-block", focus)}
       >
         {box}
-      </Link>
+      </a>
     );
   if (onClick)
     return (

@@ -20,11 +20,11 @@ import { ColumnPicker, useColumnVisibility } from "@/components/column-picker";
 
 ```tsx
 const choices = [
-  { key: "name", label: "Team", locked: true },
+  { key: "name", label: "Name", locked: true },
   { key: "city", label: "City" },
 ];
 
-const visibility = useColumnVisibility("teams-table", choices);
+const visibility = useColumnVisibility("projects-table", choices);
 
 <ColumnPicker choices={choices} visibility={visibility} />
 <MyTable columns={visibility.pick(columns)} />
@@ -36,4 +36,4 @@ A `locked` choice is always shown, so rows can still be told apart. A `hidden` c
 
 ## Storage
 
-`useColumnVisibility` keeps the choice in `localStorage` under the key you pass, prefixed with `column-picker:`. The stored choice is read after mount, so the server and the first client render both use the defaults. A column added later starts at its default instead of hidden. If storage is blocked, the choice lasts until the page is left.
+`useColumnVisibility` keeps the choice in `localStorage` under the key you pass. Pass a third argument with `getItem` and `setItem`, such as `sessionStorage`, to store it elsewhere. The stored choice is read after mount, so the server and the first client render both use the defaults. A column added later starts at its default instead of hidden. If storage is blocked, the choice lasts until the page is left.

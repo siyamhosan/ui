@@ -20,12 +20,12 @@ import { ProgressTask } from "@/components/progress-task";
 
 ```tsx
 <ProgressTask
-  title="Publishing schedule"
+  title="Deploying"
   status="running"
   percent={60}
   steps={[
-    { id: "1", label: "Validate fixtures", state: "done" },
-    { id: "2", label: "Notify teams", state: "running" },
+    { id: "1", label: "Install", state: "done" },
+    { id: "2", label: "Build", state: "running" },
   ]}
 />
 ```
@@ -34,7 +34,7 @@ import { ProgressTask } from "@/components/progress-task";
 
 `status` is `queued`, `running`, `succeeded` or `failed`. It sets the badge and the bar tone. A succeeded task always shows 100% and a queued one 0%.
 
-Leave out `percent` while running for an indeterminate bar. Use `statusLabel` to change the badge wording when the server's status has no match, such as "Dry run complete".
+Leave out `percent` while running for an indeterminate bar. Use `statusLabel` to change the badge wording when the server's status has no match, such as "Partially complete".
 
 ## Steps
 

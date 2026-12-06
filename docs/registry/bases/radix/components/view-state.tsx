@@ -137,7 +137,7 @@ export function ViewSkeleton({
 }
 
 export type ViewStateProps = {
-  /** Plural noun for announcements and default copy, e.g. "teams". */
+  /** Plural noun for announcements and default copy, e.g. "projects". */
   label: string;
   /** Items available to render. 0 hands control to the loading/error/empty rungs. */
   count: number;

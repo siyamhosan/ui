@@ -9,10 +9,10 @@ import {
   itemAccessibleName,
   type SectionNavItem,
   visibleItems,
-} from "@/registry/bases/radix/components/section-nav-logic";
+} from "@/registry/bases/radix/components/section-tabs-nav-logic";
 import { cn } from "@/registry/bases/radix/lib/utils";
 
-export type { SectionNavItem } from "@/registry/bases/radix/components/section-nav-logic";
+export type { SectionNavItem } from "@/registry/bases/radix/components/section-tabs-nav-logic";
 
 const COUNT_TONE = {
   warning: "bg-[color:var(--warning-soft)] text-foreground",
@@ -22,7 +22,7 @@ const COUNT_TONE = {
 export type SectionTabsNavProps = {
   items: readonly SectionNavItem[];
   activeKey: string;
-  /** Required: names the landmark ("Communications sections"). */
+  /** Required: names the landmark ("Project sections"). */
   "aria-label": string;
   /** `underline` is a tab strip; `rail` is a vertical list from lg up and a strip below. */
   variant?: "underline" | "rail";

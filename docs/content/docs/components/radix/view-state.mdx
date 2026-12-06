@@ -20,13 +20,13 @@ import { ViewSkeleton, ViewState } from "@/components/view-state";
 
 ```tsx
 <ViewState
-  label="teams"
-  count={teams.length}
+  label="projects"
+  count={projects.length}
   loading={isLoading}
   error={error?.message}
   onRetry={refetch}
 >
-  <TeamList teams={teams} />
+  <ProjectList projects={projects} />
 </ViewState>
 ```
 
@@ -34,7 +34,7 @@ import { ViewSkeleton, ViewState } from "@/components/view-state";
 
 `ViewState` picks one rung from your props.
 
-1. With `count` above zero it shows the children. If `error` is also set, it keeps the data and adds a warning banner, "Could not refresh teams".
+1. With `count` above zero it shows the children. If `error` is also set, it keeps the data and adds a warning banner, "Could not refresh projects".
 2. With no items and `loading`, it shows a skeleton.
 3. With no items and `error`, it shows an error state with Retry when `onRetry` is set.
 4. With no items and `noResults`, it shows a no-results state with a clear button.
@@ -60,4 +60,4 @@ The empty, no-results and error states draw a dashed frame. Pass `bordered={fals
 
 ## Accessibility
 
-One polite live region announces changes, such as "Loading teams" and "No teams match your filters", and the root sets `aria-busy` while loading or fetching.
+One polite live region announces changes, such as "Loading projects" and "No projects match your filters", and the root sets `aria-busy` while loading or fetching.

@@ -7,16 +7,18 @@ import {
 } from "@/registry/bases/radix/components/column-mapper-logic";
 
 const targets: MapTarget[] = [
-  { key: "teamName", label: "Team name", required: true },
-  { key: "captainEmail", label: "Captain email", required: true },
+  { key: "fullName", label: "Full name", required: true },
+  { key: "workEmail", label: "Owner email", required: true },
   { key: "tag", label: "Tag" },
 ];
 
 describe("column mapper logic", () => {
   test("auto-matches by key or label, ignoring case and punctuation", () => {
-    expect(autoMatch(["Team Name", "captain_email", "Notes"], targets)).toEqual(
-      { "Team Name": "teamName", captain_email: "captainEmail", Notes: null },
-    );
+    expect(autoMatch(["Full Name", "work_email", "Notes"], targets)).toEqual({
+      "Full Name": "fullName",
+      work_email: "workEmail",
+      Notes: null,
+    });
   });
   test("non-ASCII and blank headers do not auto-match wrongly", () => {
     const t: MapTarget[] = [
@@ -39,23 +41,23 @@ describe("column mapper logic", () => {
   test("reports missing required and duplicate targets", () => {
     const r = analyzeMapping(
       [
-        { source: "a", samples: [], target: "teamName" },
-        { source: "b", samples: [], target: "teamName" },
+        { source: "a", samples: [], target: "fullName" },
+        { source: "b", samples: [], target: "fullName" },
         { source: "c", samples: [], target: null },
       ],
       targets,
     );
     expect(r.mapped).toBe(2);
     expect(r.skipped).toBe(1);
-    expect(r.missingRequired.map((t) => t.key)).toEqual(["captainEmail"]);
-    expect(r.duplicates).toEqual({ teamName: ["a", "b"] });
+    expect(r.missingRequired.map((t) => t.key)).toEqual(["workEmail"]);
+    expect(r.duplicates).toEqual({ fullName: ["a", "b"] });
     expect(r.ready).toBe(false);
   });
   test("a target that takes many columns is never matched twice", () => {
     const r = analyzeMapping(
       [
-        { source: "a", samples: [], target: "teamName" },
-        { source: "b", samples: [], target: "captainEmail" },
+        { source: "a", samples: [], target: "fullName" },
+        { source: "b", samples: [], target: "workEmail" },
         { source: "region", samples: [], target: "custom:text" },
         { source: "country", samples: [], target: "custom:text" },
       ],
@@ -68,8 +70,8 @@ describe("column mapper logic", () => {
     expect(
       analyzeMapping(
         [
-          { source: "a", samples: [], target: "teamName" },
-          { source: "b", samples: [], target: "captainEmail" },
+          { source: "a", samples: [], target: "fullName" },
+          { source: "b", samples: [], target: "workEmail" },
         ],
         targets,
       ).ready,

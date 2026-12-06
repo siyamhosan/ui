@@ -3,8 +3,10 @@
 import { CheckIcon, CircleAlertIcon } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
-import type { Reason } from "@/registry/bases/radix/components/blocker-logic";
-
+import {
+  type Reason,
+  reasonText,
+} from "@/registry/bases/radix/components/blocker-logic";
 import { ReasonButton } from "@/registry/bases/radix/components/disabled-reason";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { Button } from "@/registry/bases/radix/ui/button";
@@ -99,7 +101,7 @@ export function OutcomePanel({
           // The result replaces the focused control, so keep keyboard focus inside the dialog.
           autoFocus={autoFocus}
           variant={error ? "outline" : "default"}
-          reason={primary.reason}
+          reason={reasonText(primary.reason)}
           onClick={primary.onClick}
         >
           {primary.label}

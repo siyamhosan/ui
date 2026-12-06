@@ -6,11 +6,11 @@ const IMAGE = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 export default function ExternalImageThumbDemo() {
   return (
     <div className="flex flex-wrap items-end justify-center gap-4">
-      <ExternalImageThumb src={IMAGE} alt="Team logo small" size="sm" />
-      <ExternalImageThumb src={IMAGE} alt="Team logo medium" size="md" />
-      <ExternalImageThumb src={IMAGE} alt="Team logo large" size="lg" />
-      <ExternalImageThumb src={IMAGE} alt="Night Owls" shape="circle" />
-      <ExternalImageThumb src={IMAGE} alt="Proof screenshot" aspect="video" />
+      <ExternalImageThumb src={IMAGE} alt="Logo small" size="sm" />
+      <ExternalImageThumb src={IMAGE} alt="Logo medium" size="md" />
+      <ExternalImageThumb src={IMAGE} alt="Logo large" size="lg" />
+      <ExternalImageThumb src={IMAGE} alt="Avatar" shape="circle" />
+      <ExternalImageThumb src={IMAGE} alt="Screenshot" aspect="video" />
       <ExternalImageThumb src={IMAGE} alt="Open logo" onClick={() => {}} />
       <ExternalImageThumb alt="No image" src={null} />
       <ExternalImageThumb

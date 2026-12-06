@@ -1,7 +1,7 @@
 ---
 base: radix
 title: Workspace Switcher
-description: Searchable pickers for a parent and child scope, such as an organisation and an event inside it.
+description: Searchable pickers for a parent and child scope, such as an organisation and a project inside it.
 ---
 
 <ComponentTabs name="workspace-switcher-demo" />
@@ -27,10 +27,10 @@ import { WorkspaceSwitcher } from "@/components/workspace-switcher";
     onChange: setOrgId,
   }}
   secondary={{
-    label: "Event",
-    items: events,
-    value: eventId,
-    onChange: setEventId,
+    label: "Project",
+    items: projects,
+    value: projectId,
+    onChange: setProjectId,
   }}
 />
 ```
@@ -41,7 +41,7 @@ The switcher is pure UI. You store the choice, and you clear the child when the 
 
 Each level has a `label`, `items`, `value` and `onChange`. An item has an `id`, a `label` and optionally a `description`, an `image` and `disabled`. `secondary` is optional.
 
-`emptyLabel` adds a selectable "none" row, such as "All events". `disabledReason` turns the picker off and shows why, for example while the parent has no children.
+`emptyLabel` adds a selectable "none" row, such as "All projects". `disabledReason` turns the picker off and shows why, for example while the parent has no children.
 
 ## Recents
 

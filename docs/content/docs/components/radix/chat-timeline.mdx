@@ -19,12 +19,12 @@ import { ChatTimeline } from "@/components/chat-timeline";
 ```
 
 ```tsx
-<ChatTimeline events={events} label="Messages with Crimson Lancers" />
+<ChatTimeline events={events} label="Messages with Maya" />
 ```
 
 ## Events
 
-`events` is oldest first and uses the `ChatEvent` type from `@/lib/chat-types`. A message is `text`, `image`, `file`, `notice` or `redacted`. Messages whose `sender.isTeam` is true sit on the right.
+`events` is oldest first and uses the exported `ChatEvent` type. A message is `text`, `image`, `file`, `notice` or `redacted`. Messages whose `sender.isOwn` is true sit on the right. Set `sender.badge` to show a label next to the sender's name.
 
 ## Scrolling
 
@@ -32,6 +32,6 @@ The list opens at the newest message and stays pinned there while the reader is 
 
 ## Media and replies
 
-`useMediaSrc` is a hook that turns a media address into a viewable URL. `onOpenImage` runs when a picture is clicked. `onReply` adds a Reply action on hover; leave it out to hide the action.
+`resolveMediaUrl` maps `media.url` to the URL to display; it defaults to using the URL as is. `onOpenImage` runs when a picture is clicked. `onReply` adds a Reply action on hover; leave it out to hide the action.
 
 The list needs a parent with a set height.

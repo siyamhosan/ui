@@ -44,7 +44,7 @@ export type SelectableListProps<T> = {
   followFocus?: boolean;
   /** Adds a local search box matching against this text per item. */
   searchText?: (item: T) => string;
-  /** Accessible name of the list and noun in the empty states, e.g. "teams". */
+  /** Accessible name of the list and noun in the empty states, e.g. "messages". */
   label: string;
   loading?: boolean;
   /** Failure message; replaces the rows with an error state. */

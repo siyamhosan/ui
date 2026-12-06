@@ -4,22 +4,22 @@ import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 
 import { EmptyState } from "@/registry/bases/radix/components/empty-state";
 import {
-  nextCardPosition,
-  tabStop,
-} from "@/registry/bases/radix/components/lifecycle-board-logic";
-import {
   StatusDot,
   type StatusTone,
 } from "@/registry/bases/radix/components/status-badge";
+import {
+  nextCardPosition,
+  tabStop,
+} from "@/registry/bases/radix/components/status-board-logic";
 import { cn } from "@/registry/bases/radix/lib/utils";
 import { Badge } from "@/registry/bases/radix/ui/badge";
 import { Skeleton } from "@/registry/bases/radix/ui/skeleton";
 
-export { groupByColumn } from "@/registry/bases/radix/components/lifecycle-board-logic";
+export { groupByColumn } from "@/registry/bases/radix/components/status-board-logic";
 
 export type BoardColumn = { key: string; label: string; tone?: StatusTone };
 
-export function LifecycleBoard<T>({
+export function StatusBoard<T>({
   columns,
   items,
   getKey,
@@ -39,11 +39,11 @@ export function LifecycleBoard<T>({
   renderCard(item: T): ReactNode;
   onSelect?(item: T): void;
   selectedKey?: string | null;
-  /** Accessible name of the board, e.g. "Matches by status". */
+  /** Accessible name of the board, e.g. "Tasks by status". */
   label: string;
   loading?: boolean;
   emptyColumnLabel?: string;
-  /** Sideways-scrolling single row (`scroll`) or a wrapping grid (`grid`) for boards with few stages. */
+  /** Sideways-scrolling single row (`scroll`) or a wrapping grid (`grid`) for boards with few columns. */
   layout?: "scroll" | "grid";
   className?: string;
 }) {
@@ -70,7 +70,7 @@ export function LifecycleBoard<T>({
       ref={root}
       aria-label={label}
       aria-busy={loading || undefined}
-      data-slot="lifecycle-board"
+      data-slot="status-board"
       data-layout={layout}
       className={cn(
         layout === "grid"

@@ -4,7 +4,7 @@ import {
   groupByColumn,
   nextCardPosition,
   tabStop,
-} from "@/registry/bases/radix/components/lifecycle-board-logic";
+} from "@/registry/bases/radix/components/status-board-logic";
 
 describe("nextCardPosition", () => {
   const counts = [2, 0, 3];

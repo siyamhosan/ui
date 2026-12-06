@@ -25,7 +25,7 @@ export type Option = {
   /** Leading avatar/logo image. Falls back to initials when `avatar` is set. */
   image?: string;
   avatar?: boolean;
-  /** Quiet trailing text, e.g. "12 teams" or "UTC+1". */
+  /** Quiet trailing text, e.g. "3 seats" or "UTC+1". */
   meta?: ReactNode;
   /** Trailing pill, e.g. "Live" or "New". */
   badge?: ReactNode;

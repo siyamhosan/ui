@@ -14,27 +14,27 @@ import {
 } from "@/registry/bases/radix/ui/table";
 
 const CHOICES = [
-  { key: "name", label: "Team", locked: true },
+  { key: "name", label: "Name", locked: true },
   { key: "city", label: "City" },
-  { key: "players", label: "Players" },
+  { key: "members", label: "Members" },
   { key: "created", label: "Created", hidden: true },
 ];
 
 const COLUMNS = [
-  { key: "name", header: "Team" },
+  { key: "name", header: "Name" },
   { key: "city", header: "City" },
-  { key: "players", header: "Players" },
+  { key: "members", header: "Members" },
   { key: "created", header: "Created" },
 ];
 
 const ROWS = [
-  { name: "Red Wolves", city: "Dhaka", players: "12", created: "12 Jan" },
-  { name: "Night Owls", city: "Sylhet", players: "9", created: "3 Feb" },
-  { name: "Blue Herons", city: "Khulna", players: "14", created: "21 Feb" },
+  { name: "Atlas", city: "Dhaka", members: "12", created: "12 Jan" },
+  { name: "Beacon", city: "Sylhet", members: "9", created: "3 Feb" },
+  { name: "Cobalt", city: "Khulna", members: "14", created: "21 Feb" },
 ];
 
 export default function ColumnPickerDemo() {
-  const visibility = useColumnVisibility("column-picker-demo", CHOICES);
+  const visibility = useColumnVisibility("projects-table", CHOICES);
   const columns = visibility.pick(COLUMNS);
   return (
     <div className="grid w-full max-w-xl gap-3">

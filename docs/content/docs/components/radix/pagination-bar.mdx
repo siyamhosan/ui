@@ -23,7 +23,7 @@ import { PaginationBar } from "@/components/pagination-bar";
   page={page}
   pageSize={25}
   total={412}
-  label="teams"
+  label="projects"
   onPageChange={setPage}
 />
 ```
@@ -32,7 +32,7 @@ import { PaginationBar } from "@/components/pagination-bar";
 
 Pass `total` and `pageSize` and the page count is derived, or pass `pageCount` directly. Without `total` the range reads "Page 3 of 9". `page` is 1-based.
 
-`label` is the plural noun for the list, such as "teams". It names the navigation, and the range uses it for an empty list or when there is no `pageSize`.
+`label` is the plural noun for the list, such as "projects". It names the navigation, and the range uses it for an empty list or when there is no `pageSize`.
 
 ## Page size
 

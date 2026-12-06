@@ -14,45 +14,45 @@ import {
 import { Avatar, AvatarFallback } from "@/registry/bases/radix/ui/avatar";
 import { Button } from "@/registry/bases/radix/ui/button";
 
-type Team = {
+type Project = {
   id: string;
   name: string;
   region: string;
-  players: number;
+  members: number;
   state: "Live" | "Approved" | "Waitlist";
   submitted: string;
 };
 
-const TEAMS: Team[] = [
+const PROJECTS: Project[] = [
   {
-    id: "tm_101",
-    name: "Red Wolves",
+    id: "pr_101",
+    name: "Harbor",
     region: "Europe",
-    players: 5,
+    members: 5,
     state: "Live",
     submitted: "2h ago",
   },
   {
-    id: "tm_102",
-    name: "Night Owls",
+    id: "pr_102",
+    name: "Atlas Docs",
     region: "Europe",
-    players: 6,
+    members: 6,
     state: "Approved",
     submitted: "Yesterday",
   },
   {
-    id: "tm_103",
-    name: "Sky Divers",
+    id: "pr_103",
+    name: "Nimbus API",
     region: "Asia",
-    players: 5,
+    members: 5,
     state: "Approved",
     submitted: "2 days ago",
   },
   {
-    id: "tm_104",
-    name: "Old Guard",
+    id: "pr_104",
+    name: "Legacy Site",
     region: "Americas",
-    players: 4,
+    members: 4,
     state: "Waitlist",
     submitted: "3 days ago",
   },
@@ -71,7 +71,7 @@ const initials = (name: string) =>
     .join("");
 
 export default function ListRowDemo() {
-  const [active, setActive] = useState<string | null>("tm_101");
+  const [active, setActive] = useState<string | null>("pr_101");
   const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
 
   const toggle = (id: string, on: boolean) =>
@@ -84,9 +84,9 @@ export default function ListRowDemo() {
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-3">
-      <RowList aria-label="Team registrations">
-        <RowListHeader>Team</RowListHeader>
-        {TEAMS.map((t) => (
+      <RowList aria-label="Projects">
+        <RowListHeader>Project</RowListHeader>
+        {PROJECTS.map((t) => (
           <ListRow
             key={t.id}
             leading={
@@ -102,7 +102,7 @@ export default function ListRowDemo() {
             chips={
               <span className="inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] text-muted-foreground">
                 <UsersIcon aria-hidden className="size-3" />
-                {t.players} players
+                {t.members} members
               </span>
             }
             status={
@@ -117,7 +117,7 @@ export default function ListRowDemo() {
             onOpen={() => setActive(t.id)}
             checked={checked.has(t.id)}
             onCheckedChange={(on) => toggle(t.id, on)}
-            actions={<CopyButton value={t.id} label="Copy team id" />}
+            actions={<CopyButton value={t.id} label="Copy project id" />}
           />
         ))}
       </RowList>

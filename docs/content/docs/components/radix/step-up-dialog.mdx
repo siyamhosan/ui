@@ -1,0 +1,58 @@
+---
+base: radix
+title: Step Up Dialog
+description: A dialog that asks for a password, PIN or code before a sensitive action, and shows what will change.
+new: true
+---
+
+<ComponentTabs name="step-up-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/step-up-dialog
+```
+
+## Usage
+
+```tsx
+import { StepUpDialog } from "@/components/step-up-dialog";
+```
+
+```tsx
+<StepUpDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Make Maya an owner?"
+  confirmLabel="Make owner"
+  secret={{ kind: "password" }}
+  preview={<RoleChange from="Editor" to="Owner" />}
+  onVerify={async (secret) => {
+    const res = await changeRole(secret);
+    return res.ok ? { ok: true } : { ok: false, reason: "wrong-secret" };
+  }}
+/>
+```
+
+## Results
+
+`onVerify` runs the action and returns one of four results.
+
+- `{ ok: true }` closes the dialog.
+- `{ ok: false, reason: "wrong-secret", attemptsLeft? }` shows the error on the field only, clears it and refocuses it.
+- `{ ok: false, reason: "locked", until? }` disables the field and counts down.
+- `{ ok: false, reason: "error", message }` shows a banner above the buttons and leaves the field alone, because it is not a secret problem.
+
+## Attempts and lockout
+
+Set `maxAttempts` to show "2 attempts left" after each wrong try. If your server counts, return `attemptsLeft` and it wins. `lockedUntil` locks the dialog from outside, and the countdown ends on its own.
+
+## Secrets
+
+`secret.kind` is `password`, `pin` or `otp`. A PIN is masked and digits only, with a `length`. A code uses the six box field, and `autoSubmit` sends it once the last digit is typed.
+
+The value lives only while the dialog is open. Closing it, or a wrong or successful result, clears it.
+
+## Behaviour
+
+Focus starts on the secret field, and Enter submits. Cancel, Escape and a click outside are blocked while the action runs. Below 768px wide the dialog is a bottom drawer with full width buttons.

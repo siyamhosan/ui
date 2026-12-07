@@ -1,0 +1,50 @@
+---
+base: radix
+title: Breakdown List
+description: Ranked rows of label, value and share with a proportional bar.
+new: true
+---
+
+<ComponentTabs name="breakdown-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/breakdown-list
+```
+
+## Usage
+
+```tsx
+import { BreakdownList } from "@/components/breakdown-list";
+```
+
+```tsx
+<BreakdownList
+  ariaLabel="Top referrers"
+  items={[
+    { id: "search", label: "Search", value: 4820 },
+    { id: "direct", label: "Direct", value: 3110 },
+  ]}
+/>
+```
+
+## Sorting and shares
+
+Rows sort by value, largest first, and ties sort by label. Use `sort="none"` to keep your order. Negative and NaN values are dropped. The share is the value over `total`, which defaults to the sum, and never goes past 100%. Shares are rounded one by one, so a column can add up to 99% or 101%.
+
+## Bars
+
+By default the longest bar is full width. `barScale="total"` makes each bar its share instead. A non-zero value always gets a bar at least 2% wide. The bar is hidden from screen readers, since the value and share are text.
+
+## Long lists
+
+Set `maxRows` with `collapseRest`. `"other"` folds the rest into one muted row, and only when two or more rows fold. `"show-more"` adds a button that expands and collapses the list. Focus stays on the button.
+
+## Links and clicks
+
+An item with `href` renders a link. `onItemClick` turns the other rows into buttons. Both read as "Label, value, share".
+
+## Layout and states
+
+Below about 28rem the bar moves under the label so the text stays readable. `loading` shows skeleton rows, `error` replaces the list, and no items shows an empty state you can replace with `emptyState`.

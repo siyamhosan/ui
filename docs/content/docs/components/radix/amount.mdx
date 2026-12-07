@@ -1,0 +1,42 @@
+---
+base: radix
+title: Amount
+description: Shows a money value held in minor units, plain, signed, compact or as a range.
+new: true
+---
+
+<ComponentTabs name="amount-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/amount
+```
+
+## Usage
+
+```tsx
+import { Amount, AmountRange } from "@/components/amount";
+```
+
+```tsx
+<Amount value={-2450} currency="USD" display="signed" tone="auto" />
+```
+
+## Minor units
+
+`value` is an integer in the smallest unit, so `1234` is `$12.34` and `1234` yen is `¥1,234`. The number of decimals comes from the currency. A `null` value shows `fallback`, an em dash by default.
+
+## Sign and colour
+
+`display="signed"` always writes `+` or a minus sign, and `accounting` wraps negatives in parentheses. `tone="auto"` colours positive green, negative red and zero muted. The sign is written in the text and read out as "minus" or "plus", so colour is never the only cue. `invertTone` makes a negative amount read as good.
+
+## Not counted
+
+`counted={false}` mutes the amount and adds "(not counted)" for screen readers. Use it for pending items; add `line-through` through `className` for reversed ones.
+
+## Compact and range
+
+`notation="compact"` gives `$1.2M`, and the full value stays in the tooltip and the screen reader text. Amounts under 1,000 are never compacted. `AmountRange` joins two ends with an en dash, swaps a reversed range, and writes "from" or "up to" when one end is empty.
+
+An unsupported currency code shows the code before the number instead of throwing.

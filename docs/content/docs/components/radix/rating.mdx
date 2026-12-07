@@ -1,0 +1,40 @@
+---
+base: radix
+title: Rating
+description: A star rating, either a read-only display or an input.
+new: true
+---
+
+<ComponentTabs name="rating-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/rating
+```
+
+## Usage
+
+```tsx
+import { Rating } from "@/components/rating";
+```
+
+```tsx
+<Rating value={4.6} count={1204} showValue />
+```
+
+## Display
+
+Without `onChange` the rating is a display. It is one image with a label such as "4.3 out of 5, 128 reviews". `precision` rounds the fill to 0.1 (the default), 0.5 or 1 star. A `null` value shows empty stars and "Not rated".
+
+## Input
+
+With `onChange` the rating is a radio group with one tab stop. Arrow keys change and select the value, Home and End jump to 1 and the maximum. Hovering previews a value without changing it.
+
+```tsx
+<Rating value={score} onChange={setScore} allowClear required />
+```
+
+`allowClear` lets a second click on the same star, or Backspace and Delete, clear the value to `null`. `precision={0.5}` allows half stars from the pointer and the keyboard. The group mirrors in right-to-left layouts.
+
+`disabled` removes it from the tab order. `readOnly` keeps it focusable but not editable. `name` adds a hidden input for native forms.

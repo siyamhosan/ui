@@ -1,0 +1,48 @@
+---
+base: radix
+title: Money Field
+description: A currency input that holds its value as integer minor units.
+new: true
+---
+
+<ComponentTabs name="money-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/money-field
+```
+
+## Usage
+
+```tsx
+import { MoneyField } from "@/components/money-field";
+```
+
+```tsx
+<MoneyField
+  label="Refund amount"
+  value={amount}
+  onChange={setAmount}
+  currency="USD"
+  max={12000}
+/>
+```
+
+## Value
+
+`value` and `onChange` use integer minor units, so cents for USD and whole yen for JPY. Empty text and text that is not yet a valid amount report `null`. The text is parsed with string maths, so `1.005` and `0.29` never pick up float errors.
+
+## Typing
+
+The field keeps what you type, so `12.` or `1,2` is never rewritten. It shows the raw number while focused and the grouped, padded form such as `1,234.50` on blur. Both the locale's decimal mark and non-breaking spaces as group marks are understood. The input is a text field with a decimal keypad, so the mouse wheel never changes it.
+
+## Errors
+
+Too many decimals, a negative amount, a value below `min` or above `max`, and a number too large to store each show one fixed message. Text that is not a number shows its message after the field loses focus. `onInvalidChange` gets the reason, and an `error` prop replaces the built-in message.
+
+## Shortcuts and hints
+
+`shortcuts` adds buttons such as "Use max". Values outside `min` and `max` and duplicates are dropped. Applying one keeps focus in the input and announces "Amount set to 120.00". `maxHint` can be a function that receives the formatted max.
+
+The symbol is not read out. A hidden note names the currency instead, such as "Amounts in US Dollars".

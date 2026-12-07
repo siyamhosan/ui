@@ -1,0 +1,49 @@
+---
+base: radix
+title: Checkbox Tree
+description: A tree of checkboxes where groups show a mixed state, with search, counts and disabled reasons.
+new: true
+---
+
+<ComponentTabs name="checkbox-tree-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/checkbox-tree
+```
+
+## Usage
+
+```tsx
+import { CheckboxTree } from "@/components/checkbox-tree";
+```
+
+```tsx
+const [value, setValue] = useState<ReadonlySet<string>>(new Set());
+
+<CheckboxTree
+  nodes={nodes}
+  value={value}
+  onValueChange={setValue}
+  ariaLabel="Role permissions"
+/>;
+```
+
+A node with `children` is a group. `value` holds leaf ids only. A group is checked when all its enabled leaves are, mixed when some are, and its toggle selects or clears those leaves.
+
+## Search
+
+Search keeps matching rows and their parents, ignores case and accents, and highlights the match. A matching group keeps all its children. Groups open for the results without changing the set you opened yourself, and that set returns when the search is cleared. Select all and Clear act on the visible rows while searching.
+
+## Disabled nodes
+
+A disabled node cannot be toggled, and group toggles skip it. Give `disabledReason` to show why next to the label. It is also read by screen readers. By default group counts leave disabled leaves out; `countDisabled` includes them. Use `trailing` for a row action such as "Move here".
+
+## Keyboard
+
+The tree has one tab stop. Up and Down move, Right opens a group or steps into it, Left closes it or goes to the parent, Home and End jump, `*` opens the siblings, Space and Enter toggle the check, and typing jumps to a row by its text.
+
+`readOnly` shows the checks without toggles. `loading` shows a skeleton. `expanded` and `query` can be controlled.
+
+<ComponentTabs name="checkbox-tree-regions-demo" />

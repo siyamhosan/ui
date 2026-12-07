@@ -1,0 +1,44 @@
+---
+base: radix
+title: Badge Overflow
+description: Shows the first few badges in a row and the rest in a popover behind a "+K" button.
+new: true
+---
+
+<ComponentTabs name="badge-overflow-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/badge-overflow
+```
+
+## Usage
+
+```tsx
+import { BadgeOverflow } from "@/components/badge-overflow";
+```
+
+```tsx
+<BadgeOverflow
+  items={roles}
+  getKey={(role) => role}
+  renderItem={(role) => <Badge>{role}</Badge>}
+/>
+```
+
+## Count and measure
+
+`max` (default 3) sets how many badges show. With `mode="measure"` the row shows as many as fit its width and updates on resize.
+
+## Single hidden item
+
+One hidden badge is shown instead of "+1", since that saves no space. Set `collapseSingle={false}` to turn this off.
+
+## Keyboard
+
+"+K" is a button that opens a popover with the hidden items as a list. Its name comes from `moreLabel`, such as "3 more roles". Escape closes the popover and returns focus to the button.
+
+## Empty
+
+With no items the row shows `emptyLabel`, a dash by default.

@@ -1,0 +1,45 @@
+---
+base: radix
+title: Responsive Popover
+description: A popover on desktop that becomes a bottom drawer on phones.
+new: true
+---
+
+<ComponentTabs name="responsive-popover-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/responsive-popover
+```
+
+## Usage
+
+```tsx
+import {
+  ResponsivePopover,
+  ResponsivePopoverContent,
+  ResponsivePopoverTrigger,
+} from "@/components/responsive-popover";
+```
+
+```tsx
+<ResponsivePopover>
+  <ResponsivePopoverTrigger asChild>
+    <Button>Filter</Button>
+  </ResponsivePopoverTrigger>
+  <ResponsivePopoverContent title="Filter">...</ResponsivePopoverContent>
+</ResponsivePopover>
+```
+
+## Breakpoint
+
+Below `breakpoint` (md, 768px, by default) the drawer is used. It takes sm, md, lg or a pixel number. `mode="popover"` or `mode="drawer"` forces one. The server renders the popover.
+
+## Title
+
+`title` is required and names the dialog. The drawer always shows it. The popover shows it only with `showTitle`.
+
+## Drawer
+
+The drawer has a sticky Done button. Set `doneLabel` to change it, or `false` to remove it. Open state lives in the root, so it survives a switch between the two forms, for example on rotation. `useResponsivePopoverMode` tells content which form it is in.

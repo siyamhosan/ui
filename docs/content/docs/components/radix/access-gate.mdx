@@ -1,0 +1,42 @@
+---
+base: radix
+title: Access Gate
+description: One way to show that someone cannot do something, by hiding, disabling, making read-only or replacing with a panel.
+new: true
+---
+
+<ComponentTabs name="access-gate-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/access-gate
+```
+
+## Usage
+
+```tsx
+import { AccessGate } from "@/components/access-gate";
+```
+
+```tsx
+<AccessGate allowed={canDelete} mode="disable" description="Only owners can delete.">
+  <Button>Delete</Button>
+</AccessGate>
+```
+
+## Modes
+
+`hide` renders nothing. `disable` keeps the single child focusable with `aria-disabled`, blocks its click and gives the reason in a tooltip and for screen readers. `readonly` adds a note and makes text fields read-only, so values can still be selected, and disables other controls. `panel` replaces the content with a full-area message.
+
+## Panel
+
+Use `reason="feature-off"` for a feature that is turned off, and the default for a missing permission. Pass `action` for people who can fix it. Otherwise the panel shows a sentence they can copy and send to an admin. `requirement` is a human name such as "Billing access", never a permission slug.
+
+## Loading
+
+While `loading` is true the gate shows `fallback` or a skeleton, so content and denials never flash.
+
+## Not security
+
+The gate only shapes the interface. The server must still refuse the request.

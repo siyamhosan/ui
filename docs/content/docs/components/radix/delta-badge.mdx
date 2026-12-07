@@ -1,0 +1,40 @@
+---
+base: radix
+title: Delta Badge
+description: A small up, down or flat change indicator with a value, for stats and table cells.
+new: true
+---
+
+<ComponentTabs name="delta-badge-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/delta-badge
+```
+
+## Usage
+
+```tsx
+import { DeltaBadge } from "@/components/delta-badge";
+```
+
+```tsx
+<DeltaBadge value={12.4} subject="Revenue" comparison="from last period" />
+```
+
+## Kinds
+
+`kind` is `percent` (default, one decimal), `number` or `money`. For `money` the value is in minor units and `currency` is required. Change `precision` to round differently.
+
+## Good and bad
+
+Up is green and down is red by default. Set `invert` when lower is better, such as churn or response time. Changes within `neutralThreshold` count as flat, and a value that rounds to zero shows as flat, never as `-0%`.
+
+## Screen readers
+
+The visible text is the value, and screen readers get a sentence built from `subject` and `comparison`, such as "Revenue up 12.4% from last period". The arrow and the sign mean colour is never the only cue.
+
+## Other states
+
+`null` shows `fallback` and reads "no data". `Infinity` shows "New", which is what `percentChange(0, n, { infinite: true })` returns. `variant="text"` drops the pill for table cells.

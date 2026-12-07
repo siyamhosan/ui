@@ -1,0 +1,52 @@
+---
+base: radix
+title: Selection Toolbar
+description: An action bar that shows the selection count and bulk actions while rows are selected.
+new: true
+---
+
+<ComponentTabs name="selection-toolbar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/selection-toolbar
+```
+
+## Usage
+
+```tsx
+import { SelectionToolbar } from "@/components/selection-toolbar";
+```
+
+```tsx
+<SelectionToolbar
+  count={selected.size}
+  noun="projects"
+  actions={[
+    { id: "archive", label: "Archive", icon: ArchiveIcon, onSelect: archive },
+    { id: "delete", label: "Delete", icon: TrashIcon, destructive: true, onSelect: confirmDelete },
+  ]}
+  onClear={() => setSelected(new Set())}
+/>
+```
+
+The bar renders only while `count` is above zero. It does not move focus when it appears, so it never takes focus from the checkbox that was just ticked.
+
+## Placement
+
+`floating` is a pill centred at the bottom of the viewport, `docked` is a full-width bar, and `inline` sits in the page flow. On a phone the bar always docks. A docked bar sets `--selection-bar-height` on `body`, so page padding can reserve room for it.
+
+## Actions
+
+`primary` actions come first and `destructive` ones last. Actions beyond `maxInline` move into a More menu, with 3 inline on desktop and 2 on a phone. `disabled` can be a string, which is shown as the reason. `pending` shows a spinner on that action.
+
+Destructive actions should open a `ConfirmDialog` from `onSelect` instead of running at once. `busy` disables every action and Clear while a batch runs.
+
+## Count and announcements
+
+`total` gives "3 of 20 projects selected", and `allMatching` gives "All 240 matching projects selected". A status region announces the new count after a short pause, so a shift-click range does not read out every step, and says "Selection cleared" when it empties.
+
+## Escape
+
+Escape clears the selection and returns focus to the last row checkbox. It does nothing while focus is in an input, or while a menu or dialog is open. Pass `scopeRef` to limit it to one region, or set `escToClear={false}`.

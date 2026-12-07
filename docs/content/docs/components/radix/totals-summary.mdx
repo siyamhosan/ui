@@ -1,0 +1,51 @@
+---
+base: radix
+title: Totals Summary
+description: A money breakdown with subtotal, discount, tax, a total and the paid and due lines.
+new: true
+---
+
+<ComponentTabs name="totals-summary-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/totals-summary
+```
+
+## Usage
+
+```tsx
+import { TotalsSummary } from "@/components/totals-summary";
+```
+
+```tsx
+<TotalsSummary
+  currency="USD"
+  lines={[
+    { key: "sub", label: "Subtotal", value: 125000 },
+    { key: "disc", label: "Discount", value: 12500, kind: "discount" },
+    { key: "total", label: "Total", value: 112500, kind: "total" },
+    { key: "paid", label: "Paid", value: 50000, kind: "paid" },
+    { key: "due", label: "Due", value: 62500, kind: "due" },
+  ]}
+/>
+```
+
+## Lines
+
+All values are integer minor units. `kind` is `line` (default), `discount`, `total`, `paid`, `refunded`, `due` or `info`. Discounts and payments always show as negative whatever sign you pass. Lines are grouped as lines, total and settlements, with a separator between the groups.
+
+`sublabel` adds a small line under the label, `hint` adds a tooltip, and `hideWhenZero` drops a line that is zero. A `null` value shows a dash.
+
+## Due
+
+A due line of zero reads "Paid in full" (`settledLabel`). A negative due line shows as a credit (`creditLabel`) with a positive amount. `dueAccent` colours a due amount above zero.
+
+## Helpers
+
+The logic file has `computeTotal` and `computeDue`. They work in minor units and throw if a sum leaves the safe integer range. Rounding of tax is for the caller.
+
+## Screen readers
+
+Each group is a description list. Negative values read as "minus". Pass `aria-label` to name the block, and `announceTotal` to read the total out politely when it changes. The component renders nothing when no line is visible.

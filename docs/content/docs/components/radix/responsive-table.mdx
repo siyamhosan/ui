@@ -1,0 +1,59 @@
+---
+base: radix
+title: Responsive Table
+description: One column definition that renders as a data table on wide screens and as a list of cards on phones.
+new: true
+---
+
+<ComponentTabs name="responsive-table-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/responsive-table
+```
+
+## Usage
+
+```tsx
+import { ResponsiveTable } from "@/components/responsive-table";
+```
+
+```tsx
+<ResponsiveTable
+  caption="Invoices"
+  data={invoices}
+  idKey="id"
+  columns={[
+    { key: "number", header: "Invoice", mobile: "title" },
+    { key: "customer", header: "Customer", mobile: "subtitle" },
+    { key: "status", header: "Status", mobile: "badge", renderCell: StatusBadge },
+    { key: "amount", header: "Amount", align: "end", mobile: "trailing" },
+  ]}
+  rowActions={(row) => <ActionMenu groups={menuFor(row)} />}
+/>
+```
+
+Only one rendering is in the page at a time, so ids and test ids are not doubled. It takes the props of `DataTable`, plus the ones below.
+
+## Card layout
+
+Each column has a `mobile` role. `title` is the main line, `subtitle` sits under it, `badge` goes top right, `trailing` goes under the badge, and `meta` is listed as label and value pairs. `hidden` leaves the column out of cards. A column with no role is listed as meta, so nothing disappears by accident. The first such column becomes the title if none is set.
+
+A column that has `hideBelow` and no role is left out of cards, and a warning is logged in development. Two titles make the second a subtitle with a warning. `renderMobile` and `mobileLabel` change the content and label on a card.
+
+## Breakpoint
+
+`breakpoint` is `sm`, `md` or `lg`, and the table shows from that width up. `view` forces `table` or `cards`. `defaultView` is what the server renders before the width is known.
+
+## Sort, selection and actions
+
+Cards have no headers, so sort moves into a sort control above the list, with options taken from the sortable columns or from `sortOptions`. Selection adds a checkbox on each card and a Select all row. Rows that cannot be selected keep their reason as a tooltip.
+
+`rowActions` renders the same node in a last column or at the top right of a card. A card is one link or button through its title when `rowHref` or `onRowClick` is set, and `linkComponent` swaps the link element. When the view changes while a checkbox or action has focus, focus moves to the same control on the same row.
+
+Pair it with the selection toolbar for bulk actions.
+
+## Loading and empty
+
+`loading` shows skeleton rows or cards, `skeletonRows` sets how many. With no rows, `emptyState` is shown.

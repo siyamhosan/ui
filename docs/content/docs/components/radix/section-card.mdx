@@ -1,0 +1,46 @@
+---
+base: radix
+title: Section Card
+description: A titled region of a form or detail page, with optional collapse, loading, error and danger states.
+new: true
+---
+
+<ComponentTabs name="section-card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/section-card
+```
+
+## Usage
+
+```tsx
+import { SectionCard } from "@/components/section-card";
+```
+
+```tsx
+<SectionCard id="profile" title="Profile" description="Shown to everyone.">
+  <Input aria-label="Name" />
+</SectionCard>
+```
+
+## Headings and anchors
+
+The card is a `section` named by its heading. `id` is the anchor and the heading id is `${id}-title`. `headingLevel` is 2, 3 or 4. Set `--section-scroll-offset` to the height of a sticky header so anchors land clear of it.
+
+## Collapsible
+
+With `collapsible` the header is one button. While closed it shows `summary`. The body stays mounted but hidden, so fields keep their state and the browser can find text inside it. A URL hash that matches the card or a field inside it opens the card and moves focus to the heading. `openSection(id)` does the same from code.
+
+## Loading, error and empty
+
+`loading` shows a skeleton body. `error` shows an alert with a retry button when `onRetry` is set. `empty` shows a message when there are no children.
+
+## Errors
+
+When `hasError` turns true a collapsed card opens and a polite message such as "Section Contact has 2 errors." is announced. Closing it again stays closed until the next error.
+
+## Danger
+
+The `danger` variant adds a warning icon and a tinted header, so colour is not the only cue. Actions stack full width on phones.

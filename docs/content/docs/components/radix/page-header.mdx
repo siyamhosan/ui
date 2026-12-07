@@ -1,0 +1,50 @@
+---
+base: radix
+title: Page Header
+description: One title block for list, detail and record pages, with actions that collapse on phones.
+new: true
+---
+
+<ComponentTabs name="page-header-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/page-header
+```
+
+## Usage
+
+```tsx
+import { PageHeader, ReadOnlyBadge } from "@/components/page-header";
+```
+
+```tsx
+<PageHeader
+  title="Projects"
+  description="Everything your team is building."
+  primary={{ id: "new", label: "New project", onSelect: createProject }}
+  actions={[
+    { id: "import", label: "Import" },
+    { id: "export", label: "Export" },
+  ]}
+/>
+```
+
+## Actions
+
+Actions are data, so the header can collapse them. `primary` is always visible. From `md` up the first `overflowAfter` actions (default 2) stay inline and the rest go to a menu. On phones every other action goes to a "More" menu.
+
+Destructive actions always go to the menu, last. Hidden actions are removed. Set `disabled` to a string to disable an action and show the reason in a tooltip.
+
+## Sticky action
+
+`stickyAction` shows the primary action in a bar fixed to the bottom below `lg`. The inline copy is hidden there, so it never shows twice. The bar adds a spacer so it does not cover the page content.
+
+## Record mode
+
+`pager` adds previous and next buttons and announces "Invoice 3 of 12" to screen readers. `back` renders a real link above the title. Use `eyebrow` for a breadcrumb instead.
+
+## Other states
+
+`loading` shows a skeleton title and disables the actions. `ReadOnlyBadge` is a ready-made "View only" badge for `status`. A description over 160 characters is cut at a word with a "Show more" button. `focusOnMount` moves focus to the title, for route changes. Use `as="h2"` when the page already has an `h1`.

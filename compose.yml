@@ -1,9 +1,11 @@
 # h64 app bzrlab/ui, behind Traefik and the Cloudflare tunnel. Deploy: see DEPLOY.md.
+# Only on `proxy`: one service needs no private network, and h64's Docker address pools are used up,
+# so a new `default` bridge network fails to create.
 services:
   ui-web:
     build: .
     restart: unless-stopped
-    networks: [default, proxy]
+    networks: [proxy]
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/docs/introduction"]
       interval: 30s

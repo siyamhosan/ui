@@ -1,0 +1,36 @@
+---
+base: radix
+title: Error Summary
+description: A banner listing what to fix after a failed save, with links that focus each field.
+---
+
+<ComponentTabs name="error-summary-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/error-summary
+```
+
+## Usage
+
+```tsx
+import { ErrorSummary } from "@/components/error-summary";
+```
+
+```tsx
+<ErrorSummary
+  issues={[{ message: "Enter a project name", fieldId: "project-name" }]}
+  focusKey={attempts}
+/>
+```
+
+It renders nothing when `issues` is empty. When issues appear, focus moves to the summary so screen readers read it.
+
+## Issues
+
+Each issue has a `message` and an optional `fieldId`. With a `fieldId` the message is a link that focuses that field. The title defaults to "3 problems to fix", and `title` replaces it.
+
+## Repeated attempts
+
+Change `focusKey` on each failed submit, for example with an attempt counter, to pull focus back to the summary when the same issues remain.

@@ -1,0 +1,35 @@
+---
+base: radix
+title: Masked Value
+description: A read-only monospace readout that shows dots until revealed, for keys, tokens and other secrets.
+---
+
+<ComponentTabs name="masked-value-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/masked-value
+```
+
+## Usage
+
+```tsx
+import { MaskedValue } from "@/components/masked-value";
+```
+
+```tsx
+<MaskedValue aria-label="API key" value={apiKey} revealed={revealed} />
+```
+
+## Masking
+
+Until `revealed` is true, the value shows as dots and keeps the last four characters. The dots are capped at 24. A hidden value is announced as "Hidden", which `hiddenLabel` changes.
+
+It is not a live region, so toggling reveal does not read the secret aloud. Give it an `aria-label`, or point `aria-labelledby` at a visible label, so it has a name. The toggle button is yours.
+
+## Multiline
+
+With `multiline`, the value is shown as a block of lines. Masking works line by line, so the shape shows but no character does. Blank lines stay blank.
+
+`maskSecret`, `maskLines` and `secretLines` in the logic file return the masked strings.

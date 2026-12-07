@@ -1,0 +1,43 @@
+---
+base: radix
+title: Segment Bar
+description: A stacked bar that splits a whole into parts, with an inline or list legend.
+---
+
+<ComponentTabs name="segment-bar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/segment-bar
+```
+
+## Usage
+
+```tsx
+import { SegmentBar } from "@/components/segment-bar";
+```
+
+```tsx
+<SegmentBar
+  label="Projects by status"
+  segments={[
+    { label: "Approved", value: 120, tone: "success" },
+    { label: "Pending", value: 34, tone: "warning" },
+  ]}
+/>
+```
+
+## Legend
+
+`legend` is `inline` (default), `list` or `none`. With a legend the bar is decorative and the legend is read. With `none`, `label` names the bar for screen readers. `size` is `sm` for a tile or `md` for a card.
+
+## Colours
+
+Parts without a `tone` follow `palette`. `ramp` (default) uses one hue, darkest first, for an ordered split. `categorical` gives parts with no order distinct hues. `fillIndex` keeps a part's colour when others are left out. `color` sets a CSS colour and wins over both.
+
+## Groups
+
+In the list legend, parts that share a `group` sit under one header with their sum.
+
+Counts and widths animate when the numbers change, except under reduced motion.

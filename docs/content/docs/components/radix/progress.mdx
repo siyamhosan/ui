@@ -1,0 +1,28 @@
+---
+base: radix
+title: Progress
+description: A bar showing how far a task has got, from 0 to 100.
+---
+
+<ComponentTabs name="progress-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/progress
+```
+
+## Usage
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+```
+
+```tsx
+<Progress value={60} aria-label="Upload progress" />
+```
+
+## Value
+
+`value` is a percentage from 0 to 100. The bar is 0.5rem tall by default; set `className` to change the height.
+

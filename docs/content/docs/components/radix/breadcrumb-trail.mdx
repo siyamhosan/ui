@@ -1,0 +1,63 @@
+---
+base: radix
+title: Breadcrumb Trail
+description: A location trail of any depth that collapses its middle levels into a menu.
+---
+
+<ComponentTabs name="breadcrumb-trail-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/breadcrumb-trail
+```
+
+## Usage
+
+```tsx
+import { BreadcrumbTrail } from "@/components/breadcrumb-trail";
+```
+
+```tsx
+<BreadcrumbTrail
+  crumbs={[
+    { label: "Home", href: "/" },
+    { label: "Projects", href: "/projects" },
+    { label: "Acme" },
+  ]}
+/>
+```
+
+## Collapsing
+
+The last crumb is the current page and has no `href`. When the trail is longer than `maxVisible` (4 by default), the middle collapses into a menu that still links to every hidden level. Set `loading` on a crumb to show a skeleton while its label loads.
+
+## Links
+
+Link crumbs render as plain anchors. Pass `renderLink` to use your router's link instead.
+
+```tsx
+<BreadcrumbTrail
+  crumbs={crumbs}
+  renderLink={({ href, ...props }) => <Link href={href} {...props} />}
+/>
+```
+
+## API
+
+### BreadcrumbTrail
+
+| Prop         | Type                                           | Default      | Description                                          |
+| ------------ | ---------------------------------------------- | ------------ | ---------------------------------------------------- |
+| `crumbs`     | `Crumb[]`                                      |              | The trail, from the root to the current page.        |
+| `maxVisible` | `number`                                       | `4`          | Crumbs shown before the middle ones collapse.        |
+| `renderLink` | `(props: CrumbLinkProps) => ReactElement`      | plain anchor | Renders a link crumb, for example a router link.     |
+| `className`  | `string`                                       |              | Class for the root element.                          |
+
+### Crumb
+
+| Field     | Type      | Description                                           |
+| --------- | --------- | ----------------------------------------------------- |
+| `label`   | `string`  | Text of the crumb.                                    |
+| `href`    | `string`  | Link target. Omit it on the current page.             |
+| `loading` | `boolean` | Shows a skeleton while the label is still loading.    |

@@ -1,0 +1,50 @@
+---
+base: radix
+title: Countdown
+description: Time left until a deadline, with tones that change as it gets close and an expired state.
+new: true
+---
+
+<ComponentTabs name="countdown-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/countdown
+```
+
+## Usage
+
+```tsx
+import { Countdown } from "@/components/countdown";
+```
+
+```tsx
+<Countdown to="2026-12-31T00:00:00Z" prefix="Renews in" />
+```
+
+## Variants
+
+`pill` is a tinted badge with an icon. `inline` is coloured text for a sentence. `block` shows large day, hour and minute units for a banner.
+
+## Tones
+
+The tone is `far` (neutral), `warn` (warning), `critical` (error) or `expired` (error). `thresholds` sets the milliseconds left where it turns `warn` and `critical`, 7 days and 24 hours by default. `tones` changes the tone of any level. An icon and the text carry the state, so colour is never the only cue.
+
+## Format
+
+More than 2 days shows "3d 4h". Under that it shows "5h 12m", then "42m". With `showSeconds` the last hour shows "42m 10s". Under a minute it shows "< 1 min". Numbers round down.
+
+After the deadline it shows "Expired 2d ago". `expiredLabel` replaces that text, or takes a function that gets the age text.
+
+## Ticking
+
+The timer lives inside the component and ticks every minute, every 30 seconds in the last hour, or every second with `showSeconds`. It also wakes at a tone change and stops when expired. It pauses while the tab is hidden. Pass `now` to freeze the clock in tests.
+
+Before it mounts, the server renders the absolute date in UTC so the page hydrates cleanly. An invalid date shows a dash.
+
+## Accessibility
+
+The element is a `<time>` with the exact date in its title. The screen reader text is coarse, such as "Renews in 3 days", and does not change on every tick. A polite status message is read only when the tone changes or the deadline passes.
+
+`hideUntil` hides the countdown until that many milliseconds remain. `onThreshold` and `onExpire` fire once per change.

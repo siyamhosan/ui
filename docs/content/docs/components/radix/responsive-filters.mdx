@@ -1,0 +1,44 @@
+---
+base: radix
+title: Responsive Filters
+description: One set of filter controls that sits inline on wide screens and opens in a bottom sheet on phones.
+new: true
+---
+
+<ComponentTabs name="responsive-filters-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/responsive-filters
+```
+
+## Usage
+
+```tsx
+import { ResponsiveFilters } from "@/components/responsive-filters";
+```
+
+```tsx
+<ResponsiveFilters value={filters} onChange={setFilters} defaults={DEFAULTS}>
+  {({ draft, setDraft }) => (
+    <StatusSelect value={draft.status} onChange={(status) => setDraft({ status })} />
+  )}
+</ResponsiveFilters>
+```
+
+The children are a function and the controls are mounted once, either in the bar or in the sheet. Give each control an id that includes `mode` only if you need to tell the two apart.
+
+## Inline and sheet
+
+Above the breakpoint, `md` by default, changes apply at once and a Clear all button shows while any filter is active. Below it, a Filters button with a count opens a bottom sheet. Changes stay in a draft until Apply, and Cancel throws them away.
+
+The draft starts from `value` each time the sheet opens. Apply is disabled with the reason "No changes." until the draft differs from `value`. Crossing the breakpoint with the sheet open closes it, and the draft is discarded.
+
+## Counting
+
+A filter is active when it differs from its entry in `defaults`. Blank strings, empty arrays and `undefined` count as the same. Use `ignoreKeys` for a value kept elsewhere, such as a search box, or `isActive` for your own rule.
+
+## Chips and announcements
+
+Pass `labels` to show removable chips for the active filters under the bar. `resultCount` goes on the Apply button, and a warning shows when it is 0. After applying, a status line reads "3 filters applied, 24 results".

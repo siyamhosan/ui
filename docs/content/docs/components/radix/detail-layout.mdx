@@ -1,0 +1,64 @@
+---
+base: radix
+title: Detail Layout
+description: A frame for one record, with a header, optional tabs, a main column, an aside and every page-level state.
+new: true
+---
+
+<ComponentTabs name="detail-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/detail-layout
+```
+
+## Usage
+
+```tsx
+import { DetailLayout } from "@/components/detail-layout";
+```
+
+```tsx
+<DetailLayout
+  noun="invoice"
+  header={{
+    title: "INV-1042",
+    back: { href: "/invoices", label: "Invoices" },
+    primary: { id: "download", label: "Download" },
+  }}
+>
+  <DetailLayout.Tabs activeKey="overview" items={items} />
+  <DetailLayout.Main>{/* SectionCards */}</DetailLayout.Main>
+  <DetailLayout.Aside label="Invoice details">{/* SectionCards */}</DetailLayout.Aside>
+</DetailLayout>
+```
+
+`header` takes the same props as `PageHeader`. Give it a `back` link so people can always leave.
+
+## Slots
+
+`Tabs` wraps `SectionTabsNav` and sticks under the app header. `Banner` is a full-width callout above the grid, with `tone` of `info`, `warning` or `danger`. `Main` is a stack of cards. `Aside` is one column with a required `label`; group several sections inside it.
+
+`asideWidth` is `sm`, `md` or `lg`. `width` comes from the layout tokens and defaults to `wide`.
+
+## Aside placement
+
+On a phone the aside follows the main column. Set `placement="before"` to put it first. The DOM order follows, so keyboard order matches what people see.
+
+From lg up the aside sticks under the tabs only when it fits in the viewport. A taller aside scrolls with the page, so there is never a second scroll area.
+
+## States
+
+Pass `state` to show a page-level state. The header and back link stay.
+
+- `loading` shows the real header in its loading form, then card skeletons in the same grid.
+- `error` shows a retry button. `stale-error` keeps the data and adds a banner above it.
+- `not-found` takes `label` (the full title, such as "Project not found") and `backHref`.
+- `forbidden` and `feature-off` show an access panel and hide the actions and aside.
+
+`resolveDetailState` in the logic file picks the kind from loading, failed, data, permission and feature flags. `noun` names the record in the screen reader announcements.
+
+## Phone action
+
+On a phone the header's primary action moves to a bottom bar, so it shows once per breakpoint. The bar goes through `AppShell.BottomBar` on the `action` layer, so a save bar stacks above it. Without an `AppShell` the bar sticks to the bottom of the layout. Set `bottomBar="none"` to keep the action in the header.

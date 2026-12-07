@@ -9,8 +9,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { DocSearchDialog } from "@/components/doc-search-dialog";
 import { HashHistorySync } from "@/components/hash-history-sync";
 import { ThemeShortcut } from "@/components/theme-shortcut";
-import { TooltipProvider as BaseTooltipProvider } from "@/styles/base-nova/ui/tooltip";
-import { TooltipProvider as RadixTooltipProvider } from "@/styles/radix-nova/ui/tooltip";
+import { TooltipProvider } from "@/styles/radix-nova/ui/tooltip";
 
 const store = createStore();
 
@@ -28,13 +27,11 @@ export function Providers({ children, ...props }: ProvidersProps) {
     >
       <NuqsAdapter>
         <JotaiProvider store={store}>
-          <RadixTooltipProvider>
-            <BaseTooltipProvider>
-              <ThemeShortcut />
-              <HashHistorySync />
-              {children}
-            </BaseTooltipProvider>
-          </RadixTooltipProvider>
+          <TooltipProvider>
+            <ThemeShortcut />
+            <HashHistorySync />
+            {children}
+          </TooltipProvider>
         </JotaiProvider>
       </NuqsAdapter>
     </RootProvider>

@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 
-import Script from "next/script";
-
 import { Providers } from "@/components/providers";
 import { ReactScan } from "@/components/react-scan";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
@@ -32,13 +30,8 @@ export const metadata: Metadata = {
     "accessibility",
     "wai-aria",
   ],
-  authors: [
-    {
-      name: "sadmann7",
-      url: "https://www.sadmn.com",
-    },
-  ],
-  creator: "sadmann7",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -51,7 +44,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    creator: "@sadmann17",
   },
 };
 
@@ -75,7 +67,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         )}
       >
         <script dangerouslySetInnerHTML={{ __html: getStyleScript() }} />
-        <Script defer src="https://assets.onedollarstats.com/stonks.js" />
         <TailwindIndicator />
         <Toaster />
         <ReactScan />

@@ -35,8 +35,7 @@
         "$TURBO_ROOT$/package.json",
         "$TURBO_ROOT$/lint/**",
         "$TURBO_ROOT$/vitest.config.ts",
-        "$TURBO_ROOT$/.gitignore",
-        "$TURBO_ROOT$/packages/*/package.json"
+        "$TURBO_ROOT$/.gitignore"
       ],
       "outputs": []
     },

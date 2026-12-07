@@ -1,25 +1,45 @@
 "use client";
 
-import { cn } from "cn";
-import * as React from "react";
+import type * as React from "react";
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+import { cn } from "@/registry/bases/radix/lib/utils";
+
+function Table({
+  className,
+  containerClassName,
+  ...props
+}: React.ComponentProps<"table"> & { containerClassName?: string }) {
   return (
-    <div data-slot="table-container" className="cn-table-container">
+    <div
+      data-slot="table-container"
+      className={cn("relative w-full overflow-x-auto", containerClassName)}
+    >
       <table
         data-slot="table"
-        className={cn("cn-table", className)}
+        className={cn("w-full caption-bottom text-sm", className)}
         {...props}
       />
     </div>
   );
 }
 
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+function TableHeader({
+  className,
+  sticky = false,
+  ...props
+}: React.ComponentProps<"thead"> & {
+  /** Pin the header while the page scrolls, as long as the scroll container set by Table `containerClassName` does not clip it. */
+  sticky?: boolean;
+}) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("cn-table-header", className)}
+      className={cn(
+        "bg-surface-sunken [&_tr]:border-b",
+        sticky &&
+          "sticky top-(--header-h) z-10 bg-surface-sunken shadow-[0_1px_0_var(--border)]",
+        className,
+      )}
       {...props}
     />
   );
@@ -29,7 +49,7 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("cn-table-body", className)}
+      className={cn("[&_tr:last-child]:border-0", className)}
       {...props}
     />
   );
@@ -39,7 +59,10 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn("cn-table-footer", className)}
+      className={cn(
+        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+        className,
+      )}
       {...props}
     />
   );
@@ -49,7 +72,10 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
-      className={cn("cn-table-row has-aria-expanded:bg-muted/50", className)}
+      className={cn(
+        "border-b transition-colors duration-[var(--dur-fast)] hover:bg-[color-mix(in_oklab,var(--primary)_5%,transparent)] has-aria-expanded:bg-muted/50 data-[state=selected]:bg-brand-soft",
+        className,
+      )}
       {...props}
     />
   );
@@ -59,7 +85,10 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
-      className={cn("cn-table-head", className)}
+      className={cn(
+        "h-9 px-2 text-left align-middle text-[0.6875rem] font-semibold tracking-wider whitespace-nowrap text-muted-foreground uppercase [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        className,
+      )}
       {...props}
     />
   );
@@ -69,7 +98,10 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
       data-slot="table-cell"
-      className={cn("cn-table-cell", className)}
+      className={cn(
+        "p-2 align-middle whitespace-nowrap tabular-nums [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        className,
+      )}
       {...props}
     />
   );
@@ -82,7 +114,7 @@ function TableCaption({
   return (
     <caption
       data-slot="table-caption"
-      className={cn("cn-table-caption", className)}
+      className={cn("mt-4 text-sm text-muted-foreground", className)}
       {...props}
     />
   );

@@ -9,18 +9,6 @@ export function SiteFooter() {
         <p>
           © {year} {SITE_NAME}.
         </p>
-        <p>
-          Built by{" "}
-          <a
-            href="https://x.com/sadmann17"
-            rel="noreferrer noopener"
-            target="_blank"
-            className="text-foreground/70 underline underline-offset-4 transition-colors hover:text-foreground"
-          >
-            sadman
-          </a>
-          .
-        </p>
       </div>
     </footer>
   );

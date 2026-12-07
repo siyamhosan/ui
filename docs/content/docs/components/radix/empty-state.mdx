@@ -1,0 +1,48 @@
+---
+base: radix
+title: Empty State
+description: A panel that explains why a list or page is empty and offers the next step.
+---
+
+<ComponentTabs name="empty-state-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/empty-state
+```
+
+## Usage
+
+```tsx
+import { EmptyState, NoResultsState } from "@/components/empty-state";
+```
+
+```tsx
+<EmptyState
+  icon={InboxIcon}
+  title="No projects yet"
+  description="Projects you create show up here."
+  actions={<Button>New project</Button>}
+/>
+```
+
+## Size and heading
+
+`size="sm"` is for tables and dialogs, and `md` fills a page area. The title is a paragraph by default. Use `headingLevel` to make it a heading that fits the page outline.
+
+## Announcing
+
+Set `live` when the state replaces content after a load, so screen readers announce it.
+
+## Look
+
+The icon sits on a tile with a `motif` of `stack` or `rings`. `tone` adds a small coloured dot to the tile, for example `error` for a failed load. `bordered={false}` drops the frame, for use inside a card.
+
+## No results
+
+`NoResultsState` is the preset for a search or filter that matches nothing. It is announced like `live`, and its button calls `onClear`. Pass `activeCount` to say how many filters are applied. `title`, `description`, `clearLabel`, `size` and `bordered` override the defaults.
+
+```tsx
+<NoResultsState activeCount={2} onClear={clearFilters} />
+```

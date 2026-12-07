@@ -1,0 +1,35 @@
+---
+base: radix
+title: Progress Bar
+description: A progress bar with a percent readout, tones and an indeterminate mode.
+---
+
+<ComponentTabs name="progress-bar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/progress-bar
+```
+
+## Usage
+
+```tsx
+import { ProgressBar } from "@/components/progress-bar";
+```
+
+```tsx
+<ProgressBar label="Setup completion" value={42} />
+```
+
+## Label
+
+`label` is required. It is the accessible name of the bar.
+
+## Indeterminate
+
+Leave out `value` for an indeterminate bar. It is announced as "In progress", and a segment sweeps across the track (it stays still when reduced motion is on). The percent column stays reserved so it lines up with determinate bars; pass `showValue={false}` to let it fill the row.
+
+## Tone
+
+`tone` is `default`, `info`, `success`, `warning` or `error`. Values are clamped to 0 to 100, and `showValue={false}` hides the percent text.

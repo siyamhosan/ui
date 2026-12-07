@@ -1,0 +1,48 @@
+---
+base: radix
+title: Status Badge
+description: A pill with a tone dot and a label for the state of a record, plus a bare StatusDot, for tables, cards and headers.
+---
+
+<ComponentTabs name="status-badge-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/status-badge
+```
+
+## Usage
+
+```tsx
+import { StatusBadge, StatusDot } from "@/components/status-badge";
+```
+
+```tsx
+<StatusBadge status="in_progress" toneMap={tones} />
+<StatusBadge tone="success" label="Confirmed" />
+```
+
+## Tone and label
+
+Pass `tone` and `label` to set both yourself. Tones are `success`, `warning`, `error`, `info` and `neutral`.
+
+Pass `status` with a `toneMap` instead and the badge looks up the tone, and turns `in_progress` into "In progress" for the label. Statuses missing from the map are neutral.
+
+## Your own statuses
+
+```tsx
+const tones = { confirmed: "success", waitlisted: "warning" } as const;
+
+<StatusBadge status="waitlisted" toneMap={tones} />;
+```
+
+Pass `label` to override the text. `toneFromStatus` does the same lookup outside the component.
+
+## Live and compact
+
+`live` pulses the dot and strengthens the fill, for something happening now. The pulse stops under reduced motion. `density="compact"` shortens the pill for dense tables. `icon` replaces the dot and `dot={false}` removes it.
+
+## Status dot
+
+`StatusDot` is the dot alone. It is decorative, so always pair it with text.

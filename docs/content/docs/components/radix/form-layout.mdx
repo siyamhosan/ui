@@ -1,0 +1,66 @@
+---
+base: radix
+title: Form Layout
+description: One task form per page, with a back link, numbered sections, a result area and actions that stick when the form is long.
+new: true
+---
+
+<ComponentTabs name="form-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/form-layout
+```
+
+## Usage
+
+```tsx
+import { FormLayout } from "@/components/form-layout";
+```
+
+```tsx
+<FormLayout
+  header={{
+    title: "Invite a member",
+    back: { href: "/members", label: "Back to members" },
+  }}
+  onSubmit={submit}
+  dirty={dirty}
+  pending={pending}
+>
+  <FormLayout.Errors issues={issues} focusKey={attempt} />
+  <FormLayout.Section title="Who" number="auto">
+    ...
+  </FormLayout.Section>
+  <FormLayout.Actions
+    primary={{ label: "Send invite", pendingLabel: "Sending" }}
+    secondary={{ label: "Cancel", href: "/members" }}
+  />
+  <FormLayout.Below title="Recent invites">...</FormLayout.Below>
+</FormLayout>
+```
+
+## Parts
+
+- `Errors` wraps the error summary. It takes focus after a failed submit and its links focus the field.
+- `Section` is a labelled group with a title and optional description. `number="auto"` numbers it; sections must be direct children of `FormLayout` to be numbered.
+- `Result` shows a success or error outcome. A success result replaces `Actions` and takes focus.
+- `Actions` holds the primary button and an optional secondary link or button. Use `disabledReason` to keep the button focusable and say why it is off.
+- `Below` is a labelled region outside the form, for history or recent items.
+
+## Sticky actions
+
+With `stickyActions="auto"` the actions stay in view while the end of the form is off screen, and always on phones. `always` and `never` force a mode. Inside an `AppShell` they use the shell bottom bar with id `form-actions`; outside one they stick to the bottom of the column and the page keeps room for them.
+
+## States
+
+`state` swaps the form for a loading skeleton, an error with retry, a forbidden panel, a feature-off or empty message, or not-found. The header stays in place and the new state takes focus.
+
+## Leaving the page
+
+Set `dirty` to guard reload, tab close and link clicks. The guard is off once a success result shows. Cmd or Ctrl+S submits a dirty form.
+
+## Demos
+
+The long form shows the sticky actions inside an `AppShell`. The states demo switches between loading, error, forbidden, success and a history region.

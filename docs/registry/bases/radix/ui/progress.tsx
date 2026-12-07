@@ -1,8 +1,10 @@
 "use client";
 
-import { cn } from "cn";
+import type * as React from "react";
+
 import { Progress as ProgressPrimitive } from "radix-ui";
-import * as React from "react";
+
+import { cn } from "@/registry/bases/radix/lib/utils";
 
 function Progress({
   className,
@@ -12,15 +14,16 @@ function Progress({
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
+      value={value}
       className={cn(
-        "cn-progress relative flex w-full items-center overflow-x-hidden",
+        "relative h-2 w-full overflow-hidden rounded-full bg-primary/20",
         className,
       )}
       {...props}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className="cn-progress-indicator size-full flex-1 transition-all"
+        className="h-full w-full flex-1 bg-primary transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out-strong)]"
         style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
       />
     </ProgressPrimitive.Root>

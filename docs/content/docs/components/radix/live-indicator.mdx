@@ -1,0 +1,51 @@
+---
+base: radix
+title: Live Indicator
+description: A status dot with a word for anything that is live, plus an indicator for auto-refreshing views.
+---
+
+<ComponentTabs name="live-indicator-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/live-indicator
+```
+
+## Usage
+
+```tsx
+import {
+  LiveIndicator,
+  LiveRefreshIndicator,
+} from "@/components/live-indicator";
+```
+
+```tsx
+<LiveIndicator state="stale" reason="No frames for 42s" />
+```
+
+## Live indicator
+
+`state` is `live`, `idle`, `stale`, `error` or `offline`. Only `live` pulses, and not under reduced motion. The word always carries the meaning, so colour is never the only cue. `label` replaces the word and `size` is `sm` or `md`.
+
+`reason` is the why. It shows in a tooltip on hover and keyboard focus, and is read by screen readers.
+
+`deriveLiveState` in the logic file works out a state from the time of the last signal.
+
+## Live refresh indicator
+
+`LiveRefreshIndicator` is the interface for views that refetch on a timer. It shows the current state, "Updated 4s ago", a refresh button and an optional pause button.
+
+```tsx
+<LiveRefreshIndicator
+  fetching={query.isFetching}
+  updatedAt={query.dataUpdatedAt}
+  intervalMs={4000}
+  onRefresh={() => query.refetch()}
+  paused={paused}
+  onPausedChange={setPaused}
+/>
+```
+
+`intervalMs` is the refetch cadence, with `0` for manual only. `error` means the last refresh failed while the old data stays on screen. The pause button shows when `onPausedChange` is given. `compact` shows only an icon button and a short line, for a tight bar. A quick background refetch does not flash "Updating".

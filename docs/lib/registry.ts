@@ -10,6 +10,10 @@ const SOURCE_EXTENSIONS = [".tsx", ".ts"];
 
 export function normalizeSource(source: string, base: string): string {
   return source
+    .replaceAll(`@/registry/bases/${base}/ui/`, "@/components/ui/")
+    .replaceAll(`@/registry/bases/${base}/components/`, "@/components/")
+    .replaceAll(`@/registry/bases/${base}/lib/`, "@/lib/")
+    .replaceAll(`@/registry/bases/${base}/hooks/`, "@/hooks/")
     .replaceAll(`@/registry/bases/${base}/`, "@/components/")
     .replaceAll("export default", "export");
 }

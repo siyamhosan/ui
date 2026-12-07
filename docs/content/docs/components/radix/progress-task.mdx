@@ -1,0 +1,43 @@
+---
+base: radix
+title: Progress Task
+description: A card for a long-running task, with a status badge, a progress bar and a list of steps.
+---
+
+<ComponentTabs name="progress-task-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/progress-task
+```
+
+## Usage
+
+```tsx
+import { ProgressTask } from "@/components/progress-task";
+```
+
+```tsx
+<ProgressTask
+  title="Deploying"
+  status="running"
+  percent={60}
+  steps={[
+    { id: "1", label: "Install", state: "done" },
+    { id: "2", label: "Build", state: "running" },
+  ]}
+/>
+```
+
+## Status
+
+`status` is `queued`, `running`, `succeeded` or `failed`. It sets the badge and the bar tone. A succeeded task always shows 100% and a queued one 0%.
+
+Leave out `percent` while running for an indeterminate bar. Use `statusLabel` to change the badge wording when the server's status has no match, such as "Partially complete".
+
+## Steps
+
+Each step has a `state` of `pending`, `running`, `done` or `failed`, and an optional `detail` line. The state is also spoken to screen readers, so it never relies on colour.
+
+`actions` renders buttons in the footer.

@@ -1,0 +1,60 @@
+---
+base: radix
+title: Repeatable Rows Editor
+description: A list of draft rows with add, remove, duplicate and keyboard reorder, for forms that collect a variable number of items.
+---
+
+<ComponentTabs name="repeatable-rows-editor-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/repeatable-rows-editor
+```
+
+## Usage
+
+```tsx
+import { RepeatableRowsEditor } from "@/components/repeatable-rows-editor";
+```
+
+```tsx
+<RepeatableRowsEditor
+  label="Phases"
+  itemLabel="Phase"
+  rows={rows}
+  onChange={setRows}
+  makeRow={() => ({ id: crypto.randomUUID(), name: "" })}
+  renderRow={(row, { update }) => (
+    <Input value={row.name} onChange={(e) => update({ name: e.target.value })} />
+  )}
+/>
+```
+
+## Rows
+
+Every row needs a unique `id`. `makeRow` returns a blank row with a fresh id. `renderRow` draws the fields and gets `update(patch)` to change the row.
+
+## Limits
+
+`min` and `max` disable Remove and Add, and the caption under the list shows the count against them. Set `addable={false}` or `removable={false}` for a fixed set of rows.
+
+## Validation
+
+Pass `validate` to return per-field errors for a row. They reach `renderRow` as `errors` only while `showErrors` is on, so set it after the first submit attempt.
+
+## Reordering
+
+Each row has move up and move down buttons, and Alt+Up and Alt+Down move the focused row. Moves are announced to screen readers. Set `reorderable={false}` to turn this off.
+
+## Duplicate
+
+Pass `onDuplicate` to add a Duplicate button. Return the copy with a fresh id. It lands right after the source and respects `max`.
+
+## Compact
+
+`compact` puts each row on one line, with no card header. Reorder animation switches off above 50 rows.
+
+## Empty and disabled
+
+With no rows, an empty state shows `emptyTitle`, `emptyDescription` and an Add button. `itemLabel` and `addLabel` set the wording. `disabled` turns off the row buttons and Add, and `disabledReason` explains why on the empty state's Add button.

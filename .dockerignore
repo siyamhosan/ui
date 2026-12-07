@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/.turbo
+**/.source
+**/test-results
+**/playwright-report
+.git
+.github
+.vscode
+.claude
+*.log
+.env*
+docs/public/r/styles/*
+!docs/public/r/styles/index.json
+docs/styles/*-nova

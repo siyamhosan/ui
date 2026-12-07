@@ -1,0 +1,45 @@
+---
+base: radix
+title: Dropdown Menu
+description: A menu of actions that opens from a button.
+---
+
+<ComponentTabs name="dropdown-menu-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/dropdown-menu
+```
+
+## Usage
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+```
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Actions</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Edit</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## More item types
+
+The module also exports `DropdownMenuRadioGroup` with `DropdownMenuRadioItem`, `DropdownMenuGroup`, and `DropdownMenuSub` with `DropdownMenuSubTrigger` and `DropdownMenuSubContent` for nested menus.

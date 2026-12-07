@@ -1,0 +1,35 @@
+---
+base: radix
+title: Date Range Field
+description: A start and end date-time field with quick range buttons for the last day, week or month.
+---
+
+<ComponentTabs name="date-range-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/date-range-field
+```
+
+## Usage
+
+```tsx
+import { DateRangeField } from "@/components/date-range-field";
+```
+
+```tsx
+<DateRangeField label="Created" value={range} onChange={setRange} />
+```
+
+The value is `{ start?: string; end?: string }` with ISO strings. It also takes the field props `label`, `description`, `error` and `required`, and the picker props `timeZone`, `clearable`, `min` and `max`.
+
+## Quick ranges
+
+A row of buttons under the field sets the range to the last 24 hours, 7 days or 30 days, ending now. The button that matches the current range is highlighted. `presets` picks which ones to show, from `"24h"`, `"7d"` and `"30d"`. It also takes custom items, such as `{ value: "90d", label: "Last 90 days", ms: 7_776_000_000 }`.
+
+`now` sets the reference time for the presets. Without it they use the clock at the moment of the click.
+
+## Validation
+
+When the start is after the end, the field shows "Start must be before end". An `error` you pass takes priority.

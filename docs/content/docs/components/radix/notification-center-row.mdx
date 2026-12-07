@@ -1,0 +1,44 @@
+---
+base: radix
+title: Notification Center Row
+description: One notification in an inbox, with an unread marker, category icon, title, body, time and inline mark-read and snooze actions.
+---
+
+<ComponentTabs name="notification-center-row-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/notification-center-row
+```
+
+## Usage
+
+```tsx
+import { NotificationRow } from "@/components/notification-center-row";
+```
+
+```tsx
+<ul>
+  <NotificationRow
+    item={item}
+    timeZone="UTC"
+    categories={categories}
+    onOpen={openItem}
+    onMarkRead={markRead}
+    onSnooze={snooze}
+  />
+</ul>
+```
+
+## What it shows
+
+An unread dot (with "Unread." for screen readers), a category icon tinted by the item's tone, the title and body as one button that opens the item, the category label and relative time, and a mention marker.
+
+Mark read and snooze appear on hover and focus, and stay visible at touch widths. Snooze offers "For 1 hour" and "Until tomorrow". Tomorrow starts at midnight in `timeZone`, not 24 hours from now.
+
+## Props
+
+The row renders an `li`, so place it in a list. `fresh` slides it in once and adds a "New" marker. `now` is the reference time for the age. `categories` gives the label and icon for `item.category`, and an unknown key falls back to the key and a bell.
+
+The open button carries `data-nc-row`, which lets the parent list move focus with the arrow keys. This is what Notification Center does. `SNOOZE_OPTIONS` is exported if you need the same choices elsewhere.

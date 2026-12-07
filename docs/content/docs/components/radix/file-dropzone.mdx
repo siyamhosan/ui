@@ -1,0 +1,52 @@
+---
+base: radix
+title: File Dropzone
+description: A drop target and file picker that also takes pasted files, as a large zone or a compact button.
+---
+
+<ComponentTabs name="file-dropzone-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/file-dropzone
+```
+
+## Usage
+
+```tsx
+import { FileDropzone, useFilePicker } from "@/components/file-dropzone";
+```
+
+```tsx
+<FileDropzone
+  accept={["image/png", "image/jpeg"]}
+  hint="PNG or JPG"
+  onFiles={(files) => upload(files)}
+/>
+```
+
+`onFiles` receives the dropped, chosen or pasted files. It doesn't check them, so validate types and size yourself or use the file field, which does.
+
+## Accepted files
+
+`accept` takes MIME types or extensions. `multiple` defaults to true, and with `multiple={false}` only the first file is passed on. `hint` is small print under the title for types and limits.
+
+## Variants
+
+`variant="zone"` is a large drop target. `variant="button"` is a compact Choose file button that still accepts drops.
+
+## Pasting
+
+`pasteScope` sets where Ctrl or Cmd+V pastes files: `self` (the zone, when focused), `form` or `window`.
+
+## File picker hook
+
+`useFilePicker` opens the system file picker from a button or menu item you already have. It returns `open` and a hidden `input` to render. It picks one file unless `multiple` is set.
+
+```tsx
+const picker = useFilePicker({ label: "Import JSON", accept: [".json"], onFiles });
+
+<Button onClick={picker.open}>Import</Button>
+{picker.input}
+```

@@ -1,0 +1,47 @@
+---
+base: radix
+title: Card
+description: A bordered surface that groups related content with an optional header and footer.
+---
+
+<ComponentTabs name="card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/card
+```
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+```
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Spring meetup</CardTitle>
+    <CardDescription>Thursday, 14 May at 18:30</CardDescription>
+    <CardAction>
+      <Badge variant="success">Live</Badge>
+    </CardAction>
+  </CardHeader>
+  <CardContent>48 of 60 seats taken.</CardContent>
+  <CardFooter>
+    <Button>View</Button>
+  </CardFooter>
+</Card>
+```
+
+## Dividers
+
+Add `border-b` to `CardHeader` or `border-t` to `CardFooter` and the card adds matching padding.

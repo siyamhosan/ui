@@ -1,0 +1,45 @@
+---
+base: radix
+title: Playback Controls
+description: A transport bar for recorded media with skip, play, a scrubber with markers and a speed button.
+---
+
+<ComponentTabs name="playback-controls-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/playback-controls
+```
+
+## Usage
+
+```tsx
+import { PlaybackControls } from "@/components/playback-controls";
+```
+
+```tsx
+<PlaybackControls
+  playing={playing}
+  currentSec={currentSec}
+  durationSec={754}
+  rate={rate}
+  onToggle={() => setPlaying((p) => !p)}
+  onSeek={setCurrentSec}
+  onRate={setRate}
+/>
+```
+
+## Controlled state
+
+The bar holds no state, so several players can stay in sync. You own the clock: update `currentSec` as the media plays.
+
+The arrow keys on the scrubber seek. The skip buttons move 10 seconds. The speed button cycles through `rates`, which default to 0.5, 1, 1.5 and 2.
+
+## Markers
+
+`markers` draws ticks on the scrubber. Each has `atSec`, a `label` and an optional `tone`. They are also listed for screen readers.
+
+## Loading
+
+`loading` swaps the play button for a spinner and marks the bar busy, for when the media is buffering.

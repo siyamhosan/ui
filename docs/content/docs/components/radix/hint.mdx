@@ -1,0 +1,45 @@
+---
+base: radix
+title: Hint
+description: A styled tooltip for any element, plus truncated text that shows its full value only when it is clipped.
+---
+
+<ComponentTabs name="hint-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/hint
+```
+
+## Usage
+
+```tsx
+import { Hint, TruncatedText } from "@/components/hint";
+```
+
+```tsx
+<Hint content="Registration closes on 14 June.">
+  <Button variant="outline">Closing soon</Button>
+</Hint>
+```
+
+## Trigger
+
+`children` must be a single element that accepts a ref. It becomes the tooltip trigger. Keep the accessible name on the element itself with `aria-label` or visible text, since the tip is a hint and not a label.
+
+## Options
+
+`side` picks where the tip opens, `top` by default. `delayDuration` is the wait before it opens, 250 ms by default. With `disabled`, or with empty `content`, the child renders alone with no tooltip.
+
+## Truncated text
+
+`TruncatedText` clips to one line by default. Set `lines` to `2` or `3` to clamp longer text. The tooltip opens only when the text is actually clipped, and shows `tip` or the text itself.
+
+```tsx
+<TruncatedText lines={2} className="w-48">
+  {description}
+</TruncatedText>
+```
+
+`Hint` also takes `onlyWhenTruncated` for your own elements, and `truncateClass(lines)` returns the matching clamp class.

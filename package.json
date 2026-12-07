@@ -1,5 +1,5 @@
 {
-  "name": "diceui",
+  "name": "ui",
   "packageManager": "pnpm@12.14.0",
   "engines": {
     "node": ">=22.13.0"
@@ -7,8 +7,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "docs",
-    "packages/*"
+    "docs"
   ],
   "scripts": {
     "clean": "rimraf --glob **/node_modules **/dist **/.source **/.turbo **/.next **/pnpm-lock.yaml **/.tsbuildinfo",
@@ -18,7 +17,6 @@
     "validate:registry": "pnpm --filter=docs validate:registry --loglevel silent",
     "clean:registry": "pnpm --filter=docs clean:registry --loglevel silent",
     "test:registry": "pnpm --filter=docs test:registry --loglevel silent",
-    "build:packages": "pnpm --filter \"@diceui/*\" build",
     "dev": "turbo dev",
     "docs:dev": "turbo -F docs dev",
     "lint": "oxlint .",
@@ -27,11 +25,9 @@
     "format:check": "oxfmt --check",
     "typecheck": "turbo typecheck",
     "check": "turbo lint typecheck --affected && pnpm format",
-    "test": "turbo test",
-    "release": "changeset publish"
+    "test": "turbo test"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
     "@guidepup/virtual-screen-reader": "^0.33.0",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",

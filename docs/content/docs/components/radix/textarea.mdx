@@ -1,0 +1,28 @@
+---
+base: radix
+title: Textarea
+description: A multi-line text field that grows with its content.
+---
+
+<ComponentTabs name="textarea-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/textarea
+```
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/ui/textarea";
+```
+
+```tsx
+<Textarea placeholder="Add notes for the design team." />
+```
+
+## Sizing
+
+The field grows as people type, with a minimum height of 4rem. Set a fixed height with `className`. Use `aria-invalid` to show the error style.
+

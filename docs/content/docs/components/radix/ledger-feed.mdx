@@ -1,0 +1,52 @@
+---
+base: radix
+title: Ledger Feed
+description: A list of money or quantity movements grouped by day, with signed amounts, running balance and paging.
+new: true
+---
+
+<ComponentTabs name="ledger-feed-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/ledger-feed
+```
+
+## Usage
+
+```tsx
+import { LedgerFeed } from "@/components/ledger-feed";
+```
+
+```tsx
+<LedgerFeed
+  ariaLabel="Wallet activity"
+  entries={entries}
+  kinds={kinds}
+  showBalance
+  hasMore={hasMore}
+  loadingMore={isFetchingNextPage}
+  onLoadMore={fetchNextPage}
+/>
+```
+
+## Entries
+
+`amount` is signed. With `currency` it is in minor units and shown with `Amount`. Without it the amount is a plain quantity, with an optional `unit`, for stock movements. Entries are sorted newest first and grouped by day in `timeZone`. Entries with no usable `at` go last under "Undated".
+
+`status` is `pending`, `failed` or `reversed`. These show a badge, a muted or struck amount, and are left out of the day subtotal.
+
+## Filtering
+
+`kinds` adds filter buttons with counts. The filter is kept inside unless you pass `filter` and `onFilterChange`. Filtering covers the loaded entries, so server filtering is yours to do. A filter with no matches offers to clear it.
+
+## Paging
+
+Give `hasMore`, `loadingMore` and `onLoadMore` for a "Load older" button. `mergePages` in the logic file appends a page without duplicates. When `hasMore` is `false` the feed ends with "Start of history". Loaded rows are announced.
+
+## Rows
+
+Each day is a section with a heading, and entries are list items. The balance has a visible label, and the time sits under the title on narrow widths and in its own column when wide. Use `onEntryClick` or an entry `href` (with `linkComponent` for a router link) to make a title the row's link. `renderEntry` replaces the row content.
+
+`checkBalances` reports entries whose balance does not follow from the older one. It is a check for development, and the feed shows nothing for it.

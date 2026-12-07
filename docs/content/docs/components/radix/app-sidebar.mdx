@@ -1,0 +1,68 @@
+---
+base: radix
+title: App Sidebar
+description: The app navigation rail, with groups, a filter, a collapsed icon mode and a sheet on phones.
+new: true
+---
+
+<ComponentTabs name="app-sidebar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/app-sidebar
+```
+
+## Usage
+
+```tsx
+import {
+  AppSidebar,
+  AppSidebarTrigger,
+  SkipToContent,
+} from "@/components/app-sidebar";
+```
+
+```tsx
+<AppSidebar
+  groups={[
+    {
+      id: "main",
+      items: [
+        { id: "overview", label: "Overview", href: "/", icon: HomeIcon },
+        { id: "tasks", label: "Tasks", href: "/tasks", count: 12 },
+      ],
+    },
+  ]}
+  activeId="overview"
+  persistKey="sidebar-collapsed"
+/>
+```
+
+## Active item
+
+Pass `activeId`, or `isActive(item)` if your router owns matching. `resolveActive(groups, pathname)` picks the item with the longest matching path. The active link has `aria-current="page"` and a bar on its left edge, so colour is not the only cue.
+
+## Links
+
+Links are plain anchors. To use your router, pass `renderLink` and apply `className` and `aria-current` to the element it returns.
+
+## Badges
+
+`count` shows a number, capped at "99+", and is hidden at zero. `dot` shows a dot for "has updates". Both have text for screen readers. In the collapsed rail a count becomes a dot and a parent adds up the counts of its children.
+
+## Collapsed rail
+
+The rail is 220px wide, or 56px with icons only. Labels move to a tooltip that shows on hover and keyboard focus. Control it with `collapsed` and `onCollapsedChange`, or let it manage itself with `defaultCollapsed`. The `[` key toggles it.
+
+`persistKey` saves the choice in localStorage. It is applied before the first paint on the client, but server markup uses `defaultCollapsed`.
+
+## Filter
+
+`filter` adds a search field. It matches labels and `keywords`, not links, and ignores case and accents. It announces the match count and shows a clear button when nothing matches. In the collapsed rail it becomes a search button that expands the rail and focuses the field.
+
+## Phones
+
+Below `md` the rail renders as a left sheet with 44px rows, and choosing an item closes it. Put `AppSidebarTrigger` in your top bar and control the sheet with `mobileOpen` and `onMobileOpenChange`.
+
+Render `SkipToContent` first in the page, and give your main area `id="main-content"`.

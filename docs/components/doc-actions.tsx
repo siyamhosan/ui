@@ -6,17 +6,17 @@ import * as React from "react";
 
 import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { Button } from "@/styles/base-nova/ui/button";
+import { Button } from "@/styles/radix-nova/ui/button";
 import {
   ButtonGroup,
   ButtonGroupSeparator,
-} from "@/styles/base-nova/ui/button-group";
+} from "@/styles/radix-nova/ui/button-group";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/styles/base-nova/ui/dropdown-menu";
+} from "@/styles/radix-nova/ui/dropdown-menu";
 
 const markdownCache = new Map<string, string>();
 
@@ -147,32 +147,28 @@ function PageMenu({ markdownUrl, className, ...props }: PageMenuProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="secondary"
-            size="icon-sm"
-            className={cn(
-              "size-7 [&_svg:not([class*='size-'])]:size-3.5",
-              className,
-            )}
-            {...props}
-          >
-            <ChevronDown />
-          </Button>
-        }
-      />
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="secondary"
+          size="icon-sm"
+          aria-label="More page actions"
+          className={cn(
+            "size-7 [&_svg:not([class*='size-'])]:size-3.5",
+            className,
+          )}
+          {...props}
+        >
+          <ChevronDown />
+        </Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
         {items.map((item) => (
-          <DropdownMenuItem
-            key={item.href}
-            render={
-              <a href={item.href} rel="noreferrer noopener" target="_blank">
-                {item.icon}
-                {item.title}
-              </a>
-            }
-          />
+          <DropdownMenuItem key={item.href} asChild>
+            <a href={item.href} rel="noreferrer noopener" target="_blank">
+              {item.icon}
+              {item.title}
+            </a>
+          </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
     </DropdownMenu>

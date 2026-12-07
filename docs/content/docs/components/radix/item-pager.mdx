@@ -1,0 +1,39 @@
+---
+base: radix
+title: Item Pager
+description: Previous and next buttons with a "3 of 12" readout, for stepping through a list of records.
+---
+
+<ComponentTabs name="item-pager-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/item-pager
+```
+
+## Usage
+
+```tsx
+import { ItemPager } from "@/components/item-pager";
+```
+
+```tsx
+<ItemPager
+  index={index}
+  total={items.length}
+  label="message"
+  onPrev={() => setIndex((i) => i - 1)}
+  onNext={() => setIndex((i) => i + 1)}
+/>
+```
+
+## Position
+
+`index` is the 0-based position of the current item. The readout shows it 1-based, and shows "0 of 0" when `total` is `0`. Each button is disabled at its end of the range. The readout is a polite live region, so screen readers hear the new position.
+
+## Labels and shortcuts
+
+`label` is the singular noun used in the button names, such as "Previous message".
+
+`keys` shows a key chip in each button and sets `aria-keyshortcuts`, and turns on tooltips. It does not bind the keys. Handle them in your page.

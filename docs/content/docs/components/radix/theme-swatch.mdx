@@ -1,0 +1,47 @@
+---
+base: radix
+title: Theme Swatch
+description: A tiny preview of a theme, showing its colours and button radius, for pickers and anywhere a theme is named.
+---
+
+<ComponentTabs name="theme-swatch-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/theme-swatch
+```
+
+## Usage
+
+```tsx
+import { ThemeSwatch } from "@/components/theme-swatch";
+```
+
+```tsx
+<ThemeSwatch
+  radius="0"
+  colors={{
+    background: "#fff7ed",
+    foreground: "#431407",
+    primary: "#ea580c",
+    muted: "#fed7aa",
+  }}
+/>
+```
+
+The swatch draws a muted tile behind a page-coloured card, a text line and a button chip in the main colour.
+
+## Radius
+
+`radius` is a CSS length for the button chip's corners, such as `"0"` or `"9999px"`. It defaults to `"3px"`.
+
+## Colours
+
+Only `background`, `foreground` and `primary` are required. `muted` sets the tile behind the card; without it the tile is a blend of `background` and `foreground`.
+
+## Size
+
+`size` is `sm`, `md` (the default) or `fill`. `fill` takes its container's size, such as the icon tile of a picker option. A `className` can set any other size.
+
+The swatch is decorative and hidden from screen readers, so put the theme's name next to it.

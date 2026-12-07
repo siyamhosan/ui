@@ -1,0 +1,40 @@
+---
+base: radix
+title: Cursor Pager
+description: Newer and older buttons for feeds that have no page numbers or totals.
+---
+
+<ComponentTabs name="cursor-pager-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/cursor-pager
+```
+
+## Usage
+
+```tsx
+import { CursorPager } from "@/components/cursor-pager";
+```
+
+```tsx
+<CursorPager
+  label="items"
+  summary="Showing 50 items"
+  hasNewer={Boolean(prevCursor)}
+  hasOlder={Boolean(nextCursor)}
+  onNewer={() => load(prevCursor)}
+  onOlder={() => load(nextCursor)}
+/>
+```
+
+## Page size
+
+Pass `pageSize` and `onPageSizeChange` to show a page size select. `pageSizes` sets the choices and defaults to 25, 50 and 100.
+
+## Busy
+
+`busy` keeps the rows on screen, turns the buttons into soft-disabled ones and sets `aria-busy`. The `summary` is a polite live region, so changes are announced.
+
+Use a pagination bar instead when you know page numbers and totals.

@@ -1,0 +1,49 @@
+---
+base: radix
+title: Unsaved Bar
+description: A Save and Discard bar for a page of editable fields that appears when something has changed.
+---
+
+<ComponentTabs name="unsaved-bar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/unsaved-bar
+```
+
+## Usage
+
+```tsx
+import { UnsavedBar } from "@/components/unsaved-bar";
+```
+
+```tsx
+<UnsavedBar
+  dirty={dirty}
+  dirtyCount={changes.length}
+  saving={saving}
+  onSave={save}
+  onDiscard={reset}
+/>
+```
+
+The bar opens when `dirty` or `saving` is true and collapses when neither is. You own the saving and the error text.
+
+## Changes
+
+`dirtyCount` gives the headline "3 unsaved changes". `changes` lists them as plain sentences such as "Registration: turned on". The first three show, then "and N more".
+
+## Blockers
+
+`blockers` lists what stops the save, each with a `text` and the `fieldId` of the control to fix. Clicking one scrolls to the field and focuses it. While there are blockers the headline reads "Can't save yet" and Save is off. `onGo` runs first when the control is not on screen yet, for example on another tab.
+
+For a single reason, `disabledReason` blocks Save and shows the text. Prefer blockers, which name the field.
+
+## Saving and errors
+
+`saving` shows a busy Save button and "Saving…". `error` shows a message in an alert.
+
+## Shortcut and position
+
+Ctrl or Cmd and S saves while the bar is showing, unless Save is blocked or busy. Turn it off with `shortcut={false}`. `sticky` pins the bar to the bottom of the scroll area, and is on by default.

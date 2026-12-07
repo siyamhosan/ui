@@ -1,14 +1,13 @@
-import {
-  QRCode,
-  QRCodeCanvas,
-  QRCodeSkeleton,
-} from "@/registry/bases/radix/ui/qr-code";
+import { QrCode } from "@/registry/bases/radix/components/qr-code";
 
-export default function QRCodeDemo() {
+export default function QrCodeDemo() {
   return (
-    <QRCode value="https://diceui.com" size={200}>
-      <QRCodeSkeleton />
-      <QRCodeCanvas />
-    </QRCode>
+    <div className="flex flex-col items-center gap-3">
+      <QrCode
+        value="https://events.example.com/check-in/spring-open"
+        label="Check-in link for Spring Open"
+      />
+      <p className="text-sm text-muted-foreground">Scan to check in.</p>
+    </div>
   );
 }

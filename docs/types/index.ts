@@ -1,8 +1,3 @@
-import type { ClientUploadedFileData } from "uploadthing/types";
-
-import type { Button as BaseButton } from "@/registry/bases/base/ui/button";
-import type { Button } from "@/registry/bases/radix/ui/button";
-
 export type ControlledProps<T extends React.ElementType> = Omit<
   React.ComponentProps<T>,
   "defaultValue" | "value" | "onValueChange"
@@ -62,8 +57,3 @@ export type Side = "top" | "right" | "bottom" | "left";
 export type PointerDownOutsideEvent = CustomEvent<{
   originalEvent: PointerEvent;
 }>;
-
-export type ButtonProps = React.ComponentProps<typeof Button>;
-export type BaseButtonProps = React.ComponentProps<typeof BaseButton>;
-
-export interface UploadedFile<T = unknown> extends ClientUploadedFileData<T> {}

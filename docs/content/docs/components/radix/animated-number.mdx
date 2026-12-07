@@ -1,0 +1,39 @@
+---
+base: radix
+title: Animated Number
+description: A number that rolls to its new value and tints green for a moment when it goes up.
+---
+
+<ComponentTabs name="animated-number-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/animated-number
+```
+
+## Usage
+
+```tsx
+import { AnimatedNumber, AnimatedPercent } from "@/components/animated-number";
+```
+
+```tsx
+<AnimatedNumber value={visits} className="text-3xl font-semibold" />
+```
+
+## Behaviour
+
+The first value shows as it is, and an unchanged value does not animate again. Under reduced motion the number just swaps. Figures are tabular, so the width does not jitter, and screen readers get the whole number.
+
+## Cue
+
+The green tint on a rise is on by default. Set `cue={false}` where an increase is not good news.
+
+## Percent
+
+`AnimatedPercent` takes a `share` from 0 to 1 and shows it rounded to a whole percent. A share above 0 but under 0.5% shows as plain `<1%` text, and a share just short of 1 shows as 99%, never 100%. Use `suffix` to extend the label, for example `"% submitted"`. `cue` works as it does on `AnimatedNumber`.
+
+## Prefix and suffix
+
+`prefix` and `suffix` on `AnimatedNumber` sit outside the rolling digits, for units and currency.

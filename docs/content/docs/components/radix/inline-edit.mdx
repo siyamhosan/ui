@@ -1,0 +1,41 @@
+---
+base: radix
+title: Inline Edit
+description: Click-to-edit single-line text that saves on Enter or blur and rolls back with a message if the save fails.
+---
+
+<ComponentTabs name="inline-edit-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/inline-edit
+```
+
+## Usage
+
+```tsx
+import { InlineEdit } from "@/components/inline-edit";
+```
+
+```tsx
+<InlineEdit
+  label="Project name"
+  value={name}
+  onSave={async (next) => await rename(next)}
+/>
+```
+
+## Saving
+
+Enter or blur saves, and Escape cancels. The new value shows at once and stays until your `value` catches up, so the old text never flashes back. A spinner shows while `onSave` runs. If it rejects, the value rolls back and the error message appears under the field.
+
+An unchanged value does nothing, and the saved value is trimmed.
+
+## Validation
+
+`validate` returns a message to block saving, or `null` to allow it. The editor stays open until the value is valid.
+
+## Props
+
+`label` is the accessible name and is required because there is no visible label. `placeholder` shows for an empty value. `maxLength` and `disabled` work as on an input.

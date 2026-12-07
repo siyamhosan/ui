@@ -26,10 +26,7 @@ function getExampleModule(base: string, name: string) {
   let examplePromise = exampleModuleCache.get(key);
 
   if (!examplePromise) {
-    examplePromise =
-      base === "base"
-        ? import(`@/registry/bases/base/examples/${name}`)
-        : import(`@/registry/bases/radix/examples/${name}`);
+    examplePromise = import(`@/registry/bases/radix/examples/${name}`);
     exampleModuleCache.set(key, examplePromise);
   }
 

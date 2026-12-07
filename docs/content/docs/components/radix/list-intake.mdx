@@ -1,0 +1,49 @@
+---
+base: radix
+title: List Intake
+description: Paste or upload a block of lines, review what was parsed, then add the valid ones.
+new: true
+---
+
+<ComponentTabs name="list-intake-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/list-intake
+```
+
+## Usage
+
+```tsx
+import { ListIntake } from "@/components/list-intake";
+```
+
+```tsx
+<ListIntake
+  label="Invite by email"
+  value={text}
+  onValueChange={setText}
+  validate={(v) => (isEmail(v) ? null : "Not an email address")}
+  noun={{ one: "email", many: "emails" }}
+  onConfirm={(values) => invite(values)}
+/>
+```
+
+## Review
+
+The text is the only state you hold. The parse is derived from it, about 150 ms after the last keystroke, so counts never fall out of step with the text.
+
+The panel shows valid, duplicate and invalid counts and one sentence such as "128 valid, 3 duplicates removed, 2 invalid." Each problem line is listed with its number and reason. Pressing one selects that line in the text.
+
+The first copy of a repeated value wins, and later ones are listed as "Same as line 2". Turn "Remove duplicates" off to keep repeats.
+
+## Adding
+
+The button reads "Add 128 emails" and adds the valid lines only. With `blockOnInvalid` it waits until every line is fixed. When it cannot run, it stays focusable and says why: empty text, over `max` or over `maxBytes`. Ctrl or Cmd with Enter in the text also confirms.
+
+## Files
+
+Upload, or drop a file onto the text. The file is appended after the current text. A file over `maxBytes` or one that cannot be read shows an error and leaves the text as it was.
+
+`readOnly` and `disabled` hide the toolbar and lock the text.

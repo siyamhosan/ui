@@ -1,0 +1,50 @@
+---
+base: radix
+title: Scroll Spy Nav
+description: An "On this page" list that highlights the section in view and jumps to sections on long pages.
+new: true
+---
+
+<ComponentTabs name="scroll-spy-nav-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/scroll-spy-nav
+```
+
+## Usage
+
+```tsx
+import { ScrollSpyNav } from "@/components/scroll-spy-nav";
+```
+
+```tsx
+<ScrollSpyNav
+  offset={64}
+  items={[
+    { id: "profile", label: "Profile" },
+    { id: "billing", label: "Billing", status: "error" },
+  ]}
+/>
+```
+
+Each `id` must match the `id` of a section on the page. Fewer than two visible items renders nothing.
+
+## Layout
+
+From `xl` up it is a list with a marker bar on the active item. Below `xl` it is a select that follows the active section. Both come from the same items, and CSS shows one of them.
+
+## Scroll offset
+
+`offset` is the height in px of a sticky header, so a section stops below it. Pass `scrollRoot` when the page scrolls inside a container instead of the window.
+
+## Jumping
+
+Choosing a section scrolls to it, moves focus to it and updates the URL hash. Pass `updateHash={false}` to leave the URL alone. Reduced motion jumps instantly. While a jump is scrolling, the highlight stays on the target instead of flickering through the sections in between.
+
+`onNavigate` runs before the jump, for example to open a collapsed section. A section that is not on the page is shown disabled.
+
+## Status
+
+`status` adds a dot with text for screen readers: `error`, `warning` or `done`. `level: 2` indents an item. `activeId` and `onActiveChange` control the active section.

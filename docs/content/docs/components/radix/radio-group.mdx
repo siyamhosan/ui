@@ -1,0 +1,33 @@
+---
+base: radix
+title: Radio Group
+description: A set of options where exactly one can be chosen.
+---
+
+<ComponentTabs name="radio-group-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/radio-group
+```
+
+## Usage
+
+```tsx
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+```
+
+```tsx
+<RadioGroup defaultValue="all">
+  <div className="flex items-center gap-2">
+    <RadioGroupItem value="all" id="all" />
+    <Label htmlFor="all">All attendees</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <RadioGroupItem value="team" id="team" />
+    <Label htmlFor="team">Team members only</Label>
+  </div>
+</RadioGroup>
+```
+

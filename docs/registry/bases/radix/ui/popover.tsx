@@ -1,8 +1,10 @@
 "use client";
 
-import { cn } from "cn";
+import type * as React from "react";
+
 import { Popover as PopoverPrimitive } from "radix-ui";
-import * as React from "react";
+
+import { cn } from "@/registry/bases/radix/lib/utils";
 
 function Popover({
   ...props
@@ -29,7 +31,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "cn-popover-content z-50 w-72 origin-(--radix-popover-content-transform-origin) outline-hidden",
+          "z-50 w-72 origin-(--radix-popover-content-transform-origin) rounded-md border bg-popover p-4 text-popover-foreground shadow-[var(--depth-lg)] outline-hidden data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
           className,
         )}
         {...props}
@@ -48,7 +50,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-header"
-      className={cn("cn-popover-header", className)}
+      className={cn("flex flex-col gap-1 text-sm", className)}
       {...props}
     />
   );
@@ -56,9 +58,9 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
 
 function PopoverTitle({ className, ...props }: React.ComponentProps<"h2">) {
   return (
-    <div
+    <h2
       data-slot="popover-title"
-      className={cn("cn-popover-title", className)}
+      className={cn("font-medium", className)}
       {...props}
     />
   );
@@ -71,7 +73,7 @@ function PopoverDescription({
   return (
     <p
       data-slot="popover-description"
-      className={cn("cn-popover-description", className)}
+      className={cn("text-muted-foreground", className)}
       {...props}
     />
   );
@@ -79,10 +81,10 @@ function PopoverDescription({
 
 export {
   Popover,
-  PopoverAnchor,
+  PopoverTrigger,
   PopoverContent,
-  PopoverDescription,
+  PopoverAnchor,
   PopoverHeader,
   PopoverTitle,
-  PopoverTrigger,
+  PopoverDescription,
 };

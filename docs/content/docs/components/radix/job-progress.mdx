@@ -1,0 +1,43 @@
+---
+base: radix
+title: Job Progress
+description: A segmented progress bar for a batch job, with a legend of counts, the job state and an optional time estimate.
+---
+
+<ComponentTabs name="job-progress-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/job-progress
+```
+
+## Usage
+
+```tsx
+import { JobProgress } from "@/components/job-progress";
+```
+
+```tsx
+<JobProgress
+  counts={{ total: 1200, succeeded: 640, failed: 12 }}
+  perMinute={120}
+  label="Import"
+/>
+```
+
+## Counts
+
+`counts` has `total`, `succeeded` and optional `failed` and `cancelled`. Values are clamped, so a bad payload cannot overflow the bar. The legend shows every count in words, so colour is never the only cue.
+
+## State
+
+The state badge is worked out from the counts: queued, running, completed, completed with failures, or cancelled when every item was cancelled. When counts cannot tell, pass `hint` as `running`, `paused`, `failed` or `cancelled`. `failed` and `cancelled` win even with work left. `state` forces the shown state outright. `showState={false}` hides the badge.
+
+## Time estimate
+
+`perMinute` is the item rate. While the job is running, the legend adds a line such as "about 3 min left".
+
+## Wording
+
+`words` renames the legend entries for other kinds of job, for example `{ succeeded: "Imported", failed: "Skipped" }`. `label` is the accessible name of the bar.

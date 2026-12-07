@@ -1,0 +1,38 @@
+---
+base: radix
+title: Text Presets
+description: Toggle chips that add or remove a line of preset text in a text field.
+---
+
+<ComponentTabs name="text-presets-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/text-presets
+```
+
+## Usage
+
+```tsx
+import { TextPresets } from "@/components/text-presets";
+```
+
+```tsx
+<TextPresets
+  presets={[
+    { id: "thanks", label: "Thanks", text: "Thanks for getting in touch." },
+    { id: "follow-up", label: "Follow up", text: "I will follow up tomorrow." },
+  ]}
+  value={value}
+  onChange={setValue}
+/>
+```
+
+## Behaviour
+
+Each preset has a short `label` for the chip and the `text` that is added as its own line, word for word. A chip is on while that line is in the value.
+
+Turning a chip off removes the line only while it is unchanged, so edits to the text are kept. It pairs with any textarea that shares the same value.
+
+The `label` prop names the group and defaults to "Quick add". Nothing renders when `presets` is empty.

@@ -1,0 +1,35 @@
+---
+base: radix
+title: Code Editor
+description: A CodeMirror source editor for TypeScript or JSON, with line numbers and highlighting.
+---
+
+<ComponentTabs name="code-editor-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/code-editor
+```
+
+## Usage
+
+```tsx
+import { CodeEditor, ExpandableCodeEditor } from "@/components/code-editor";
+```
+
+```tsx
+<CodeEditor
+  label="Source"
+  htmlName="source"
+  value={value}
+  onChange={setValue}
+  language="typescript"
+/>
+```
+
+## Variants
+
+`CodeEditor` is the bare editor. `ExpandableCodeEditor` adds an Expand editor button that opens the same value in a large dialog.
+
+Set `isReadOnly` to show code that cannot be edited. Size the bare editor with `rows` or `height`, and the expandable one with `inlineRows` or `height`. Both accept `ariaDescribedBy` and `isInvalid` to wire up description and error text. The editor follows the current light or dark theme and needs a browser, so render it on the client.

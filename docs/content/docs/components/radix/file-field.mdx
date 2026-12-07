@@ -1,0 +1,43 @@
+---
+base: radix
+title: File Field
+description: A form field for one file, with a dropzone, a file chip, validation and upload progress.
+---
+
+<ComponentTabs name="file-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/file-field
+```
+
+## Usage
+
+```tsx
+import { FileField } from "@/components/file-field";
+```
+
+```tsx
+<FileField
+  label="Members CSV"
+  accept={[".csv"]}
+  maxBytes={1024 * 1024}
+  file={file}
+  onFile={setFile}
+/>
+```
+
+You hold the file. `onFile` is called with a valid file, or with `null` when someone removes it. Without a file the field shows a dropzone, and with one it shows a chip with the name and size.
+
+## Validation
+
+`accept` and `maxBytes` are checked before `onFile` runs, and an empty file is rejected too. A rejected file shows a message under the field and the dropzone offers "Try another file". An `error` you pass takes priority, for example a failed upload.
+
+## Upload status
+
+Set `status` to `uploading` and the chip shows a progress bar and locks Remove. `progress` is 0 to 100, and leaving it out gives an indeterminate bar. `uploaded` shows a finished line, which `uploadedLabel` can reword.
+
+`hint` is the small print inside the dropzone, such as "CSV, up to 1 MB".
+
+It takes the shared field props: `label`, `description`, `required`, `optional` and `disabled`.

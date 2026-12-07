@@ -1,0 +1,42 @@
+---
+base: radix
+title: Usage Meter
+description: A quantity against a limit, with a near-limit state and an over-limit state.
+new: true
+---
+
+<ComponentTabs name="usage-meter-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/usage-meter
+```
+
+## Usage
+
+```tsx
+import { UsageMeter, UsageMeterGroup } from "@/components/usage-meter";
+```
+
+```tsx
+<UsageMeter label="Seats" used={8} limit={10} unit="seats" />
+```
+
+## States
+
+The meter is `ok` below the near threshold (0.8 of the limit by default, set with `thresholds`), `near` from there, `at-limit` when used equals the limit, and `over` above it. Over shows "5 over (25 of 20)" and a marker on the bar. The state is also in the text and an icon, so colour is never the only cue.
+
+`limit={null}` means unlimited. It shows "12 used" with no bar and no meter role.
+
+## Meter semantics
+
+The bar has `role="meter"` with a value text such as "12 of 20 seats, near limit". An unknown `used` (`NaN`) shows a dash and the value text "Unavailable".
+
+## Inline and reset
+
+`variant="inline"` is a compact cell with a short bar, for tables. `onReset` adds a ghost button named "Reset" plus the label. It is disabled when nothing is used. Wrap the handler in a confirm dialog if a reset is costly.
+
+## Segments
+
+`UsageMeterGroup` stacks meters. Give it `segments` and a `limit` to show one bar split between consumers, with a legend.

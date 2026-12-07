@@ -1,0 +1,68 @@
+---
+base: radix
+title: Auth Layout
+description: One centred card frame for sign in, invite, reset password and other pre-session pages.
+new: true
+---
+
+<ComponentTabs name="auth-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/auth-layout
+```
+
+## Usage
+
+```tsx
+import { AuthLayout } from "@/components/auth-layout";
+```
+
+```tsx
+<AuthLayout
+  title="Reset your password"
+  description="Choose a new password for your account."
+  brand={<AuthLayout.Brand>Invoice Portal</AuthLayout.Brand>}
+  footer={<a href="/sign-in">Back to sign in</a>}
+  legal={<a href="/terms">Terms</a>}
+>
+  <ResetForm />
+</AuthLayout>
+```
+
+## States
+
+`status` is one of `ready`, `loading`, `error`, `success`, `invalid-link`, `expired-link`, `not-found`, `denied` and `feature-off`. Every state keeps the same card, so the page does not jump.
+
+`loading` shows a form skeleton with `skeletonFields` rows. Every other state replaces the form with a message. Pass wording for your product in `states`; only the keys you give replace the defaults.
+
+```tsx
+<ComponentTabs name="auth-layout-states-demo" />
+```
+
+`resolveAuthStatus` in the logic file picks a status from your signals. Feature off wins, then loading, then a bad token (not found, expired, invalid), then denied, error and success.
+
+Link states never say whether an account exists.
+
+## Errors
+
+A submit error goes in `error`. The form stays and a notice shows above it, with a retry button when `onRetry` is set. Pass `errorRef` to move focus to the notice after a failed submit.
+
+`status="error"` is for a failed token lookup. It replaces the form and shows a retry button.
+
+## Aside and slots
+
+`aside` shows a panel beside the card once the layout itself is at least 56rem wide, so it also behaves inside narrow frames, and never on phones. It is hidden from screen readers unless you give `asideLabel`. `asidePosition="start"` moves it to the left.
+
+`banner` sits above the form, for notices such as a session that expired. `legal` is a wrapping row under the card; pass plain links, as the row styling is already applied. The `Brand`, `Aside`, `Footer`, `Legal` and `Divider` parts are optional helpers (`Legal` is already applied to the `legal` prop); `Divider` is the "or" line between sign-in methods.
+
+## Accessibility
+
+The title is the only `h1`, and state titles take its place. Focus moves to the title when the status changes, except into loading and from loading to ready, so the form owner keeps first field focus. Success and loading are announced as status, and errors as alerts.
+
+The layout does not set `autoComplete`. Set `username`, `current-password`, `new-password` or `one-time-code` on your fields.
+
+## Layout
+
+The page scrolls as one document and has no sticky regions. The card is centred with `min-h-dvh`, and sits at the top on viewports under 480px tall. Inside an `AppShell` it fills the space under the shell header.

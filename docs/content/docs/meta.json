@@ -1,9 +1,9 @@
 {
   "pages": [
     "introduction",
+    "theming",
     "components/index",
     "utilities/index",
-    "...changelog",
     "---Components---",
     "...components",
     "---Utilities---",

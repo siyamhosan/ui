@@ -1,167 +1,122 @@
 "use client";
 
-import type { Column, ColumnDef } from "@tanstack/react-table";
+import { useMemo, useState } from "react";
 
+import { DataTable } from "@/registry/bases/radix/components/data-table";
 import {
-  CheckCircle,
-  CheckCircle2,
-  DollarSign,
-  MoreHorizontal,
-  Text,
-  XCircle,
-} from "lucide-react";
-
-import type { DataTableFeatures } from "@/lib/data-table-features";
-
-import { DataTable } from "@/components/data-table/data-table";
-import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
-import { getDataTableSelectColumn } from "@/components/data-table/data-table-select-column";
-import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
-import { useDataTable } from "@/registry/bases/radix/hooks/use-data-table";
+  proportional,
+  type TableColumn,
+} from "@/registry/bases/radix/components/table-columns";
 import { Badge } from "@/registry/bases/radix/ui/badge";
-import { Button } from "@/registry/bases/radix/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/registry/bases/radix/ui/dropdown-menu";
 
-interface Project {
+type Project = {
   id: string;
-  title: string;
-  status: "active" | "inactive";
-  budget: number;
-}
+  name: string;
+  city: string;
+  members: number;
+  status: "active" | "pending";
+};
 
-const data: Project[] = [
+const PROJECTS: Project[] = [
   {
-    id: "1",
-    title: "Project Alpha",
+    id: "t1",
+    name: "Atlas",
+    city: "Lisbon",
+    members: 12,
     status: "active",
-    budget: 50000,
+  },
+  { id: "t2", name: "Beacon", city: "Oslo", members: 9, status: "active" },
+  {
+    id: "t3",
+    name: "Cobalt",
+    city: "Porto",
+    members: 14,
+    status: "pending",
   },
   {
-    id: "2",
-    title: "Project Beta",
-    status: "inactive",
-    budget: 75000,
+    id: "t4",
+    name: "Drift",
+    city: "Gdansk",
+    members: 11,
+    status: "active",
   },
   {
-    id: "3",
-    title: "Project Gamma",
-    status: "active",
-    budget: 25000,
-  },
-  {
-    id: "4",
-    title: "Project Delta",
-    status: "active",
-    budget: 100000,
+    id: "t5",
+    name: "Ember",
+    city: "Bergen",
+    members: 8,
+    status: "pending",
   },
 ];
 
-const columns: ColumnDef<DataTableFeatures, Project>[] = [
-  getDataTableSelectColumn(),
+const COLUMNS: TableColumn<Project>[] = [
+  { key: "name", header: "Project", sortable: true, width: proportional(3) },
   {
-    id: "title",
-    accessorKey: "title",
-    header: ({ column }: { column: Column<DataTableFeatures, Project> }) => (
-      <DataTableColumnHeader column={column} label="Title" />
-    ),
-    cell: ({ cell }) => <div>{cell.getValue<Project["title"]>()}</div>,
-    meta: {
-      label: "Title",
-      placeholder: "Search titles...",
-      variant: "text",
-      icon: Text,
-    },
-    enableColumnFilter: true,
+    key: "city",
+    header: "City",
+    sortable: true,
+    width: proportional(2),
+    hideBelow: "sm",
   },
   {
-    id: "status",
-    accessorKey: "status",
-    header: ({ column }: { column: Column<DataTableFeatures, Project> }) => (
-      <DataTableColumnHeader column={column} label="Status" />
-    ),
-    cell: ({ cell }) => {
-      const status = cell.getValue<Project["status"]>();
-      const Icon = status === "active" ? CheckCircle2 : XCircle;
-
-      return (
-        <Badge variant="outline" className="capitalize">
-          <Icon />
-          {status}
-        </Badge>
-      );
-    },
-    meta: {
-      label: "Status",
-      variant: "select",
-      options: [
-        { label: "Active", value: "active", icon: CheckCircle },
-        { label: "Inactive", value: "inactive", icon: XCircle },
-      ],
-    },
-    enableColumnFilter: true,
+    key: "members",
+    header: "Members",
+    sortable: true,
+    align: "end",
+    width: proportional(1),
   },
   {
-    id: "budget",
-    accessorKey: "budget",
-    header: ({ column }: { column: Column<DataTableFeatures, Project> }) => (
-      <DataTableColumnHeader column={column} label="Budget" />
+    key: "status",
+    header: "Status",
+    width: proportional(1),
+    renderCell: (project) => (
+      <Badge variant={project.status === "active" ? "success" : "warning"}>
+        {project.status === "active" ? "Active" : "Pending"}
+      </Badge>
     ),
-    cell: ({ cell }) => {
-      const budget = cell.getValue<Project["budget"]>();
-
-      return (
-        <div className="flex items-center gap-1">
-          <DollarSign className="size-4" />
-          {budget.toLocaleString()}
-        </div>
-      );
-    },
-  },
-  {
-    id: "actions",
-    cell: function Cell() {
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon">
-              <MoreHorizontal className="h-4 w-4" />
-              <span className="sr-only">Open menu</span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem>Edit</DropdownMenuItem>
-            <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      );
-    },
-    size: 32,
   },
 ];
 
 export default function DataTableDemo() {
-  // Client mode sorts, filters, and paginates `data` in the browser.
-  const { table } = useDataTable({
-    mode: "client",
-    data,
-    columns,
-    config: { defaultSorting: [{ id: "title", desc: true }] },
-    initialState: {
-      columnPinning: { start: [], end: ["actions"] },
-    },
-    getRowId: (row) => row.id,
-  });
+  const [sort, setSort] = useState("name");
+  const [order, setOrder] = useState<"asc" | "desc">("asc");
+  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+
+  const rows = useMemo(() => {
+    const direction = order === "asc" ? 1 : -1;
+    return [...PROJECTS].sort((a, b) => {
+      const left = a[sort as keyof Project];
+      const right = b[sort as keyof Project];
+      const result =
+        typeof left === "number" && typeof right === "number"
+          ? left - right
+          : String(left).localeCompare(String(right));
+      return result * direction;
+    });
+  }, [sort, order]);
 
   return (
-    <div className="data-table-container">
-      <DataTable table={table}>
-        <DataTableToolbar table={table} />
-      </DataTable>
+    <div className="w-full max-w-xl">
+      <DataTable
+        data={rows}
+        columns={COLUMNS}
+        idKey="id"
+        rowLabel={(project) => project.name}
+        sort={sort}
+        order={order}
+        onSortChange={(key, direction) => {
+          setSort(key);
+          setOrder(direction);
+        }}
+        selectedIds={selected}
+        onSelectedIdsChange={setSelected}
+        isRowSelectable={(project) => project.status === "active"}
+        selectionDisabledReason={(project) =>
+          project.status === "pending"
+            ? "Approve the project first."
+            : undefined
+        }
+      />
     </div>
   );
 }

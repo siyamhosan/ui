@@ -1,50 +1,45 @@
-"use client";
-
+import { BadgeOverflow } from "@/registry/bases/radix/components/badge-overflow";
 import { Badge } from "@/registry/bases/radix/ui/badge";
-import { BadgeOverflow } from "@/registry/bases/radix/ui/badge-overflow";
 
-const tags = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "Tailwind CSS",
-  "Shadcn UI",
-  "Radix UI",
-  "Zustand",
-  "React Query",
-  "Prisma",
-  "PostgreSQL",
+const ROLES = ["Owner", "Billing", "Editor", "Viewer", "Auditor"];
+const TAGS = [
+  "Infrastructure",
+  "Quarterly planning",
+  "Customer interviews",
+  "Design review",
+  "Backlog",
+  "Security",
 ];
+
+const item = (label: string) => <Badge variant="secondary">{label}</Badge>;
 
 export default function BadgeOverflowDemo() {
   return (
-    <div className="flex w-64 flex-col gap-8">
-      <div className="flex flex-col gap-3">
-        <h3 className="text-sm font-medium">Badge Overflow</h3>
-        <div className="w-64 rounded-md border p-3">
+    <div className="grid w-full max-w-md gap-5 text-sm">
+      <div className="grid gap-1.5">
+        <span className="text-muted-foreground">Roles, first three</span>
+        <BadgeOverflow
+          items={ROLES}
+          getKey={(r) => r}
+          renderItem={item}
+          moreLabel={(n) => `${n} more roles`}
+        />
+      </div>
+      <div className="grid gap-1.5">
+        <span className="text-muted-foreground">Tags, fitted to the width</span>
+        <div className="w-64 resize-x overflow-auto rounded-md border border-edge p-2">
           <BadgeOverflow
-            items={tags}
-            renderBadge={(_, label) => (
-              <Badge variant="secondary">{label}</Badge>
-            )}
+            mode="measure"
+            items={TAGS}
+            getKey={(t) => t}
+            renderItem={item}
+            moreLabel={(n) => `${n} more tags`}
           />
         </div>
       </div>
-      <div className="flex flex-col gap-3">
-        <h3 className="text-sm font-medium">
-          Badge Overflow with Custom Overflow
-        </h3>
-        <div className="w-64 rounded-md border p-3">
-          <BadgeOverflow
-            items={tags}
-            renderBadge={(_, label) => <Badge variant="default">{label}</Badge>}
-            renderOverflow={(count) => (
-              <Badge variant="secondary" className="bg-muted">
-                +{count} more
-              </Badge>
-            )}
-          />
-        </div>
+      <div className="grid gap-1.5">
+        <span className="text-muted-foreground">No roles</span>
+        <BadgeOverflow items={[]} getKey={(r: string) => r} renderItem={item} />
       </div>
     </div>
   );

@@ -1,0 +1,55 @@
+---
+base: radix
+title: Tag Input
+description: A field that turns typed or pasted text into removable chips, with validation per chip.
+new: true
+---
+
+<ComponentTabs name="tag-input-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/tag-input
+```
+
+## Usage
+
+```tsx
+import { isEmail, TagInput } from "@/components/tag-input";
+```
+
+```tsx
+<TagInput
+  label="Invite teammates"
+  value={emails}
+  onChange={setEmails}
+  validate={isEmail}
+  max={25}
+/>
+```
+
+## Adding values
+
+Enter, a comma, a paste or leaving the field turns the text into chips. Use `commitOn` to change that and `delimiters` to change what splits a paste. Quoted text such as `"a, b"` stays one value.
+
+A paste of many values becomes chips at once and is announced once, for example "3 added, 1 duplicate skipped, 1 invalid".
+
+## Validation
+
+`validate` returns the reason a value is bad, or `null`. By default a bad value stays as a flagged chip with the reason on hover and focus, and all reasons are listed under the field. Set `allowInvalid={false}` to refuse it with a message instead.
+
+`isEmail`, `isInteger({ min, max })` and `matches(regex, message)` are ready-made validators.
+
+Duplicates are skipped, ignoring case unless `caseSensitiveDuplicates` is set. The existing chip flashes and "Already added" is announced. `max` stops the input and shows the count.
+
+## Keyboard
+
+- Left arrow at the start of an empty input moves to the last chip. Left, Right, Home and End move between chips.
+- Backspace in an empty input focuses the last chip, and a second press removes it. Use `backspace="remove"` to remove at once.
+- Delete or Backspace on a chip removes it and focus moves to the next chip, or the input.
+- With `editable`, F2 or Enter on a chip edits it. Enter saves and Escape cancels.
+
+## Touch
+
+An Add button shows on touch screens, where Enter and comma are not always available. Set `showAddButton` to `true` or `false` to override.

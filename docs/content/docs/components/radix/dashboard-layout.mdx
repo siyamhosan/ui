@@ -1,0 +1,83 @@
+---
+base: radix
+title: Dashboard Layout
+description: An overview page frame with a header, period and refresh, a sticky filter strip, a KPI row and a grid of widgets that each handle their own state.
+new: true
+---
+
+<ComponentTabs name="dashboard-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/dashboard-layout
+```
+
+## Usage
+
+```tsx
+import { DashboardLayout } from "@/components/dashboard-layout";
+```
+
+```tsx
+<DashboardLayout
+  hasData
+  header={{ title: "Overview", updatedAt, onRefresh, refreshing }}
+  period={<RangeSelect />}
+  filters={<TeamFilter />}
+>
+  <DashboardLayout.Kpis>{tiles}</DashboardLayout.Kpis>
+  <DashboardLayout.Section id="progress" title="Progress">
+    <DashboardLayout.Widget span={8} title="Burndown">
+      {chart}
+    </DashboardLayout.Widget>
+    <DashboardLayout.Widget span={4} title="Workload">
+      {list}
+    </DashboardLayout.Widget>
+  </DashboardLayout.Section>
+</DashboardLayout>
+```
+
+Use it for an at-a-glance overview. For a list of records use a list layout, and for a page with one chart and no KPIs use `SectionCard` directly.
+
+## Parts
+
+- `Kpis` is a row of `StatTile`s. `columns` caps the row at 2 to 5, and `loading` with `count` draws skeleton tiles.
+- `Section` has an `id`, a `title` (`h2`) and a 12-column grid for its widgets.
+- `Widget` is a `SectionCard` with an `h3` title. It takes `span`, `status`, `minHeight`, `empty` and `onRetry`.
+- `Notice` holds a full-width callout above the row, such as a partial outage.
+
+## Spans
+
+A plain `span` number stacks to 12 below `lg` and takes that width from `lg`. Pass `{ base, sm, md, lg, xl }` for finer control; a missing size inherits the smaller one. Reading order is source order, so there is no `order` prop. In development a console warning appears when a row of widgets does not add up to 12.
+
+## Widget states
+
+Each widget owns its `status`: `loading`, `error`, `empty` or `ready`. One failing widget never blanks the page. Set `stale` to keep the data and show a "Could not refresh" line. After Retry, focus returns to the widget heading. Set `filtered` and `onClearFilters` and an empty widget offers to clear the filters. `minHeight` (`sm`, `md`, `lg`) reserves the body so the card does not jump.
+
+## Page states
+
+`state` is `ready`, `loading`, `error`, `forbidden`, `feature-off` or `not-found`. The header stays in every state.
+
+- `loading` draws a skeleton that mirrors the KPI row and the widget spans. Pass `hasData` once anything has loaded, and a reload becomes a quiet refresh with a thin busy line and a disabled Refresh button. It never swaps back to the skeleton.
+- `error` with no data shows a retry notice. With `hasData` it keeps the page and adds a notice above it.
+- `forbidden` and `feature-off` show the access panel. Set `forbidden` for the requirement and the request text.
+- `not-found` shows an empty state with an optional link back.
+
+## Header and filters
+
+`header` takes the `PageHeader` props plus `updatedAt`, `live`, `onRefresh` and `refreshing`. The "Updated" line turns stale after `staleAfterMs` (five minutes by default). Pass `period` for the date range control.
+
+`filters` sits in a strip that sticks under the shell header. Pass a `ResponsiveFilters` there so phones get the filter sheet. Set `stickyFilters={false}` to let it scroll.
+
+## Section index
+
+With four or more sections, a section index appears: a list on the left from `xl` and a select above it on smaller screens. Set `sectionIndex` to `true` or `false` to force it.
+
+## Bottom bar
+
+`bottomBar` goes through the bottom bar stack of `AppShell`, so it stacks with save bars and selection toolbars. Without a shell it falls back to a sticky bar that clears the phone safe area.
+
+## Inside and outside a shell
+
+Inside an `AppShell`, put the layout in `AppShell.Main`, which owns the width, padding and the single scroll. Without one, the layout renders its own `main`, applies `width` (default `wide`) and adds a skip link. Sticky offsets come from `--app-header-height`, so they resolve to zero when no shell sets it.

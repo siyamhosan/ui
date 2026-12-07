@@ -20,11 +20,6 @@ export function getHomeJsonLd() {
         logo: `${SITE_URL}/icon-512.png`,
         description: SITE_DESCRIPTION,
         sameAs: [GITHUB_URL],
-        founder: {
-          "@type": "Person",
-          name: "sadmann7",
-          url: "https://www.sadmn.com",
-        },
       },
       {
         "@type": "WebSite",

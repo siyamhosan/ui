@@ -3,7 +3,7 @@ import type { MDXComponents } from "mdx/types";
 import type * as React from "react";
 
 import { Callout } from "fumadocs-ui/components/callout";
-import { Pre } from "fumadocs-ui/components/codeblock";
+import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 import { Heading } from "fumadocs-ui/components/heading";
 import { Step, Steps } from "fumadocs-ui/components/steps";
 import defaultComponents from "fumadocs-ui/mdx";
@@ -13,7 +13,6 @@ import Link from "next/link";
 import type { source } from "@/lib/source";
 import type { RegistryBase } from "@/registry/registry";
 
-import { CodeBlock } from "@/components/code-block";
 import { CodeTabs } from "@/components/code-tabs";
 import {
   MdxTabsContent,
@@ -85,12 +84,6 @@ const KeyboardShortcutsTable = dynamic(() =>
 const ComponentList = dynamic(() =>
   import("@/components/component-list").then((mod) => ({
     default: mod.ComponentList,
-  })),
-);
-
-const Changelogs = dynamic(() =>
-  import("@/components/changelogs").then((mod) => ({
-    default: mod.Changelogs,
   })),
 );
 
@@ -203,7 +196,6 @@ export function useMdxComponents(
     }: React.ComponentProps<typeof ComponentList>) => (
       <ComponentList {...props} />
     ),
-    Changelogs: () => <Changelogs />,
   };
 }
 

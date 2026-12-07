@@ -1,0 +1,46 @@
+---
+base: radix
+title: Local Time
+description: Renders an instant in an explicit time zone so server and client output match, with a range form that names the date once.
+---
+
+<ComponentTabs name="local-time-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/local-time
+```
+
+## Usage
+
+```tsx
+import { LocalTime, LocalTimeRange } from "@/components/local-time";
+```
+
+```tsx
+<LocalTime value="2026-05-01T18:00:00Z" />
+<LocalTimeRange start={startsAt} end={endsAt} />
+```
+
+## Time zone
+
+`timeZone` is UTC by default, so server-rendered output matches hydration. Pass an IANA name such as `Asia/Tokyo` for a fixed zone. Pass `"browser"` to render UTC first and switch to the viewer's zone after hydration.
+
+## Formats
+
+`format` is `datetime` (default), `date`, `time` or `recent`, or any `Intl.DateTimeFormatOptions` object.
+
+`recent` is for times that are mostly from today. It shows just the time for today, the date and time for another day, and the year only when it is not this year. The full value goes in the element's `title`. `now` sets what today is. Without it, the server and the first client render show the full date and time, and the short form appears after hydration, since the server and the browser may not agree on today.
+
+## Range
+
+`LocalTimeRange` writes the shared date once when both ends fall on the same day, such as "May 1, 2026, 6:00 PM – 8:30 PM". Across days, both ends are written in full.
+
+## Missing values
+
+A `null`, empty or invalid value renders `fallback`, or nothing.
+
+## Formatting without a component
+
+`formatInstant` and `formatInstantRange` return the string. Outside `LocalTime`, they use the viewer's zone in the browser and UTC on the server, so use them for data that only renders after a client fetch.

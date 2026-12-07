@@ -1,0 +1,42 @@
+---
+base: radix
+title: Image Crop Dialog
+description: A crop step for a picked picture, with drag, zoom and quarter turns, that returns the kept area in source pixels.
+---
+
+<ComponentTabs name="image-crop-dialog-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/image-crop-dialog
+```
+
+## Usage
+
+```tsx
+import {
+  ImageCropDialog,
+  type ImageCrop,
+} from "@/components/image-crop-dialog";
+```
+
+```tsx
+<ImageCropDialog
+  file={picked}
+  onOpenChange={(open) => !open && setPicked(null)}
+  onSave={async (crop) => upload(picked, crop)}
+/>
+```
+
+## Behaviour
+
+The dialog is open while `file` is set. Drag or use the arrow keys to move the picture, and zoom with the slider, the mouse wheel, a pinch or the plus and minus keys.
+
+`onSave` receives an `ImageCrop`: the kept rectangle in source pixels, measured on the picture after it is turned, plus the rotation. Send it with the original file so the server does the cut. If `onSave` rejects, the dialog stays open and shows the message.
+
+## Options
+
+`aspect` is width over height of the kept area and defaults to `1`. `shape` is `circle` for avatars or `square` for logos. `rotate={false}` hides the quarter-turn button. `title`, `description` and `saveLabel` replace the default copy.
+
+It is built on `react-easy-crop`.

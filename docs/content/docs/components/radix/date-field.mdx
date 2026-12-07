@@ -1,0 +1,43 @@
+---
+base: radix
+title: Date Field
+description: A form field for a calendar date with no time, typed or picked, plus a variant that holds a list of dates.
+---
+
+<ComponentTabs name="date-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/date-field
+```
+
+## Usage
+
+```tsx
+import { DateField, DatesField } from "@/components/date-field";
+```
+
+```tsx
+<DateField label="Registration closes" value={date} onChange={setDate} />
+```
+
+The value is a `YYYY-MM-DD` string, or an empty string for none. It has no time and no time zone. Use a date-time field when the time matters.
+
+## Typing
+
+People can type a date or pick one from the calendar. Day-first dates such as `3/11/2026` are understood. Text that isn't a usable date clears the value and shows an error, so an old date never stays in the form by accident.
+
+## Bounds
+
+`min` and `max` are inclusive `YYYY-MM-DD` strings. Days outside them are disabled in the calendar, and typed dates outside them are rejected. `clearable` shows an X while a date is set.
+
+## Several dates
+
+`DatesField` holds a sorted array of dates, such as blackout days. `maxCount` stops more dates from being added past a limit.
+
+```tsx
+<DatesField label="Blackout days" value={days} onChange={setDays} maxCount={4} />
+```
+
+Both take the shared field props: `description`, `error`, `required`, `optional`, `disabled` and `orientation`.

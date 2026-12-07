@@ -1,0 +1,54 @@
+---
+base: radix
+title: Donut Chart
+description: Parts of a whole as a ring with the total in the centre and a legend that carries every value.
+new: true
+---
+
+<ComponentTabs name="donut-chart-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/donut-chart
+```
+
+## Usage
+
+```tsx
+import { DonutChart } from "@/components/donut-chart";
+```
+
+```tsx
+<DonutChart
+  ariaLabel="Revenue by plan"
+  data={[
+    { id: "team", label: "Team", value: 5200 },
+    { id: "business", label: "Business", value: 3900 },
+  ]}
+/>
+```
+
+## Other slice
+
+Slices under `minShare` (3% by default) merge into "Other", and so does anything past `maxSlices` (6). Other comes last in a neutral colour, and its legend row lists the merged values in a tooltip. One small slice stays as it is. Zero, negative and NaN values are dropped.
+
+## Totals and quotas
+
+Pass `total` to show progress against a goal. The part not covered shows as an "Unfilled" slice, named by `unfilledLabel`. A `total` below the sum is ignored.
+
+```tsx
+<DonutChart data={used} total={100} unfilledLabel="Free" ariaLabel="Storage used" />
+```
+
+## Highlight and click
+
+Hovering or focusing a slice or legend row dims the others and shows that value in the centre. Focus the ring and use the arrow keys to cycle slices. Set `activeId` and `onActiveChange` to link the ring to other UI. `onSliceClick` turns legend rows into buttons, and a datum with `href` renders a link.
+
+## Accessibility
+
+The ring has a text summary, and the labels live in the legend, not on the slices. A table of names, values and shares is always there for screen readers. `showTable="toggle"` adds a "View as table" button. Colour is never the only cue, since every legend row shows the value and percent.
+
+## States
+
+`loading` shows a ring and legend skeleton. No data shows a muted ring with "No data" and an optional `emptyState` below. `error` replaces the chart.

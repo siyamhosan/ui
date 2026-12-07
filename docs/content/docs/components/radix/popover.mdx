@@ -1,0 +1,45 @@
+---
+base: radix
+title: Popover
+description: A floating panel anchored to a trigger, for small forms and extra detail that shouldn't leave the page.
+---
+
+<ComponentTabs name="popover-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/popover
+```
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+```
+
+```tsx
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Open</Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Title</PopoverTitle>
+      <PopoverDescription>Short description.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+## Anchor
+
+`PopoverAnchor` positions the content against another element instead of the trigger.
+

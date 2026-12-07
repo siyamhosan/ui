@@ -1,0 +1,37 @@
+---
+base: radix
+title: Chat Timeline
+description: A scrolling message list with day chips, sender runs, replies, reactions and file cards.
+---
+
+<ComponentTabs name="chat-timeline-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/chat-timeline
+```
+
+## Usage
+
+```tsx
+import { ChatTimeline } from "@/components/chat-timeline";
+```
+
+```tsx
+<ChatTimeline events={events} label="Messages with Maya" />
+```
+
+## Events
+
+`events` is oldest first and uses the exported `ChatEvent` type. A message is `text`, `image`, `file`, `notice` or `redacted`. Messages whose `sender.isOwn` is true sit on the right. Set `sender.badge` to show a label next to the sender's name.
+
+## Scrolling
+
+The list opens at the newest message and stays pinned there while the reader is at the bottom. Set `hasMore` and `onLoadOlder` to load older pages when the reader scrolls to the top. The reader keeps their place.
+
+## Media and replies
+
+`resolveMediaUrl` maps `media.url` to the URL to display; it defaults to using the URL as is. `onOpenImage` runs when a picture is clicked. `onReply` adds a Reply action on hover; leave it out to hide the action.
+
+The list needs a parent with a set height.

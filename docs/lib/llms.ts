@@ -35,10 +35,6 @@ const useWhen: Record<string, string> = {
   "compare-slider":
     "two images or elements are compared by dragging a divider between them.",
   cropper: "people crop, zoom or rotate an image or video before using it.",
-  "data-grid":
-    "people edit tabular data cell by cell like a spreadsheet, with keyboard navigation and many rows.",
-  "data-table":
-    "tabular data needs sorting, filtering and pagination kept in the URL, on the server or the client, without editing cells.",
   editable: "a piece of text is edited in place instead of in a form.",
   faceted:
     "people pick one or more values from a searchable popover, shown as badges, such as a table toolbar filter.",
@@ -154,12 +150,12 @@ function getPagesIn(section: string, base: string) {
 
 export async function getLLMsIndex() {
   const components = await Promise.all(
-    getPagesIn("components", "base").map(getItem),
+    getPagesIn("components", "radix").map(getItem),
   );
   const utilities = await Promise.all(
-    getPagesIn("utilities", "base").map(getItem),
+    getPagesIn("utilities", "radix").map(getItem),
   );
-  const guides = ["introduction", "components", "utilities", "changelog"]
+  const guides = ["introduction", "components", "utilities"]
     .map((slug) => source.getPage([slug]))
     .filter((page) => page !== undefined)
     .map(
@@ -177,14 +173,14 @@ ${SITE_NAME} is a shadcn/ui registry of React components that shadcn/ui doesn't 
 
 - Use ${SITE_NAME} in a React project that already uses shadcn/ui and Tailwind CSS and needs one of the components below.
 - Prefer shadcn/ui's own component when shadcn/ui has one, such as Kbd.
-- Every component exists for Base UI (the default, under \`/docs/components/base\`) and Radix UI (under \`/docs/components/radix\`) with the same names and props. Pick the one matching the project's primitives.
+- Components are built on Radix UI primitives and documented under \`/docs/components/radix\`.
 
 ## Install with the shadcn CLI
 
 Add a component by name with the shadcn CLI, from a project that has a \`components.json\`:
 
 \`\`\`bash
-npx shadcn@latest add @diceui/<name>
+npx shadcn@latest add @ui/<name>
 \`\`\`
 
 The CLI installs the version matching the \`style\` in \`components.json\` and follows its \`iconLibrary\` and \`rtl\` settings. Each entry below lists its exact command.

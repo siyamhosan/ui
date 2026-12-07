@@ -1,0 +1,54 @@
+---
+base: radix
+title: Option Card
+description: The card body for one choosable item in a picker, with a leading icon or avatar, description, badge, meta text and a check.
+---
+
+<ComponentTabs name="option-card-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/option-card
+```
+
+## Usage
+
+```tsx
+import { RadioGroup } from "radix-ui";
+
+import {
+  OptionCardBody,
+  OptionLead,
+  type Option,
+} from "@/components/option-card";
+```
+
+```tsx
+const option: Option = {
+  value: "pro",
+  label: "Pro",
+  description: "For small teams",
+  badge: "Popular",
+};
+
+<RadioGroup.Root value={value} onValueChange={setValue}>
+  <RadioGroup.Item value={option.value}>
+    <OptionCardBody option={option} checked={value === option.value} />
+  </RadioGroup.Item>
+</RadioGroup.Root>
+```
+
+## Option
+
+`Option` is the shape every picker shares. Besides `value` and `label` it takes `context`, `description`, `icon`, `image`, `avatar`, `meta` (quiet trailing text), `badge` (trailing pill), `group`, `keywords` and `disabled`.
+
+Set `fullName` when `label` is only the distinguishing part of a name. It becomes the tooltip and is searched. `context` names the group the option belongs to, for a trigger to show above the label.
+
+## Checked and multiple
+
+`OptionCardBody` only draws the content. The wrapping element owns the click and keyboard behaviour, so wrap single-choice cards in a radio group such as Radix `RadioGroup`, which gives one tab stop and arrow-key navigation. Pass `checked` to fill the check, and `multiple` for a square check instead of a round one.
+
+## Lead
+
+`OptionLead` renders the leading visual on its own: an image, an initials avatar or an icon tile. Use `size="sm"` in triggers and chips.

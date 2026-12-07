@@ -2,693 +2,245 @@ import type { Registry } from "shadcn/schema";
 
 export const ui: Registry["items"] = [
   {
-    name: "action-bar",
+    name: "alert",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button"],
-    files: [
-      {
-        path: "ui/action-bar.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["class-variance-authority"],
+    registryDependencies: ["@ui/badge"],
+    files: [{ path: "ui/alert.tsx", type: "registry:ui" }],
   },
   {
-    name: "angle-slider",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/angle-slider.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "components/visually-hidden-input.tsx",
-        type: "registry:component",
-      },
-    ],
-  },
-  {
-    name: "avatar-group",
+    name: "alert-dialog",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    files: [
-      {
-        path: "ui/avatar-group.tsx",
-        type: "registry:ui",
-      },
-    ],
+    registryDependencies: ["@ui/button"],
+    files: [{ path: "ui/alert-dialog.tsx", type: "registry:ui" }],
   },
   {
-    name: "badge-overflow",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/badge-overflow.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "banner",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button"],
-    files: [
-      {
-        path: "ui/banner.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "checkbox-group",
-    type: "registry:ui",
-    dependencies: ["@diceui/checkbox-group"],
-    files: [
-      {
-        path: "ui/checkbox-group.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "circular-progress",
+    name: "aspect-ratio",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    cssVars: {
-      theme: {
-        "--animate-spin-around": "spin-around 0.8s linear infinite",
-      },
-    },
-    css: {
-      "@keyframes spin-around": {
-        "0%": {
-          transform: "rotate(-90deg)",
-        },
-        "100%": {
-          transform: "rotate(270deg)",
-        },
-      },
-    },
-    files: [
-      {
-        path: "ui/circular-progress.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/aspect-ratio.tsx", type: "registry:ui" }],
   },
   {
-    name: "color-picker",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button", "input", "popover", "select"],
-    files: [
-      {
-        path: "ui/color-picker.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "components/visually-hidden-input.tsx",
-        type: "registry:component",
-      },
-    ],
-  },
-  {
-    name: "color-swatch",
+    name: "avatar",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    files: [
-      {
-        path: "ui/color-swatch.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/avatar.tsx", type: "registry:ui" }],
   },
   {
-    name: "command-stack",
+    name: "badge",
     type: "registry:ui",
-    files: [
-      {
-        path: "ui/command-stack.tsx",
-        type: "registry:ui",
-      },
-    ],
-    registryDependencies: ["command", "input-group"],
-    dependencies: ["cmdk", "radix-ui", "@base-ui/utils@0.5.0"],
+    dependencies: ["class-variance-authority", "radix-ui"],
+    files: [{ path: "ui/badge.tsx", type: "registry:ui" }],
   },
   {
-    name: "compare-slider",
+    name: "breadcrumb",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/compare-slider.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["lucide-react", "radix-ui"],
+    files: [{ path: "ui/breadcrumb.tsx", type: "registry:ui" }],
   },
   {
-    name: "cropper",
+    name: "button",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/cropper.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["class-variance-authority", "radix-ui"],
+    files: [{ path: "ui/button.tsx", type: "registry:ui" }],
   },
   {
-    name: "combobox",
+    name: "calendar",
     type: "registry:ui",
-    dependencies: ["@diceui/combobox"],
-    files: [
-      {
-        path: "ui/combobox.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["lucide-react", "react-day-picker"],
+    registryDependencies: ["@ui/button"],
+    files: [{ path: "ui/calendar.tsx", type: "registry:ui" }],
   },
   {
-    name: "editable",
+    name: "card",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/editable.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "components/visually-hidden-input.tsx",
-        type: "registry:component",
-      },
-    ],
+    files: [{ path: "ui/card.tsx", type: "registry:ui" }],
   },
   {
-    name: "faceted",
+    name: "checkbox",
     type: "registry:ui",
-    files: [
-      {
-        path: "ui/faceted.tsx",
-        type: "registry:ui",
-      },
-    ],
-    registryDependencies: ["command", "popover"],
-    dependencies: ["cmdk", "radix-ui", "@base-ui/utils@0.5.0"],
+    dependencies: ["lucide-react", "radix-ui"],
+    files: [{ path: "ui/checkbox.tsx", type: "registry:ui" }],
   },
   {
-    name: "file-upload",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/file-upload.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "fps",
-    type: "registry:ui",
-    dependencies: ["@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/fps.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "gauge",
+    name: "collapsible",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    files: [
-      {
-        path: "ui/gauge.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/collapsible.tsx", type: "registry:ui" }],
   },
   {
-    name: "kanban",
+    name: "command",
     type: "registry:ui",
-    dependencies: [
-      "@dnd-kit/core",
-      "@dnd-kit/modifiers",
-      "@dnd-kit/sortable",
-      "@dnd-kit/utilities",
-      "radix-ui",
-      "@base-ui/utils@0.5.0",
-    ],
-    files: [
-      {
-        path: "ui/kanban.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["cmdk", "lucide-react"],
+    registryDependencies: ["@ui/dialog"],
+    files: [{ path: "ui/command.tsx", type: "registry:ui" }],
   },
   {
-    name: "key-value",
+    name: "dialog",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button", "input", "textarea"],
-    files: [
-      {
-        path: "ui/key-value.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "components/visually-hidden-input.tsx",
-        type: "registry:component",
-      },
-    ],
+    dependencies: ["lucide-react", "radix-ui"],
+    registryDependencies: ["@ui/button"],
+    files: [{ path: "ui/dialog.tsx", type: "registry:ui" }],
   },
   {
-    name: "listbox",
+    name: "drawer",
     type: "registry:ui",
-    dependencies: ["@diceui/listbox"],
-    files: [
-      {
-        path: "ui/listbox.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["cn", "vaul"],
+    files: [{ path: "ui/drawer.tsx", type: "registry:ui" }],
   },
   {
-    name: "marquee",
+    name: "dropdown-menu",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    cssVars: {
-      theme: {
-        "--animate-marquee-left":
-          "marquee-left var(--marquee-duration) linear var(--marquee-loop-count)",
-        "--animate-marquee-right":
-          "marquee-right var(--marquee-duration) linear var(--marquee-loop-count)",
-        "--animate-marquee-left-rtl":
-          "marquee-left-rtl var(--marquee-duration) linear var(--marquee-loop-count)",
-        "--animate-marquee-right-rtl":
-          "marquee-right-rtl var(--marquee-duration) linear var(--marquee-loop-count)",
-        "--animate-marquee-up":
-          "marquee-up var(--marquee-duration) linear var(--marquee-loop-count)",
-        "--animate-marquee-down":
-          "marquee-down var(--marquee-duration) linear var(--marquee-loop-count)",
-      },
-    },
-    css: {
-      "@keyframes marquee-left": {
-        "0%": {
-          transform: "translateX(0%)",
-        },
-        "100%": {
-          transform: "translateX(calc(-100% - var(--marquee-gap)))",
-        },
-      },
-      "@keyframes marquee-right": {
-        "0%": {
-          transform: "translateX(calc(-100% - var(--marquee-gap)))",
-        },
-        "100%": {
-          transform: "translateX(0%)",
-        },
-      },
-      "@keyframes marquee-up": {
-        "0%": {
-          transform: "translateY(0%)",
-        },
-        "100%": {
-          transform: "translateY(calc(-100% - var(--marquee-gap)))",
-        },
-      },
-      "@keyframes marquee-down": {
-        "0%": {
-          transform: "translateY(calc(-100% - var(--marquee-gap)))",
-        },
-        "100%": {
-          transform: "translateY(0%)",
-        },
-      },
-      "@keyframes marquee-left-rtl": {
-        "0%": {
-          transform: "translateX(0%)",
-        },
-        "100%": {
-          transform: "translateX(calc(100% + var(--marquee-gap)))",
-        },
-      },
-      "@keyframes marquee-right-rtl": {
-        "0%": {
-          transform: "translateX(calc(100% + var(--marquee-gap)))",
-        },
-        "100%": {
-          transform: "translateX(0%)",
-        },
-      },
-    },
-    files: [
-      {
-        path: "ui/marquee.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["lucide-react", "radix-ui"],
+    files: [{ path: "ui/dropdown-menu.tsx", type: "registry:ui" }],
   },
   {
-    name: "mask-input",
+    name: "empty",
+    type: "registry:ui",
+    dependencies: ["class-variance-authority"],
+    files: [{ path: "ui/empty.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "field",
+    type: "registry:ui",
+    dependencies: ["class-variance-authority"],
+    registryDependencies: ["@ui/label", "@ui/separator"],
+    files: [{ path: "ui/field.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "input",
+    type: "registry:ui",
+    files: [{ path: "ui/input.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "input-group",
+    type: "registry:ui",
+    dependencies: ["class-variance-authority"],
+    registryDependencies: ["@ui/button", "@ui/input", "@ui/textarea"],
+    files: [{ path: "ui/input-group.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "kbd",
+    type: "registry:ui",
+    files: [{ path: "ui/kbd.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "label",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    files: [
-      {
-        path: "ui/mask-input.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/label.tsx", type: "registry:ui" }],
   },
   {
-    name: "masonry",
+    name: "native-select",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/masonry.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["lucide-react"],
+    files: [{ path: "ui/native-select.tsx", type: "registry:ui" }],
   },
   {
-    name: "media-player",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@videojs/react", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button", "dropdown-menu"],
-    files: [
-      {
-        path: "ui/media-player.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "mention",
-    type: "registry:ui",
-    dependencies: ["@diceui/mention"],
-    files: [
-      {
-        path: "ui/mention.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "phone-input",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["command", "input", "popover"],
-    files: [
-      {
-        path: "ui/phone-input.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "components/visually-hidden-input.tsx",
-        type: "registry:component",
-      },
-    ],
-  },
-  {
-    name: "presentation",
-    type: "registry:ui",
-    dependencies: ["@diceui/pptx"],
-    registryDependencies: ["button", "use-mobile"],
-    files: [
-      {
-        path: "ui/presentation.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "relative-time-card",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["hover-card"],
-    files: [
-      {
-        path: "ui/relative-time-card.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "responsive-dialog",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "vaul", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["dialog", "drawer"],
-    files: [
-      {
-        path: "ui/responsive-dialog.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "scroller",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/scroller.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "scroll-spy",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/scroll-spy.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "segmented-input",
+    name: "popover",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    registryDependencies: ["input"],
-    files: [
-      {
-        path: "ui/segmented-input.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/popover.tsx", type: "registry:ui" }],
   },
   {
-    name: "selection-toolbar",
-    type: "registry:ui",
-    dependencies: [
-      "@floating-ui/react-dom",
-      "radix-ui",
-      "@base-ui/utils@0.5.0",
-    ],
-    registryDependencies: ["button"],
-    files: [
-      {
-        path: "ui/selection-toolbar.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "sortable",
-    type: "registry:ui",
-    dependencies: [
-      "@dnd-kit/core",
-      "@dnd-kit/modifiers",
-      "@dnd-kit/sortable",
-      "@dnd-kit/utilities",
-      "radix-ui",
-      "@base-ui/utils@0.5.0",
-    ],
-    files: [
-      {
-        path: "ui/sortable.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "speed-dial",
-    type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button"],
-    files: [
-      {
-        path: "ui/speed-dial.tsx",
-        type: "registry:ui",
-      },
-    ],
-  },
-  {
-    name: "stack",
+    name: "progress",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    files: [
-      {
-        path: "ui/stack.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/progress.tsx", type: "registry:ui" }],
   },
   {
-    name: "stat",
+    name: "radio-group",
     type: "registry:ui",
-    registryDependencies: ["separator"],
-    files: [
-      {
-        path: "ui/stat.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["lucide-react", "radix-ui"],
+    files: [{ path: "ui/radio-group.tsx", type: "registry:ui" }],
   },
   {
-    name: "status",
+    name: "resizable",
+    type: "registry:ui",
+    dependencies: ["lucide-react", "react-resizable-panels"],
+    files: [{ path: "ui/resizable.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "select",
+    type: "registry:ui",
+    dependencies: ["lucide-react", "radix-ui"],
+    files: [{ path: "ui/select.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "separator",
     type: "registry:ui",
     dependencies: ["radix-ui"],
-    files: [
-      {
-        path: "ui/status.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/separator.tsx", type: "registry:ui" }],
   },
   {
-    name: "stepper",
+    name: "sheet",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button"],
-    files: [
-      {
-        path: "ui/stepper.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["lucide-react", "radix-ui"],
+    files: [{ path: "ui/sheet.tsx", type: "registry:ui" }],
   },
   {
-    name: "swap",
+    name: "skeleton",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/swap.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/skeleton.tsx", type: "registry:ui" }],
   },
   {
-    name: "qr-code",
+    name: "slider",
     type: "registry:ui",
-    dependencies: ["radix-ui", "qrcode", "@base-ui/utils@0.5.0"],
-    devDependencies: ["@types/qrcode"],
-    files: [
-      {
-        path: "ui/qr-code.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["radix-ui"],
+    files: [{ path: "ui/slider.tsx", type: "registry:ui" }],
   },
   {
-    name: "query-builder",
+    name: "sonner",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["button", "input", "select", "@diceui/faceted"],
-    files: [
-      {
-        path: "ui/query-builder.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "lib/query-builder.ts",
-        type: "registry:lib",
-      },
-    ],
+    dependencies: ["lucide-react", "next-themes", "sonner"],
+    files: [{ path: "ui/sonner.tsx", type: "registry:ui" }],
   },
   {
-    name: "rating",
+    name: "spinner",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/rating.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "components/visually-hidden-input.tsx",
-        type: "registry:component",
-      },
-    ],
+    dependencies: ["lucide-react"],
+    files: [{ path: "ui/spinner.tsx", type: "registry:ui" }],
   },
   {
-    name: "tags-input",
+    name: "switch",
     type: "registry:ui",
-    dependencies: ["@diceui/tags-input"],
-    files: [
-      {
-        path: "ui/tags-input.tsx",
-        type: "registry:ui",
-      },
-    ],
+    dependencies: ["radix-ui"],
+    files: [{ path: "ui/switch.tsx", type: "registry:ui" }],
   },
   {
-    name: "timeline",
+    name: "table",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    files: [
-      {
-        path: "ui/timeline.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/table.tsx", type: "registry:ui" }],
   },
   {
-    name: "time-picker",
+    name: "tabs",
     type: "registry:ui",
-    dependencies: ["radix-ui", "@base-ui/utils@0.5.0"],
-    registryDependencies: ["popover"],
-    css: {
-      "@utility scrollbar-none": {
-        "scrollbar-width": "none",
-        "&::-webkit-scrollbar": {
-          display: "none",
-        },
-      },
-    },
-    files: [
-      {
-        path: "ui/time-picker.tsx",
-        type: "registry:ui",
-      },
-      {
-        path: "components/visually-hidden-input.tsx",
-        type: "registry:component",
-      },
-    ],
+    dependencies: ["class-variance-authority", "radix-ui"],
+    files: [{ path: "ui/tabs.tsx", type: "registry:ui" }],
   },
   {
-    name: "tour",
+    name: "textarea",
     type: "registry:ui",
-    dependencies: [
-      "@floating-ui/react-dom",
-      "radix-ui",
-      "@base-ui/utils@0.5.0",
-    ],
-    registryDependencies: ["button"],
-    files: [
-      {
-        path: "ui/tour.tsx",
-        type: "registry:ui",
-      },
-    ],
+    files: [{ path: "ui/textarea.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "toggle",
+    type: "registry:ui",
+    dependencies: ["class-variance-authority", "radix-ui"],
+    files: [{ path: "ui/toggle.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "toggle-group",
+    type: "registry:ui",
+    dependencies: ["class-variance-authority", "radix-ui"],
+    registryDependencies: ["@ui/toggle"],
+    files: [{ path: "ui/toggle-group.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "tooltip",
+    type: "registry:ui",
+    dependencies: ["radix-ui"],
+    files: [{ path: "ui/tooltip.tsx", type: "registry:ui" }],
   },
 ];

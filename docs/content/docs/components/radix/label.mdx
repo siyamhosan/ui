@@ -1,0 +1,31 @@
+---
+base: radix
+title: Label
+description: A text label tied to a form control, so clicking it focuses the control.
+---
+
+<ComponentTabs name="label-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/label
+```
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label";
+```
+
+```tsx
+<Label htmlFor="name">Project name</Label>
+<Input id="name" />
+```
+
+```tsx
+<Checkbox id="photos" className="peer" disabled />
+<Label htmlFor="photos">Allow photo uploads</Label>
+```
+
+It dims when a disabled control with the `peer` class comes before it, or when it sits inside an element with the `group` class and `data-disabled="true"`.

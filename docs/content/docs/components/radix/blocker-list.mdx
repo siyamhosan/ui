@@ -1,0 +1,38 @@
+---
+base: radix
+title: Blocker List
+description: A short list of what stops an action, each naming its section and field, with a jump to the field.
+---
+
+<ComponentTabs name="blocker-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/blocker-list
+```
+
+## Usage
+
+```tsx
+import { BlockerList } from "@/components/blocker-list";
+```
+
+```tsx
+<BlockerList
+  blockers={[
+    {
+      section: "Registration",
+      field: "Closes",
+      message: "Set when registration closes.",
+      focusId: "closes",
+    },
+  ]}
+/>
+```
+
+## Jumping to a field
+
+A blocker with a `focusId` scrolls to the control with that id and focuses it. Use `onGo` to open a tab or row first. A blocker with an `href` and no `focusId` or `onGo` renders as a link to another page. A blocker with none of them is plain text.
+
+Only `max` rows show (3 by default), followed by "and N more". Pass `id` to reference the list from the disabled button with `aria-describedby`.

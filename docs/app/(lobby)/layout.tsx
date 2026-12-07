@@ -2,13 +2,10 @@ import { HomeLayout } from "fumadocs-ui/layouts/home";
 
 import { Icons } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
+import { MAIN_CONTENT_ID, SkipNav } from "@/components/skip-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { baseOptions } from "@/config/layout";
 import { GITHUB_URL } from "@/lib/site";
-import {
-  MAIN_CONTENT_ID,
-  SkipNav,
-} from "@/registry/bases/radix/components/skip-nav";
 
 export default function IndexLayout({ children }: LayoutProps<"/">) {
   return (

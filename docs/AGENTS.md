@@ -1,23 +1,21 @@
 # Setting up a component
 
-Follow these steps when setting up a new Dice UI component.
+Follow these steps when setting up a new UI component.
 
-## Base Selection
+## Base
 
-Dice UI supports multiple UI base libraries. When creating a component, specify which base to use:
+UI is built on Radix UI. Components live in `docs/registry/bases/radix/`.
 
-- **Base UI** (default): `docs/registry/bases/base/`
-- **Radix UI**: `docs/registry/bases/radix/`
+Every component the registry ships today is in the Radix base: the primitives in `ui/`, and the larger reusable components in `components/`, with shared helpers in `lib/` and `hooks/`. They take their look from the `theme` item (`docs/registry/bases/radix/styles/`), written with plain Tailwind classes and theme tokens rather than `cn-*` markers.
 
 ## Steps
 
 ### 1. Create Component Types (docs/types/[base]/[component-name].ts)
 
 - Create TypeScript interfaces for all component parts based on the base library
-- For Radix UI: Use `docs/types/radix/[component-name].ts` with `CompositionProps` and `EmptyProps`
-- For Base UI: Use `docs/types/base/[component-name].ts` with `useRender.ComponentProps` and `EmptyProps`
-- Follow the pattern from existing files like `action-bar.ts`
-- Include proper JSDoc comments with examples
+- Use `docs/types/radix/[component-name].ts` with `CompositionProps` and `EmptyProps`
+- Follow the pattern from the existing type files in the same base directory
+- Include one-sentence JSDoc on public props and types, following the comment rules in the root `AGENTS.md`
 - Import necessary types from UI libraries and internal types
 - Define interfaces for Root, Content, Trigger, and any specific component parts
 - Include composition props and controlled/uncontrolled patterns
@@ -42,7 +40,7 @@ Update the registry files in `docs/registry/bases/[base]/`:
 Add UI component entry with:
 
 - Component name
-- Dependencies (only the main UI library: `radix-ui` or `@base-ui/react`)
+- Dependencies (only the main UI library, `radix-ui`)
   - Do NOT include `class-variance-authority`, `lucide-react`, or `react-dom` - these are already part of the project setup
 - Registry dependencies (internal UI components, hooks, libs)
 - File paths for UI component
@@ -64,7 +62,7 @@ Add example entries for each demo file created:
 
 Create comprehensive documentation including:
 
-- Title, description, and metadata with `base` field set to "radix" or "base"
+- Title, description, and metadata with the `base` field set to "radix"
 - ComponentTabs for demo preview
 - Installation instructions (CLI and manual)
 - Layout/composition examples
@@ -80,9 +78,9 @@ Add the component name to the `pages` array in alphabetical order:
 ```json
 {
   "pages": [
-    "action-bar",
-    "angle-slider",
+    "alert",
     "[component-name]",  // Insert alphabetically
+    "button",
     ...
   ]
 }
@@ -95,20 +93,18 @@ Add the component name to the `pages` array in alphabetical order:
 - Use consistent naming: `RootProps`, `TriggerProps`, `ContentProps`, etc.
 - Extend from appropriate base components (Button, Input, etc.)
 - Use `EmptyProps` first to filter out standard HTML attributes
-- For Radix UI: Include `CompositionProps` for `asChild` support
-- For Base UI: Include `useRender.ComponentProps` for `render` prop support
-- Add proper JSDoc with `@default` values and `@example` usage
+- Include `CompositionProps` for `asChild` support
+- Add a one-sentence JSDoc to each public prop, following the comment rules in the root `AGENTS.md`
 - Support both controlled and uncontrolled patterns where applicable
 
 ### Example Components
 
 - Import from `@/registry/bases/[base]/ui/[component-name]`
-- For Radix UI: Use `asChild` prop pattern with Slot primitive
-- For Base UI: Use `render` prop pattern with `useRender` hook
+- Use the `asChild` prop pattern with the Slot primitive
 - Use default export with descriptive function name
 - Show realistic usage scenarios
 - Include proper TypeScript typing
-- Follow Dice UI component composition patterns
+- Follow the existing component composition patterns
 
 ### Registry Entries
 
@@ -120,7 +116,7 @@ Add the component name to the `pages` array in alphabetical order:
 ### Documentation Structure
 
 - Follow the established MDX pattern from existing component docs
-- Set the `base` frontmatter to either "radix" or "base"
+- Set the `base` frontmatter to "radix"
 - Use ComponentTabs for interactive previews
 - Update AutoTypeTable paths to use `./types/[base]/[component-name].ts`
 - Include comprehensive API documentation
@@ -149,16 +145,15 @@ When asked to set up only the component, do steps 1 and 3 with a single demo.
 - Maintain consistent formatting and structure
 - Add proper error handling and accessibility features
 - Use flex and gap instead of space-x-n and space-y-n
-- Style a component with `cn-*` markers like shadcn/ui: `className={cn("cn-faceted-trigger group/faceted-trigger", className)}`, with its classes in `docs/registry/styles/style-new-york.css` as `.cn-faceted-trigger { @apply ...; }`, written in shadcn's New York classes (`h-9 rounded-md shadow-xs` inputs, `rounded-sm` items). Keep `group/*`, `peer/*` and `dark` next to the marker, since `@apply` can't take them.
-- Where a part is a shadcn primitive (an input, a popup, a menu item), use shadcn's own marker instead of a copy, like `cn-command-input-group`, so it gets shadcn's exact classes in every style.
+- Style a component with `cn-*` markers like shadcn/ui: `className={cn("cn-widget-trigger group/widget-trigger", className)}`, with its classes in `docs/registry/styles/style-new-york.css` as `.cn-widget-trigger { @apply ...; }`, written in shadcn's New York classes (`h-9 rounded-md shadow-xs` inputs, `rounded-sm` items). Keep `group/*`, `peer/*` and `dark` next to the marker, since `@apply` can't take them.
+- Where a part is a shadcn primitive (an input, a popup, a menu item), use shadcn's own marker instead of a copy, like `cn-dropdown-menu-content`, so it gets shadcn's exact classes in every style.
 - Put markers where `transformStyle` compiles them: `cva()` base and `variants`, `className` attributes, `className: cn(...)` properties and `mergeProps`. `pnpm build:registry` compiles them per style, and `pnpm dev` regenerates the style maps when a style file changes. After changing `style-new-york.css`, run `pnpm --filter docs styles:sync` to generate all eight `style-*.css` files. Don't edit those by hand: the generator restyles each marker like the shadcn part it copies (`docs/registry/styles/shadcn/roles.json`, refreshed by `shadcn:sync`), and a test fails when they're out of date. If the generator picks the wrong shadcn part for a rule, pin it with a comment right above the rule in `style-new-york.css`, like `/* @role cn-dropdown-menu-content */`, so it takes that part's classes in every style. When a style needs a hand-tuned rule, put it in `docs/registry/styles/overrides/style-[style].css` (same `.style-[style] { .cn-x { @apply ...; } }` format) and rerun `styles:sync`; an override wins over the generated rule for that style.
-- shadcn/ui components in `docs/registry/bases/[base]/ui` come from shadcn's marker source, not the CLI. Update them with `pnpm --filter docs shadcn:sync`, which pins a commit, re-applies our patches and vendors their style rules into `docs/registry/styles/shadcn`.
+- The unregistered shadcn/ui components in `docs/registry/bases/[base]/ui` (the ones not listed in that folder's `_registry.ts`) come from shadcn's marker source, not the CLI. The docs site uses them for its own chrome. Update them with `pnpm --filter docs shadcn:sync`, which pins a commit, re-applies our patches and vendors their style rules into `docs/registry/styles/shadcn`.
 - Docs UI (not examples) imports primitives from `@/styles/[base]-nova/ui/*`, compiled copies that ignore the style switcher. Examples keep importing `@/registry/bases/[base]/ui/*` so previews follow the selected style.
 - Write physical classes (`ml-*`, `pl-*`, `left-*`, `border-l`, `text-left`) like shadcn/ui, and add `cn-rtl-flip` to directional icons. The shadcn CLI converts them to logical classes for projects with `rtl: true`.
 - The CLI skips `compoundVariants`, so use logical classes (`ms-*`, `start-*`, `rounded-s-*`) there.
 - When something must stay physical in RTL (an inline `left` style, a `side="left"` prop), use arbitrary properties like `[left:--spacing(2)]` or `[translate:-50%_0]`, which the CLI won't flip.
 - RTL demos (`*-rtl-demo.tsx`) import from `@/registry/bases/[base]/ui-rtl/`, which `pnpm build:registry` generates from `ui/`. Rerun it after changing a component an RTL demo uses.
-- In the layout portion of the docs don't pass any props, can reference `file-upload.mdx`.
 - Make sure not to update any `[component-name].json files, these will be autogenerated with the shadcn cli.
 
 ## File Organization
@@ -168,4 +163,4 @@ When asked to set up only the component, do steps 1 and 3 with a single demo.
 - Maintain import path consistency
 - Use proper TypeScript module organization
 
-When implementing, create all files in the correct locations and ensure they follow the established patterns from existing components like action-bar, editable, color-picker, etc.
+When implementing, create all files in the correct locations and ensure they follow the established patterns from existing components like `button`, `dialog`, etc.

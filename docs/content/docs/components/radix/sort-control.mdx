@@ -1,0 +1,49 @@
+---
+base: radix
+title: Sort Control
+description: A sort-by select with a direction toggle for lists and cards that have no column headers.
+new: true
+---
+
+<ComponentTabs name="sort-control-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/sort-control
+```
+
+## Usage
+
+```tsx
+import { SortControl } from "@/components/sort-control";
+```
+
+```tsx
+<SortControl
+  options={[
+    { value: "name", label: "Name", kind: "text" },
+    { value: "updated", label: "Last updated", kind: "date", defaultDirection: "desc" },
+  ]}
+  value={sort}
+  onChange={setSort}
+/>
+```
+
+## Direction
+
+The button names the current order and what it switches to, such as "Sort direction: ascending, A to Z. Switch to descending." The words follow the option `kind`: text, number or date. Picking an option applies its `defaultDirection`, and otherwise keeps the current one.
+
+A polite status line announces each change, for example "Sorted by Last updated, Newest first". Set `hideDirection` on an option, such as relevance, to remove the toggle for it, or on the control to remove it everywhere.
+
+## Sorting and URL state
+
+The logic file has `compareBy(kind, direction)` for `Array.prototype.sort`. Missing values sort last in both directions. `serializeSort` and `parseSort` turn a value into `name:asc` and back, with a fallback for bad input.
+
+```tsx
+<SortControl options={options} value={sort} onChange={setSort} label="Order invoices by" />
+```
+
+## Phone
+
+The label is hidden visually below `sm` but stays as the select's name. The select takes the remaining width.

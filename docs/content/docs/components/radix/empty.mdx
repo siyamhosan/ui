@@ -1,0 +1,47 @@
+---
+base: radix
+title: Empty
+description: A placeholder for a list or page with nothing to show, with a prompt for what to do next.
+---
+
+<ComponentTabs name="empty-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/empty
+```
+
+## Usage
+
+```tsx
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+```
+
+```tsx
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <CalendarXIcon />
+    </EmptyMedia>
+    <EmptyTitle>No events yet</EmptyTitle>
+    <EmptyDescription>Create your first event to start taking registrations.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>New event</Button>
+  </EmptyContent>
+</Empty>
+```
+
+## Media
+
+`EmptyMedia` takes `variant="icon"` for an icon in a rounded tile. The default variant leaves the icon bare.
+
+`Empty` sets a dashed border style but no border width. Add `border` to draw the outline.

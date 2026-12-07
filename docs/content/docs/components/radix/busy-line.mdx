@@ -1,0 +1,30 @@
+---
+base: radix
+title: Busy Line
+description: A hairline activity indicator pinned to the top edge of a container while it refreshes.
+---
+
+<ComponentTabs name="busy-line-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/busy-line
+```
+
+## Usage
+
+```tsx
+import { BusyLine } from "@/components/busy-line";
+```
+
+```tsx
+<div className="relative" aria-busy={loading}>
+  <BusyLine active={loading} />
+  ...
+</div>
+```
+
+## Behaviour
+
+The parent must be `relative`. The line is always mounted, so toggling `active` does not shift layout, and it fades in after a short delay so a fast refetch shows nothing. It is decorative: announce the busy state with `aria-busy` or a live region.

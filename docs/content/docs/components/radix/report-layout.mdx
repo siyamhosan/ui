@@ -1,0 +1,58 @@
+---
+base: radix
+title: Report Layout
+description: A read-only report sheet with a header, metric sections, footnotes, page states and a print stylesheet.
+new: true
+---
+
+<ComponentTabs name="report-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/report-layout
+```
+
+## Usage
+
+```tsx
+import { ReportLayout } from "@/components/report-layout";
+```
+
+```tsx
+<ReportLayout
+  title="Project cost report"
+  entity="Project Atlas"
+  period="1 Oct - 31 Oct 2026"
+  generatedAt={generatedAt}
+  state={{ kind: "ready" }}
+>
+  <ReportLayout.Controls summary="Period: October 2026">
+    {periodFilter}
+  </ReportLayout.Controls>
+  <ReportLayout.Section id="totals" title="Totals" columns={{ base: 1, sm: 3, print: 3 }}>
+    <StatTile label="Spend" value="22,420" />
+  </ReportLayout.Section>
+  <ReportLayout.Footnotes>Amounts exclude tax.</ReportLayout.Footnotes>
+</ReportLayout>
+```
+
+## Screen and print
+
+On screen the page shows a `PageHeader` with Print and Export actions, the controls, any banners and the sheet. Print hides everything except the sheet. The sheet title is the page `h1` in print. On screen the header above it carries the title, so the sheet header shows the entity, period and generated time.
+
+`paper` and `orientation` set the `@page` size. `sectionBreaks="always"` starts each section after the first on a new page, and a section can set `break` to `before` or `avoid`. Table headings repeat on each printed page. Page numbers come from the browser.
+
+`printPreview` applies the print look on screen. Grid columns from `columns.print` only apply in real print media.
+
+## Sections
+
+A section is a `SectionCard` with a grid body. `columns` takes literal counts per breakpoint, so Tailwind sees whole class names. Put a `ResponsiveTable` in a one column section. Each section has its own `state` (`loading`, `error`, `empty`), so one failed query does not blank the sheet. With four or more sections a "Skip to section" list shows above the sheet.
+
+## States
+
+Pass `state` to show page-level states without hand-rolling them: `loading` shows a skeleton that matches the sheet, `error` and `empty` keep the sheet header, `filtered-empty` offers Clear filters, and `stale-error` keeps the data with a warning that also prints. `forbidden` and `feature-off` show an access panel with no sheet and no print. `resolveReportState` in the logic file picks the kind from your query flags.
+
+## Inside an app shell
+
+In an `AppShell` the layout leaves the `<main>` landmark to the shell. Standalone it renders its own `<main>` with a skip link and page padding. It registers no bottom bar, so it never collides with a save bar. Controls are sticky only with `stickyControls`.

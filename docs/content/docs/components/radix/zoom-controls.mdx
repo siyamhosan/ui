@@ -1,0 +1,35 @@
+---
+base: radix
+title: Zoom Controls
+description: Zoom out, a percent readout and zoom in for an image or canvas viewer, with an optional Fit button.
+---
+
+<ComponentTabs name="zoom-controls-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/zoom-controls
+```
+
+## Usage
+
+```tsx
+import { ZoomControls } from "@/components/zoom-controls";
+```
+
+```tsx
+const [zoom, setZoom] = useState(1);
+
+<ZoomControls value={zoom} onChange={setZoom} />;
+```
+
+`value` is the scale, where 1 is 100%. The buttons step through the presets 50%, 75%, 100%, 150%, 200%, 300%, 400%, 600% and 800% and disable at either end. A value between presets moves to the next preset in that direction.
+
+The percent readout doubles as a reset to 100%. Zoom changes are announced to screen readers.
+
+## Fit
+
+`fit` is the scale at which the content fits, such as `0.62`. It adds a Fit button and makes that scale one of the steps, so zooming in and out passes through it. The Fit button shows as pressed while the value matches.
+
+The helpers `stepZoom`, `canZoom`, `isFitZoom` and `formatZoom` in `zoom-controls-logic` are available for keyboard shortcuts of your own.

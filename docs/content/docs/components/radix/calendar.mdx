@@ -1,0 +1,29 @@
+---
+base: radix
+title: Calendar
+description: A month grid for picking a date or a range, built on React Day Picker.
+---
+
+<ComponentTabs name="calendar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/calendar
+```
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/ui/calendar";
+```
+
+```tsx
+const [date, setDate] = useState<Date | undefined>(new Date());
+
+<Calendar mode="single" selected={date} onSelect={setDate} />
+```
+
+## Props
+
+`Calendar` passes its props to [React Day Picker](https://daypicker.dev), so `mode="range"`, `disabled`, `numberOfMonths` and the rest work as documented there. `captionLayout="dropdown"` swaps the month label for month and year selects. `buttonVariant` sets the variant of the previous and next buttons.

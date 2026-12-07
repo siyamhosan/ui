@@ -1,0 +1,47 @@
+---
+base: radix
+title: Pagination Bar
+description: A range label, page size select and page buttons for a paged list or table.
+---
+
+<ComponentTabs name="pagination-bar-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/pagination-bar
+```
+
+## Usage
+
+```tsx
+import { PaginationBar } from "@/components/pagination-bar";
+```
+
+```tsx
+<PaginationBar
+  page={page}
+  pageSize={25}
+  total={412}
+  label="projects"
+  onPageChange={setPage}
+/>
+```
+
+## Page count
+
+Pass `total` and `pageSize` and the page count is derived, or pass `pageCount` directly. Without `total` the range reads "Page 3 of 9". `page` is 1-based.
+
+`label` is the plural noun for the list, such as "projects". It names the navigation, and the range uses it for an empty list or when there is no `pageSize`.
+
+## Page size
+
+Pass `onPageSizeChange` with `pageSize` to show the rows-per-page select. `pageSizes` sets the choices and defaults to 10, 25, 50 and 100.
+
+## Page numbers
+
+`pageNumbers` is `auto` (numbered buttons from `sm` up), `always` or `never`. Past seven pages, the window shows seven slots: the first page, the last page, the pages around the current one and gaps. Below `sm` in `auto` mode, a "3 / 17" readout takes the place of the numbers.
+
+## Busy
+
+Set `busy` while a request is in flight. The controls stop responding, keep their place and the bar sets `aria-busy`, so the previous rows can stay visible.

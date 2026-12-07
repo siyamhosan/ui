@@ -22,7 +22,7 @@ interface RegistryItem {
   type: string;
 }
 
-const PROD_URL = "https://diceui.com";
+const PROD_URL = "https://ui.bzr.lt";
 const LOCAL_URLS = ["http://localhost:3000", "http://localhost:3001"];
 const VERBOSE = process.env.VERBOSE === "true";
 
@@ -45,12 +45,12 @@ for (const base of BASES) {
     }));
   HOOKS.push(...baseHooks);
 
-  // Extract components with @diceui dependencies.
+  // Extract components with @ui dependencies.
   const baseComponents = registry.items
     .filter(
       (item) =>
         item.type === "registry:ui" &&
-        item.registryDependencies?.some((dep) => dep.startsWith("@diceui/")),
+        item.registryDependencies?.some((dep) => dep.startsWith("@ui/")),
     )
     .map((item) => ({
       base: baseName,
@@ -63,8 +63,9 @@ for (const base of BASES) {
 
 async function detectServer(): Promise<ServerInfo> {
   // Use the first hook or component to test server availability.
-  const testStyleName = `${BASES[0]?.name ?? "base"}-${DEFAULT_STYLE}`;
-  const testItemName = HOOKS[0]?.name ?? COMPONENTS[0]?.name ?? "utils";
+  const testItem = HOOKS[0] ?? COMPONENTS[0];
+  const testStyleName = `${testItem?.base ?? BASES[0]?.name ?? "radix"}-${DEFAULT_STYLE}`;
+  const testItemName = testItem?.name ?? "utils";
 
   // Check local servers first.
   for (const url of LOCAL_URLS) {
@@ -104,7 +105,7 @@ async function testItem(item: RegistryItem, url: string): Promise<TestResult> {
       const data = await response.json();
       const depCount = (
         data.registryDependencies?.filter((d: string) =>
-          d.startsWith("@diceui/"),
+          d.startsWith("@ui/"),
         ) ?? []
       ).length;
       return { success: true, deps: depCount };
@@ -122,7 +123,7 @@ async function testItem(item: RegistryItem, url: string): Promise<TestResult> {
 async function main(): Promise<void> {
   const startTime = Date.now();
 
-  console.log("🧪 Dice UI Registry Test");
+  console.log("🧪 UI Registry Test");
   console.log("=======================\n");
 
   // Detect server.

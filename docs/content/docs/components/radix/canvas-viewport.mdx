@@ -1,0 +1,41 @@
+---
+base: radix
+title: Canvas Viewport
+description: A pan and zoom surface for a fixed-size design, for artwork editors and previews.
+---
+
+<ComponentTabs name="canvas-viewport-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/canvas-viewport
+```
+
+## Usage
+
+```tsx
+import { CanvasViewport, useCanvasViewport, toDesignPoint } from "@/components/canvas-viewport";
+```
+
+```tsx
+const canvas = useCanvasViewport({ w: 1200, h: 675 });
+
+<CanvasViewport controller={canvas} label="Event banner">
+  <Artwork />
+</CanvasViewport>
+```
+
+## Controller
+
+`useCanvasViewport(design)` holds the zoom and pan state. Call it where your toolbar lives so the zoom readout and the surface share one source. It returns `percent`, `setPercent` and `fit`.
+
+Set the size with `className`, but leave out padding: the stage fills the viewport, and a padded strip would neither pan nor zoom. At fit the artboard already sits inside the stage with room around its shorter side.
+
+## Keyboard and pointer
+
+Wheel and pinch zoom to the cursor, drag pans once zoomed, and double-click switches between fit and 2x. When the surface is focused, `+` and `-` zoom, `0` fits and `1` shows 100%.
+
+## Layers
+
+Drags that start on an element with `data-canvas-layer`, or on a button or input, are not captured by the viewport. Use `toDesignPoint(controller, event)` to turn a pointer event into design pixels. Pass `panTarget` to the hook to choose how the canvas itself pans: `"background"`, `"space"` or `"middle"`.

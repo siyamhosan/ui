@@ -1,0 +1,36 @@
+---
+base: radix
+title: Checkbox
+description: A box for toggling one option on or off.
+---
+
+<ComponentTabs name="checkbox-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/checkbox
+```
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+```
+
+```tsx
+<div className="flex items-center gap-2">
+  <Checkbox id="updates" defaultChecked />
+  <Label htmlFor="updates">Email me event updates</Label>
+</div>
+```
+
+## Controlled
+
+Pass `checked` and update it in `onCheckedChange`.
+
+```tsx
+<Checkbox checked={allSelected} onCheckedChange={(value) => setAllSelected(value === true)} />
+```
+
+Pass `checked="indeterminate"` to show a partial selection, such as a select-all box when only some rows are checked.

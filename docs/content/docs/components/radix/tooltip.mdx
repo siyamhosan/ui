@@ -1,0 +1,44 @@
+---
+base: radix
+title: Tooltip
+description: A short label that appears when an element is hovered or focused.
+---
+
+<ComponentTabs name="tooltip-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/tooltip
+```
+
+## Usage
+
+```tsx
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+```
+
+```tsx
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="outline">Hover me</Button>
+    </TooltipTrigger>
+    <TooltipContent>Add to library</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
+```
+
+## Provider
+
+Wrap the app, or a section, in `TooltipProvider`. It sets the open delay with `delayDuration` (300 ms). For `skipDelayDuration` (200 ms) after one tooltip closes, the next one opens with no delay.
+
+## Placement
+
+`side` and `align` on `TooltipContent` choose where it appears. Use tooltips for short text only, not for content people need to read.
+

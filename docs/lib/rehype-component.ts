@@ -10,21 +10,25 @@ import { visit } from "unist-util-visit";
 import type { UnistNode, UnistTree } from "@/types/unist";
 
 import { DEFAULT_BASE } from "@/lib/constants";
+import { BASES } from "@/registry/bases";
 
-function resolveExamplePath(
-  name: string,
-  base: string = DEFAULT_BASE,
-): string | null {
-  const p = path.join(
-    process.cwd(),
-    `registry/bases/${base}/examples/${name}.tsx`,
-  );
-  return fs.existsSync(p) ? p : null;
+function resolveExamplePath(name: string): string | null {
+  for (const base of [DEFAULT_BASE, ...BASES.map((entry) => entry.name)]) {
+    const p = path.join(
+      process.cwd(),
+      `registry/bases/${base}/examples/${name}.tsx`,
+    );
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
 }
 
-function normalizeSource(source: string, base: string = DEFAULT_BASE): string {
+function normalizeSource(source: string): string {
   return source
-    .replaceAll(`@/registry/bases/${base}/`, "@/components/")
+    .replace(/@\/registry\/bases\/\w+\/ui\//g, "@/components/ui/")
+    .replace(/@\/registry\/bases\/\w+\/components\//g, "@/components/")
+    .replace(/@\/registry\/bases\/\w+\/lib\//g, "@/lib/")
+    .replace(/@\/registry\/bases\/\w+\/hooks\//g, "@/hooks/")
     .replaceAll("export default", "export");
 }
 
@@ -37,7 +41,7 @@ export function rehypeComponent() {
       if (!name) return;
 
       try {
-        const filePath = resolveExamplePath(name, DEFAULT_BASE);
+        const filePath = resolveExamplePath(name);
         if (!filePath) {
           console.warn(
             `[rehype-component] Could not resolve example "${name}"`,

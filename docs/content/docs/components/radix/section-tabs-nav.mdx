@@ -1,0 +1,49 @@
+---
+base: radix
+title: Section Tabs Nav
+description: Link-based navigation between the sections of a page, as an underline tab strip or a settings rail, with counts and permission states.
+---
+
+<ComponentTabs name="section-tabs-nav-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/section-tabs-nav
+```
+
+## Usage
+
+```tsx
+import { SectionTabsNav } from "@/components/section-tabs-nav";
+```
+
+```tsx
+<SectionTabsNav
+  aria-label="Project sections"
+  activeKey="overview"
+  items={[
+    { key: "overview", label: "Overview", href: "/overview" },
+    { key: "members", label: "Members", href: "/members", count: 12 },
+    { key: "settings", label: "Settings", href: "/settings" },
+  ]}
+/>
+```
+
+## Links
+
+Items are real links with `aria-current="page"`, not ARIA tabs, so open in a new tab and the back button work. `href` can be a route or an in-page anchor. `onNavigate` fires on click so you can track the active key.
+
+## Counts
+
+`count` adds a pill that caps at 99+ and is part of the accessible name, such as "Failed, 3". `countTone` is `warning` or `error`.
+
+## Permissions
+
+`hidden` removes an item, for example when someone lacks permission. `disabled` keeps it visible without a link, and `disabledReason` is shown in a tooltip and read out.
+
+## Variants
+
+`underline` is a tab strip under a header. `rail` is a vertical list from lg up that scrolls as a strip below it. The strip scrolls sideways instead of wrapping.
+
+`aria-label` is required and names the landmark.

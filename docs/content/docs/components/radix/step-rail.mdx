@@ -1,0 +1,50 @@
+---
+base: radix
+title: Step Rail
+description: Step navigation for page wizards, horizontal or vertical, with done, current, error and locked states and a compact form for narrow spaces.
+---
+
+<ComponentTabs name="step-rail-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/step-rail
+```
+
+## Usage
+
+```tsx
+import { StepRail } from "@/components/step-rail";
+import { deriveStepStates } from "@/components/step-rail-logic";
+```
+
+```tsx
+<StepRail
+  steps={[
+    { id: "upload", label: "Upload file", state: "done" },
+    { id: "columns", label: "Map columns", state: "current" },
+    { id: "import", label: "Import", state: "locked" },
+  ]}
+  current="columns"
+  onSelect={setStep}
+/>
+```
+
+## States
+
+Each step has a `state`: `todo`, `current`, `done`, `error` or `locked`. `deriveStepStates(count, current, furthest, errorIndexes)` works them out from the current index and how far the user has got. Steps past `furthest` are locked, and steps in `errorIndexes` show an error unless current.
+
+The rail is controlled. The page owns the states and the step panel.
+
+## Selecting
+
+`onSelect` is called for steps that are not locked or current. Leave it out for a read-only rail.
+
+## Orientation
+
+`orientation="vertical"` stacks the steps and shows each step's `summary` under its label, such as what the user chose or what is wrong. Horizontal rails hide labels of other steps on narrow screens.
+
+## Compact
+
+`compact` replaces the rail with a "Step 2 of 4: Map columns" caption and a progress bar.

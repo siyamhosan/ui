@@ -1,0 +1,334 @@
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-control-border: var(--control-border);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-danger: var(--danger);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-info-soft: var(--info-soft);
+  --color-cat-1: var(--cat-1);
+  --color-cat-2: var(--cat-2);
+  --color-cat-3: var(--cat-3);
+  --color-cat-4: var(--cat-4);
+  --color-cat-5: var(--cat-5);
+  --color-cat-6: var(--cat-6);
+  --color-danger-soft: var(--danger-soft);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-edge: var(--edge);
+  --color-glow: var(--glow);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-frame: var(--frame);
+  --color-medal-gold: var(--medal-gold);
+  --color-medal-silver: var(--medal-silver);
+  --color-medal-bronze: var(--medal-bronze);
+  --color-medal-ink: var(--medal-ink);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+}
+
+:root {
+  --radius: 0.625rem;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 300ms;
+  /* Height of the sticky header (h-14), so focused fields scroll clear of it. */
+  --header-h: 3.5rem;
+  /* Tone and surface tokens. */
+  --success: oklch(0.62 0.15 155);
+  --warning: oklch(0.72 0.15 75);
+  --info: oklch(0.62 0.16 250);
+  --danger: oklch(0.6 0.2 27);
+  /* Calm tone backgrounds: text on them is always plain foreground. */
+  --success-soft: oklch(0.975 0.016 155);
+  --warning-soft: oklch(0.977 0.02 90);
+  --info-soft: oklch(0.972 0.008 250);
+  --danger-soft: oklch(0.975 0.016 25);
+  --neutral-soft: oklch(0.95 0.005 262);
+  /* Categorical fills for parts with no order and no status (SegmentBar
+     palette="categorical"): teal, violet, amber, rose, green, slate. Not blue,
+     so they sit apart from info-blue charts beside them; the legend text
+     always carries the meaning. */
+  --cat-1: oklch(0.6 0.11 190);
+  --cat-2: oklch(0.56 0.17 300);
+  --cat-3: oklch(0.72 0.15 70);
+  --cat-4: oklch(0.6 0.19 10);
+  --cat-5: oklch(0.62 0.15 145);
+  --cat-6: oklch(0.55 0.03 255);
+  /* Time-of-day lighting behind schedule timelines: translucent tints over the
+     surface: an ambient hint you notice at a glance, not a colour band (bars
+     sit on opaque tone backgrounds, so they keep their contrast). The inks colour the sun and moon marks on the axis. */
+  --sky-night: oklch(0.55 0.12 275 / 0.24);
+  --sky-sunrise: oklch(0.8 0.13 55 / 0.28);
+  --sky-day: oklch(0.93 0.08 90 / 0.3);
+  --sky-sunset: oklch(0.72 0.14 15 / 0.25);
+  --sky-sun-ink: oklch(0.64 0.17 55);
+  --sky-moon-ink: oklch(0.5 0.17 275);
+  /* Depth ladder. Canvas (--background, tinted) < surface (cards, white) < raised (popovers, dialogs).
+     --surface-sunken is a well cut into a surface (table headers, field wells).
+     Shadows are cool-tinted, layered (contact + ambient) with a faint top highlight; hairline comes from --edge.
+       sm    resting small things: badges, rows, tiles
+       md    cards and panels
+       lg    floating: menus, popovers, dialogs, sheets
+       field form controls at rest (inputs, selects, checkboxes, switch track): pressed in, not lifted
+       thumb knobs that slide or toggle (switch thumb, slider thumb)
+       bar   the sticky header, so content scrolls under a visible edge */
+  --depth-sm:
+    0 1px 2px rgb(16 24 40 / 0.06), 0 0 0 0.5px rgb(16 24 40 / 0.03),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --depth-md:
+    0 1px 2px rgb(16 24 40 / 0.05), 0 4px 8px -2px rgb(16 24 40 / 0.06),
+    0 14px 28px -14px rgb(16 24 40 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --depth-lg:
+    0 2px 4px rgb(16 24 40 / 0.06), 0 12px 24px -6px rgb(16 24 40 / 0.16),
+    0 32px 64px -20px rgb(16 24 40 / 0.26), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --depth-field:
+    inset 0 1px 2px rgb(16 24 40 / 0.09), 0 1px 0 rgb(255 255 255 / 0.7);
+  --depth-thumb:
+    0 1px 3px rgb(16 24 40 / 0.35), 0 0 0 0.5px rgb(16 24 40 / 0.12);
+  /* well  the page area, recessed into the shell: inner shade from the shell's edge + hairline */
+  --depth-well:
+    inset 0 3px 6px -3px rgb(16 24 40 / 0.12),
+    inset 0 0 0 1px rgb(16 24 40 / 0.04);
+  --depth-bar:
+    0 1px 2px rgb(16 24 40 / 0.05), 0 8px 14px -8px rgb(16 24 40 / 0.16);
+  --surface: var(--card);
+  --surface-raised: var(--popover);
+  --surface-sunken: oklch(0.955 0.006 262);
+  --edge: var(--border);
+  --glow: var(--primary);
+  /* Primary action button: blue with a vertical shade and a border. */
+  /* Secondary / outline: faint vertical shade of the surface + 1px edge. */
+  --btn-sec-from: oklch(1 0 0);
+  --btn-sec-to: oklch(0.965 0 0);
+  --btn-sec-edge: oklch(0.86 0 0);
+  --btn-sec-hover: oklch(0.95 0 0);
+  /* Solid tones: one base (-to) per tone; -from (lighter) and -edge (darker) are derived below. */
+  --btn-to: #076dff;
+  --btn-danger-to: var(--danger);
+  /* Destructive: same recipe in red. */
+  /* Button tones: from/to is the vertical shade, edge the 1px border, fg the label, ink the tonal label. */
+  --btn-ink: #0b5bd3;
+  --btn-danger-ink: #b3261e;
+  --btn-success-to: #22a355;
+  --btn-success-fg: #fff;
+  --btn-success-ink: #167a3c;
+  --btn-warning-to: #f7a916;
+  --btn-warning-fg: #3a2500;
+  --btn-warning-ink: #92400e;
+  --btn-info-to: #0c8fb5;
+  --btn-info-fg: #fff;
+  --btn-info-ink: #0a6a88;
+  --btn-neutral-from: #34353a;
+  --btn-neutral-to: #1a1b1e;
+  --btn-neutral-edge: #000;
+  --btn-neutral-fg: #fff;
+  /* The page canvas is a cool light grey so white cards, header and fields lift off it. */
+  --background: oklch(0.948 0.007 262);
+  /* Shell: sidebar, top bar and demo bar. The top layer; the page lives in a well cut into it. */
+  --frame: oklch(0.995 0.002 262);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  /* Brand accent, the one hue: selected, active, progress, links and focus. */
+  --primary: oklch(0.56 0.21 259);
+  --primary-foreground: oklch(0.99 0 0);
+  /* A calm brand wash (active nav, selected rows) and the readable brand text on it. */
+  --brand-soft: oklch(0.948 0.03 259);
+  --brand-ink: oklch(0.46 0.19 259);
+  /* Generated avatar fills: lightness and chroma; the hue comes from the name. */
+  --avatar-l: 0.55;
+  --avatar-c: 0.13;
+  /* Podium chips for ranks 1-3. */
+  --medal-gold: oklch(0.84 0.14 86);
+  --medal-silver: oklch(0.86 0.01 262);
+  --medal-bronze: oklch(0.74 0.1 55);
+  --medal-ink: oklch(0.25 0.03 70);
+  --secondary: oklch(0.925 0.007 262);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.925 0.007 262);
+  --muted-foreground: oklch(0.48 0.012 262);
+  --accent: oklch(0.93 0.008 262);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.885 0.008 262);
+  --input: oklch(0.885 0.008 262);
+  /* Solid focus ring, >=3:1 against the page. */
+  --ring: oklch(0.56 0.2 262);
+  /* Form-control borders (checkbox, input, switch track): >=3:1 on the surface. Layout borders keep --border. */
+  --control-border: oklch(0.6 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: var(--frame);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: var(--brand-soft);
+  --sidebar-accent-foreground: var(--brand-ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  /* Re-derived so nested .dark wrappers resolve against dark values. */
+  --surface: var(--card);
+  --surface-raised: var(--popover);
+  --surface-sunken: oklch(0.175 0.004 262);
+  --edge: var(--border);
+  --glow: var(--primary);
+  --success: oklch(0.78 0.15 155);
+  --warning: oklch(0.82 0.14 80);
+  --info: oklch(0.76 0.13 250);
+  --danger: oklch(0.7 0.17 25);
+  --success-soft: oklch(0.245 0.022 155);
+  --warning-soft: oklch(0.25 0.024 85);
+  --info-soft: oklch(0.24 0.012 250);
+  --cat-1: oklch(0.74 0.11 190);
+  --cat-2: oklch(0.72 0.15 300);
+  --cat-3: oklch(0.8 0.14 75);
+  --cat-4: oklch(0.72 0.17 10);
+  --cat-5: oklch(0.76 0.15 145);
+  --cat-6: oklch(0.68 0.03 255);
+  --sky-night: oklch(0.4 0.12 275 / 0.4);
+  --sky-sunrise: oklch(0.62 0.13 50 / 0.25);
+  --sky-day: oklch(0.78 0.08 85 / 0.11);
+  --sky-sunset: oklch(0.55 0.14 15 / 0.28);
+  --sky-sun-ink: oklch(0.85 0.15 80);
+  --sky-moon-ink: oklch(0.8 0.1 275);
+  --danger-soft: oklch(0.245 0.024 25);
+  --neutral-soft: oklch(0.27 0.004 262);
+  --depth-sm:
+    0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(0 0 0 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --depth-md:
+    0 1px 2px rgb(0 0 0 / 0.4), 0 6px 12px -4px rgb(0 0 0 / 0.4),
+    0 18px 32px -16px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --depth-lg:
+    0 2px 4px rgb(0 0 0 / 0.4), 0 14px 28px -6px rgb(0 0 0 / 0.55),
+    0 36px 72px -20px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.09);
+  --depth-field:
+    inset 0 1px 2px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.05);
+  --depth-thumb: 0 1px 3px rgb(0 0 0 / 0.6), 0 0 0 0.5px rgb(0 0 0 / 0.4);
+  --depth-bar: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 16px -8px rgb(0 0 0 / 0.55);
+  --depth-well:
+    inset 0 3px 8px -3px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(0 0 0 / 0.35);
+  --btn-sec-from: oklch(0.31 0 0);
+  --btn-sec-to: oklch(0.26 0 0);
+  --btn-sec-edge: oklch(1 0 0 / 16%);
+  --btn-sec-hover: oklch(0.33 0 0);
+  --btn-ink: #8ab8ff;
+  --btn-danger-ink: #ff8f88;
+  --btn-danger-to: #c93c35;
+  --btn-success-to: #239a50;
+  --btn-success-ink: #5fd68a;
+  --btn-warning-to: #dd9a12;
+  --btn-warning-fg: #2a1a00;
+  --btn-warning-ink: #f7c873;
+  --btn-info-to: #1596bb;
+  --btn-info-ink: #62cfe9;
+  --btn-neutral-from: #fafafa;
+  --btn-neutral-to: #e2e2e6;
+  --btn-neutral-edge: #bdbdc4;
+  --btn-neutral-fg: #121214;
+  --background: oklch(0.15 0.005 262);
+  --frame: oklch(0.2 0.006 262);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.213 0.005 262);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.245 0.005 262);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.7 0.155 259);
+  --primary-foreground: oklch(0.16 0.03 262);
+  --brand-soft: oklch(0.29 0.065 262);
+  --brand-ink: oklch(0.85 0.09 259);
+  --avatar-l: 0.52;
+  --avatar-c: 0.12;
+  --medal-gold: oklch(0.8 0.13 86);
+  --medal-silver: oklch(0.78 0.01 262);
+  --medal-bronze: oklch(0.68 0.1 55);
+  --medal-ink: oklch(0.2 0.03 70);
+  --secondary: oklch(0.285 0.005 262);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.285 0.005 262);
+  --muted-foreground: oklch(0.72 0.008 262);
+  --accent: oklch(0.285 0.006 262);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.15 255);
+  --control-border: oklch(0.58 0 0);
+  color-scheme: dark;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: var(--frame);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: var(--brand-soft);
+  --sidebar-accent-foreground: var(--brand-ink);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Derived shades. Declared on :root and .dark so nested themes/wrappers re-resolve against their own base. */
+:root,
+.dark {
+  --btn-from: oklch(from var(--btn-to) calc(l + 0.07) c h);
+  --btn-edge: oklch(from var(--btn-to) calc(l - 0.07) c h);
+  --btn-danger-from: oklch(from var(--btn-danger-to) calc(l + 0.07) c h);
+  --btn-danger-edge: oklch(from var(--btn-danger-to) calc(l - 0.07) c h);
+  --btn-success-from: oklch(from var(--btn-success-to) calc(l + 0.07) c h);
+  --btn-success-edge: oklch(from var(--btn-success-to) calc(l - 0.07) c h);
+  --btn-warning-from: oklch(from var(--btn-warning-to) calc(l + 0.07) c h);
+  --btn-warning-edge: oklch(from var(--btn-warning-to) calc(l - 0.09) c h);
+  --btn-info-from: oklch(from var(--btn-info-to) calc(l + 0.07) c h);
+  --btn-info-edge: oklch(from var(--btn-info-to) calc(l - 0.07) c h);
+}

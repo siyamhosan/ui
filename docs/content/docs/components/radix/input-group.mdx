@@ -1,0 +1,47 @@
+---
+base: radix
+title: Input Group
+description: An input with icons, text or buttons attached inside its border.
+---
+
+<ComponentTabs name="input-group-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/input-group
+```
+
+## Usage
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group";
+```
+
+```tsx
+<InputGroup>
+  <InputGroupAddon>
+    <SearchIcon />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Search..." />
+</InputGroup>
+```
+
+## Addon alignment
+
+`InputGroupAddon` takes `align`: `inline-start` (default), `inline-end`, `block-start` or `block-end`. Block alignments place the addon above or below the input, which suits `InputGroupTextarea`. Clicking an addon outside a button focuses the group's `InputGroupInput` or `InputGroupTextarea`. Call `event.preventDefault()` in the addon's `onClick` to skip that.
+
+## States
+
+Set `aria-invalid` on the control to give the whole group the error border.
+
+## Buttons
+
+`InputGroupButton` is a [Button](/docs/components/radix/button) sized for the group. `size` is `xs` (default), `sm`, `icon-xs` or `icon-sm`.

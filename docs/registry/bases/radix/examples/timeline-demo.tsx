@@ -1,55 +1,57 @@
+"use client";
+
+import {
+  CalendarIcon,
+  CheckIcon,
+  FlagIcon,
+  SendIcon,
+  UsersIcon,
+} from "lucide-react";
+
 import {
   Timeline,
-  TimelineConnector,
-  TimelineContent,
-  TimelineDescription,
-  TimelineDot,
-  TimelineHeader,
   TimelineItem,
-  TimelineTime,
-  TimelineTitle,
-} from "@/registry/bases/radix/ui/timeline";
-
-const timelineItems = [
-  {
-    id: "project-kickoff",
-    dateTime: "2025-01-15",
-    date: "January 15, 2025",
-    title: "Project Kickoff",
-    description: "Initial meeting to define scope.",
-  },
-  {
-    id: "design-phase",
-    dateTime: "2025-02-01",
-    date: "February 1, 2025",
-    title: "Design Phase",
-    description: "Created wireframes and mockups.",
-  },
-  {
-    id: "development",
-    dateTime: "2025-03-01",
-    date: "March 1, 2025",
-    title: "Development",
-    description: "Building core features.",
-  },
-];
+} from "@/registry/bases/radix/components/timeline";
 
 export default function TimelineDemo() {
   return (
-    <Timeline activeIndex={1}>
-      {timelineItems.map((item) => (
-        <TimelineItem key={item.id}>
-          <TimelineDot />
-          <TimelineConnector />
-          <TimelineContent>
-            <TimelineHeader>
-              <TimelineTime dateTime={item.dateTime}>{item.date}</TimelineTime>
-              <TimelineTitle>{item.title}</TimelineTitle>
-            </TimelineHeader>
-            <TimelineDescription>{item.description}</TimelineDescription>
-          </TimelineContent>
+    <div className="grid w-full max-w-xl gap-8">
+      <Timeline>
+        <TimelineItem tone="success" icon={CheckIcon}>
+          <p className="text-sm font-medium">Workspace created</p>
+          <p className="text-xs text-muted-foreground">Atlas, 2 days ago</p>
         </TimelineItem>
-      ))}
-    </Timeline>
+        <TimelineItem tone="info" icon={SendIcon}>
+          <p className="text-sm font-medium">Report emailed</p>
+          <p className="text-xs text-muted-foreground">12 members, yesterday</p>
+        </TimelineItem>
+        <TimelineItem tone="warning" icon={UsersIcon}>
+          <p className="text-sm font-medium">3 invites pending</p>
+          <p className="text-xs text-muted-foreground">Today, 9:40 AM</p>
+        </TimelineItem>
+        <TimelineItem icon={CalendarIcon}>
+          <p className="text-sm font-medium">Review opens</p>
+          <p className="text-xs text-muted-foreground">Saturday, 8:00 AM</p>
+        </TimelineItem>
+      </Timeline>
+      <Timeline orientation="horizontal">
+        <TimelineItem tone="success" icon={CheckIcon}>
+          <p className="text-sm font-medium">Plan</p>
+          <p className="text-xs text-muted-foreground">Done</p>
+        </TimelineItem>
+        <TimelineItem tone="info">
+          <p className="text-sm font-medium">Build</p>
+          <p className="text-xs text-muted-foreground">Now</p>
+        </TimelineItem>
+        <TimelineItem>
+          <p className="text-sm font-medium">Review stage</p>
+          <p className="text-xs text-muted-foreground">Sat</p>
+        </TimelineItem>
+        <TimelineItem icon={FlagIcon}>
+          <p className="text-sm font-medium">Launch</p>
+          <p className="text-xs text-muted-foreground">Sun</p>
+        </TimelineItem>
+      </Timeline>
+    </div>
   );
 }

@@ -1,43 +1,74 @@
 "use client";
 
-import {
-  Combobox,
-  ComboboxAnchor,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxLabel,
-  ComboboxTrigger,
-} from "@/registry/bases/radix/ui/combobox";
+import { useState } from "react";
 
-const tricks = [
-  { label: "Kickflip", value: "kickflip" },
-  { label: "Heelflip", value: "heelflip" },
-  { label: "Tre Flip", value: "tre-flip" },
-  { label: "FS 540", value: "fs-540" },
-  { label: "Casper flip 360 flip", value: "casper-flip-360-flip" },
-  { label: "Kickflip Backflip", value: "kickflip-backflip" },
-  { label: "360 Varial McTwist", value: "360-varial-mc-twist" },
-  { label: "The 900", value: "the-900" },
+import { OptionCombobox } from "@/registry/bases/radix/components/combobox";
+import { Label } from "@/registry/bases/radix/ui/label";
+
+const REGIONS = [
+  { value: "north", label: "North", description: "24 sites", group: "Inland" },
+  {
+    value: "central",
+    label: "Central",
+    description: "18 sites",
+    group: "Inland",
+  },
+  {
+    value: "highlands",
+    label: "Highlands",
+    description: "6 sites",
+    group: "Inland",
+  },
+  {
+    value: "east",
+    label: "East coast",
+    description: "11 sites",
+    group: "Coast",
+  },
+  {
+    value: "west",
+    label: "West coast",
+    description: "9 sites",
+    group: "Coast",
+  },
+  {
+    value: "islands",
+    label: "Islands",
+    description: "No sites yet",
+    group: "Coast",
+    disabled: true,
+  },
 ];
 
 export default function ComboboxDemo() {
+  const [region, setRegion] = useState<string[]>(["north"]);
+  const [regions, setRegions] = useState<string[]>(["east", "west"]);
   return (
-    <Combobox>
-      <ComboboxLabel>Trick</ComboboxLabel>
-      <ComboboxAnchor>
-        <ComboboxInput placeholder="Search trick..." />
-        <ComboboxTrigger />
-      </ComboboxAnchor>
-      <ComboboxContent>
-        <ComboboxEmpty>No tricks found.</ComboboxEmpty>
-        {tricks.map((trick) => (
-          <ComboboxItem key={trick.value} value={trick.value}>
-            {trick.label}
-          </ComboboxItem>
-        ))}
-      </ComboboxContent>
-    </Combobox>
+    <div className="grid w-full max-w-sm gap-4">
+      <div className="grid gap-2">
+        <Label id="combobox-region-label">Home region</Label>
+        <OptionCombobox
+          labelledBy="combobox-region-label"
+          options={REGIONS}
+          value={region}
+          onValueChange={setRegion}
+          placeholder="Choose a region"
+          clearable
+        />
+      </div>
+      <div className="grid gap-2">
+        <Label id="combobox-regions-label">Delivery regions</Label>
+        <OptionCombobox
+          labelledBy="combobox-regions-label"
+          multiple
+          options={REGIONS}
+          value={regions}
+          onValueChange={setRegions}
+          placeholder="Choose regions"
+          allLabel="All regions"
+          maxChips={2}
+        />
+      </div>
+    </div>
   );
 }

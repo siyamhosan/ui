@@ -1,0 +1,48 @@
+---
+base: radix
+title: Meta List
+description: A property sheet of labelled values with optional groups, copy and edit buttons, and a sheet or grid layout.
+---
+
+<ComponentTabs name="meta-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/meta-list
+```
+
+## Usage
+
+```tsx
+import { MetaGroup, MetaItem, MetaList } from "@/components/meta-list";
+```
+
+```tsx
+<MetaList>
+  <MetaGroup title="Event">
+    <MetaItem label="Event id" mono copy>
+      ev_01HZX8Q4K2
+    </MetaItem>
+  </MetaGroup>
+</MetaList>
+```
+
+## Layout
+
+`layout="sheet"` (default) aligns a label rail with value rows. `layout="grid"` puts each label above its value, in `columns` of 2, 3 or 4. In the grid, `density="compact"` tightens the gaps for a card inside a card grid.
+
+## Items
+
+`MetaItem` takes a `label`, an optional `icon` and the value as children.
+
+- `mono` sets the value in monospace, for ids and hashes.
+- `copy` adds a copy button. Pass a string to copy it, or `true` to copy a string child.
+- `onEdit` adds a pencil button. Both buttons appear on hover and focus.
+- `wrap` lets long values wrap instead of clipping.
+- `placeholder` shows when the value is blank, and `hideWhenEmpty` hides the row instead.
+- `translate="no"` keeps the browser from translating ids, names and URLs.
+
+## Groups
+
+`MetaGroup` adds a titled section to a sheet, with an optional `count` and `action`.

@@ -1,48 +1,28 @@
 ---
 base: radix
 title: Kbd
-description: A keyboard key primitive for displaying keyboard shortcuts and key combinations.
-deprecated: true
+description: A key cap for showing a keyboard shortcut.
 ---
 
-<Callout type="warn">
-**Deprecated.** Kbd was removed from Dice UI in October 2025. shadcn/ui ships a [Kbd](https://ui.shadcn.com/docs/components/radix/kbd) component, so use that instead:
+<ComponentTabs name="kbd-demo" />
+
+## Installation
 
 ```package-install
-npx shadcn@latest add kbd
+npx shadcn@latest add @ui/kbd
 ```
-</Callout>
 
-## Migrating
-
-`@diceui/kbd` no longer installs. Replace it with shadcn/ui's `Kbd` and `KbdGroup`:
-
-| Dice UI | shadcn/ui |
-| --- | --- |
-| `Kbd.Root` / `KbdRoot` | `KbdGroup` |
-| `Kbd.Key` / `KbdKey` | `Kbd` |
-| `Kbd.Separator` / `KbdSeparator` | Text between keys, such as `+`, or nothing |
-| `title` on `Kbd.Key` | Wrap the key in `<abbr title="…">` |
-| `variant` and `size` on `Kbd.Root` | `className` |
+## Usage
 
 ```tsx
-import * as Kbd from "@/components/ui/kbd"; // [!code --]
-import { Kbd, KbdGroup } from "@/components/ui/kbd"; // [!code ++]
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+```
 
-// Before
-<Kbd.Root>
-  <Kbd.Key>⌘</Kbd.Key>
-  <Kbd.Separator />
-  <Kbd.Key>K</Kbd.Key>
-</Kbd.Root>
-
-// After
+```tsx
 <KbdGroup>
-  <Kbd>
-    <abbr title="Command">⌘</abbr>
-  </Kbd>
+  <Kbd>Ctrl</Kbd>
   <Kbd>K</Kbd>
 </KbdGroup>
 ```
 
-`Kbd.Key` added a `title` for common symbols such as ⌘, ⇧ and ⌥ automatically. shadcn/ui's `Kbd` doesn't, so add an `<abbr title>` where a symbol needs a description.
+Inside a tooltip, `Kbd` switches to colours that read on the tooltip background.

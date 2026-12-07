@@ -76,11 +76,12 @@ function isRepoPath(span: string, base: string) {
 }
 
 function findPackageDir(name: string) {
+  const packagesDir = path.join(ROOT, "packages");
   const dirs = [
     "docs",
-    ...readdirSync(path.join(ROOT, "packages")).map((dir) =>
-      path.join("packages", dir),
-    ),
+    ...(existsSync(packagesDir)
+      ? readdirSync(packagesDir).map((dir) => path.join("packages", dir))
+      : []),
   ];
   return dirs.find((dir) => {
     const manifest = path.join(ROOT, dir, "package.json");

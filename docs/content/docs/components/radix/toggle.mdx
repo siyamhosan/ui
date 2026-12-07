@@ -1,0 +1,30 @@
+---
+base: radix
+title: Toggle
+description: A button that switches between pressed and not pressed.
+---
+
+<ComponentTabs name="toggle-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/toggle
+```
+
+## Usage
+
+```tsx
+import { Toggle } from "@/components/ui/toggle";
+```
+
+```tsx
+<Toggle aria-label="Bold">
+  <BoldIcon />
+</Toggle>
+```
+
+## Variants
+
+`variant` is `"default"` or `"outline"`. `size` is `"sm"`, `"default"` or `"lg"`. Icon-only toggles need an `aria-label`.
+

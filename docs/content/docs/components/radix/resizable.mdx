@@ -1,0 +1,38 @@
+---
+base: radix
+title: Resizable
+description: Panels that people can resize by dragging a handle, laid out horizontally or vertically.
+---
+
+<ComponentTabs name="resizable-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/resizable
+```
+
+## Usage
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable";
+```
+
+```tsx
+<ResizablePanelGroup orientation="horizontal" className="h-72">
+  <ResizablePanel defaultSize="30%">One</ResizablePanel>
+  <ResizableHandle withHandle />
+  <ResizablePanel defaultSize="70%">Two</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+## Sizes
+
+Built on `react-resizable-panels` v4. Sizes are strings with a unit, such as `"30%"`, or plain numbers for pixels. Groups can be nested to mix directions.
+
+`ResizableHandle` takes `withHandle` to show a grip.
+

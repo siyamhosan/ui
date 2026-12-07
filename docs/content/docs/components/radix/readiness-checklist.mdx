@@ -1,0 +1,51 @@
+---
+base: radix
+title: Readiness Checklist
+description: A checklist with a summary and progress bar that shows what is done, needs attention or is blocked.
+---
+
+<ComponentTabs name="readiness-checklist-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/readiness-checklist
+```
+
+## Usage
+
+```tsx
+import { ReadinessChecklist } from "@/components/readiness-checklist";
+```
+
+```tsx
+<ReadinessChecklist
+  title="Ready to launch"
+  items={[
+    { id: "account", state: "done", label: "Account setup" },
+    {
+      id: "billing",
+      state: "blocked",
+      label: "Payment method missing",
+      detail: "Add a payment method before launching.",
+      action: { label: "Fix", onClick: openBilling },
+    },
+  ]}
+/>
+```
+
+## States
+
+Each item is `done`, `warn`, `blocked`, `pending` or `skipped`. The icon shape and a hidden word say the state, so colour is not the only signal. Skipped items do not count towards the total.
+
+The headline reads "3 of 6 ready, 1 blocked". When only warnings remain it says the thing is ready and how many optional items need attention. `readyText` words that headline.
+
+## Rows
+
+`detail` says why an item is in its state. `action` adds a button or link, and `onOpen` makes the whole row open the thing that was checked. `current` marks the item that is open on the page.
+
+## Display
+
+`compact` shows single-line rows without details, `summary={false}` hides the headline and bar, and `strikeDone` crosses out finished checks. When everything passes, the list collapses to the summary unless `collapseWhenDone` is `false`. Otherwise, once some items are done, a toggle limits the list to what is left. The toggle is not shown in `compact` mode.
+
+`loading` shows placeholders, and `headerAction` adds a control to the header.

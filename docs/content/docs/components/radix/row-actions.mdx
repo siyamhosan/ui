@@ -1,0 +1,51 @@
+---
+base: radix
+title: Row Actions
+description: Per-row actions with the first few as labelled buttons and the rest in an overflow menu, with a confirm step for destructive ones.
+---
+
+<ComponentTabs name="row-actions-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/row-actions
+```
+
+## Usage
+
+```tsx
+import { RowActions } from "@/components/row-actions";
+```
+
+```tsx
+<RowActions
+  label="Actions for app.example.test"
+  actions={[
+    { id: "verify", label: "Verify", onSelect: verify },
+    {
+      id: "remove",
+      label: "Remove",
+      destructive: true,
+      confirm: { title: "Remove this domain?" },
+      onSelect: remove,
+    },
+  ]}
+/>
+```
+
+## Inline and overflow
+
+`inline` is how many actions stay visible as buttons. It defaults to 1, and the rest go into the overflow menu. Below the `sm` breakpoint every action goes into the menu. Set `label` to name the menu, for example "Actions for alpha.example.com".
+
+## Confirm
+
+An action with `confirm` asks first in a dialog. One dialog serves the whole row. A thrown error from `onSelect` becomes the failure message.
+
+## Disabled and links
+
+`disabledReason` keeps the action visible and says why it is unavailable. `href` makes the action a plain anchor instead of calling `onSelect`, and it can't be combined with `confirm`.
+
+## Async actions
+
+Other async actions disable the row while they run and report a failure in a live region.

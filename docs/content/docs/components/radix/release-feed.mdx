@@ -1,0 +1,47 @@
+---
+base: radix
+title: Release Feed
+description: A changelog of releases with search, a change-type filter and fixes folded away.
+---
+
+<ComponentTabs name="release-feed-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/release-feed
+```
+
+## Usage
+
+```tsx
+import { ReleaseFeed } from "@/components/release-feed";
+```
+
+```tsx
+<ReleaseFeed
+  releases={[
+    {
+      version: "2.4.0",
+      releasedAt: "2026-03-10T12:00:00Z",
+      items: [{ id: "a", type: "feature", title: "Publish schedules by email" }],
+    },
+  ]}
+/>
+```
+
+## Releases
+
+A release has a `version`, `releasedAt` date and `items`, and optionally a `title` and `description`. Each item has a `type` of `feature`, `improvement` or `fix`, a `title` and an optional `body`. Items without a type show no badge and match no type filter.
+
+Releases marked `pending` are listed first under "Unreleased" with an "In progress" badge. Fixes are folded under a "Fixes" toggle, unless a release has only fixes.
+
+## Filters
+
+The search box and type filter can be hidden with `filters={false}`. They match versions, titles and bodies. When nothing matches, a "No matching changes" state offers to clear the filters.
+
+## Footer and states
+
+`footer` renders below the list, for example a "Load older releases" button. `loading`, `error` and `onRetry` are handled.
+
+`ChangeRow` is exported for showing a single change elsewhere.

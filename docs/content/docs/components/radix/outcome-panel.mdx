@@ -1,0 +1,50 @@
+---
+base: radix
+title: Outcome Panel
+description: The result screen of an action that ran from a dialog, with a status icon, message and one or two actions.
+---
+
+<ComponentTabs name="outcome-panel-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/outcome-panel
+```
+
+## Usage
+
+```tsx
+import { OutcomePanel, OutcomeStage } from "@/components/outcome-panel";
+```
+
+```tsx
+<OutcomeStage
+  view={view}
+  outcome={
+    <OutcomePanel
+      tone="success"
+      title="Invitation sent"
+      primary={{ label: "Done", onClick: close }}
+    />
+  }
+>
+  {form}
+</OutcomeStage>
+```
+
+## Outcome stage
+
+`OutcomeStage` hosts the form and its result in one box. Switching `view` fades the result in and eases the box to the new height. The height change is skipped under reduced motion. The form stays mounted but hidden and inert while the result shows, so its values survive "Try again". Going back to the form focuses its first field or button.
+
+Set `fill` for tall containers such as a sheet, where the box already has a height.
+
+## Tone
+
+`tone` is `success` or `error`. Success is announced politely and failure assertively. The primary button takes focus when the panel appears, since it usually replaces the control that was focused. Set `autoFocus={false}` when the panel renders on page load. `details` adds a quiet box under the message for extra facts.
+
+<ComponentTabs name="outcome-panel-error-demo" />
+
+## Blocked primary action
+
+Give `primary` a `reason` to keep it disabled and say why. `OutcomeCopy` is the matching shape for dialogs: its `closeReason` stops the success screen being dismissed until, for example, a shown-once secret is acknowledged.

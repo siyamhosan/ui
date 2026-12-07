@@ -1,7 +1,7 @@
 import { DEFAULT_STYLE } from "@/lib/constants";
 import { STYLES } from "@/registry/styles";
 
-export const STYLE_STORAGE_KEY = "diceui-style";
+export const STYLE_STORAGE_KEY = "ui-style";
 export const STYLE_NAMES = STYLES.map((style) => style.name);
 
 export function getStyleScript() {

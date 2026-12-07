@@ -1,0 +1,46 @@
+---
+base: radix
+title: Findings List
+description: A list of problems found by a check, sorted by severity, each with a message, detail and an optional fix action.
+---
+
+<ComponentTabs name="findings-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/findings-list
+```
+
+## Usage
+
+```tsx
+import { FindingsList } from "@/components/findings-list";
+```
+
+```tsx
+<FindingsList
+  items={[
+    { id: "1", severity: "error", message: "Image is missing alt text" },
+    { id: "2", severity: "info", message: "Logo is small", detail: "64 px wide." },
+  ]}
+/>
+```
+
+A finding has a `severity` of `error`, `warning` or `info`, a `message` and an optional `detail`. A summary line counts them by severity.
+
+## Order and length
+
+Findings are sorted most severe first. Pass `sort={false}` to keep your own order. Only `maxVisible` rows (5 by default) show, and the rest sit behind "Show N more".
+
+## Actions
+
+An `action` on a finding is a button or link that fixes it, shown at the end of the row.
+
+## Wording
+
+`severityLabels` renames the badge words, for example `{ info: "Info" }` in place of "Note". `label` is the plural noun used in announcements.
+
+## States
+
+`loading`, `error` with `onRetry`, and `emptyState` are built in. The empty state reads "No open issues" by default.

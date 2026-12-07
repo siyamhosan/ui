@@ -20,11 +20,9 @@ const PASSTHROUGH_SEGMENTS = new Set([
   "_next",
   "_vercel",
   "api",
-  "demos",
   "llms.mdx",
   "og",
   "opengraph-image",
-  "pg",
   "r",
 ]);
 

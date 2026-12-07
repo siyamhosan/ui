@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "base-nova",
+  "style": "radix-nova",
   "rsc": true,
   "tsx": true,
   "tailwind": {
@@ -13,13 +13,13 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@/registry/bases/base/components",
+    "components": "@/registry/bases/radix/components",
     "utils": "@/lib/utils",
-    "ui": "@/registry/bases/base/ui",
+    "ui": "@/registry/bases/radix/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
   "registries": {
-    "@diceui": "https://diceui.com/r/{style}/{name}.json"
+    "@ui": "https://ui.bzr.lt/r/{style}/{name}.json"
   }
 }

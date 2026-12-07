@@ -1,151 +1,92 @@
 "use client";
 
-import { Bold, Copy, Italic, Link, Share2 } from "lucide-react";
-import * as React from "react";
+import { ArchiveIcon, TrashIcon, UserPlusIcon } from "lucide-react";
+import { useState } from "react";
 
-import {
-  SelectionToolbar,
-  SelectionToolbarItem,
-  SelectionToolbarSeparator,
-} from "@/registry/bases/radix/ui/selection-toolbar";
+import { SelectionToolbar } from "@/registry/bases/radix/components/selection-toolbar";
+import { Checkbox } from "@/registry/bases/radix/ui/checkbox";
+
+const PROJECTS = [
+  { id: "p1", name: "Atlas", budget: 12000 },
+  { id: "p2", name: "Beacon", budget: 4500 },
+  { id: "p3", name: "Cobalt", budget: 30000 },
+  { id: "p4", name: "Drift", budget: 800 },
+  { id: "p5", name: "Ember", budget: 9600 },
+];
 
 export default function SelectionToolbarDemo() {
-  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<ReadonlySet<string>>(
+    new Set(["p1", "p3"]),
+  );
+  const [busy, setBusy] = useState(false);
+  const [rows, setRows] = useState(PROJECTS);
 
-  const wrapSelection = React.useCallback((tagName: string) => {
-    const selection = window.getSelection();
-    if (!selection || selection.rangeCount === 0) return;
-
-    const range = selection.getRangeAt(0);
-    const selectedText = range.toString();
-    if (!selectedText) return;
-
-    const wrapper = document.createElement(tagName);
-    try {
-      range.surroundContents(wrapper);
-      // Re-select the wrapped content to allow multiple formatting actions.
-      selection.removeAllRanges();
-      const newRange = document.createRange();
-      newRange.selectNodeContents(wrapper);
-      selection.addRange(newRange);
-    } catch {
-      // surroundContents throws when the range partially selects a non-text node.
-      wrapper.textContent = selectedText;
-      range.deleteContents();
-      range.insertNode(wrapper);
-      selection.removeAllRanges();
-      const newRange = document.createRange();
-      newRange.selectNodeContents(wrapper);
-      selection.addRange(newRange);
-    }
-  }, []);
-
-  const onBold = React.useCallback(() => {
-    wrapSelection("strong");
-    console.log({ action: "bold" });
-  }, [wrapSelection]);
-
-  const onItalic = React.useCallback(() => {
-    wrapSelection("em");
-    console.log({ action: "italic" });
-  }, [wrapSelection]);
-
-  const onLink = React.useCallback(() => {
-    const selection = window.getSelection();
-    if (!selection || selection.rangeCount === 0) return;
-
-    const url = prompt("Enter URL:");
-    if (!url) return;
-
-    const range = selection.getRangeAt(0);
-    const link = document.createElement("a");
-    link.href = url;
-    link.className = "text-primary underline hover:text-primary/80";
-
-    try {
-      range.surroundContents(link);
-      selection.removeAllRanges();
-      const newRange = document.createRange();
-      newRange.selectNodeContents(link);
-      selection.addRange(newRange);
-    } catch {
-      link.textContent = range.toString();
-      range.deleteContents();
-      range.insertNode(link);
-      selection.removeAllRanges();
-      const newRange = document.createRange();
-      newRange.selectNodeContents(link);
-      selection.addRange(newRange);
-    }
-
-    console.log({ action: "link", url });
-  }, []);
-
-  const onCopy = React.useCallback((text: string) => {
-    void navigator.clipboard.writeText(text);
-    console.log({ action: "copy", text });
-
-    // Clear selection to close the toolbar.
-    const selection = window.getSelection();
-    if (selection) {
-      selection.removeAllRanges();
-    }
-  }, []);
-
-  const onShare = React.useCallback((text: string) => {
-    if (navigator.share) {
-      void navigator.share({ text });
-    }
-    console.log({ action: "share", text });
-
-    // Clear selection to close the toolbar.
-    const selection = window.getSelection();
-    if (selection) {
-      selection.removeAllRanges();
-    }
-  }, []);
+  const run = (action: () => void) => {
+    setBusy(true);
+    window.setTimeout(() => {
+      action();
+      setBusy(false);
+    }, 1500);
+  };
+  const sum = rows
+    .filter((r) => selected.has(r.id))
+    .reduce((acc, r) => acc + r.budget, 0);
 
   return (
-    <div className="flex min-h-[400px] w-full items-center justify-center">
-      <div
-        ref={containerRef}
-        contentEditable
-        suppressContentEditableWarning
-        className="max-w-2xl space-y-4 rounded-lg border bg-card p-8 text-card-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-      >
-        <h2 className="text-2xl font-semibold">Medium-Style Text Selection</h2>
-        <p className="leading-relaxed text-muted-foreground">
-          Select any text in this area to see the floating toolbar appear. The
-          toolbar automatically positions itself above the selection and
-          includes common formatting options like bold, italic, and link, as
-          well as utility actions like copy and share.
-        </p>
-        <p className="leading-relaxed text-muted-foreground">
-          Try selecting text across multiple lines or near the edges of the
-          viewport. The menu will automatically adjust its position to stay
-          visible and accessible. This creates a seamless editing experience
-          similar to popular writing platforms.
-        </p>
-
-        <SelectionToolbar container={containerRef}>
-          <SelectionToolbarItem onSelect={onBold}>
-            <Bold />
-          </SelectionToolbarItem>
-          <SelectionToolbarItem onSelect={onItalic}>
-            <Italic />
-          </SelectionToolbarItem>
-          <SelectionToolbarItem onSelect={onLink}>
-            <Link />
-          </SelectionToolbarItem>
-          <SelectionToolbarSeparator />
-          <SelectionToolbarItem onSelect={onCopy}>
-            <Copy />
-          </SelectionToolbarItem>
-          <SelectionToolbarItem onSelect={onShare}>
-            <Share2 />
-          </SelectionToolbarItem>
-        </SelectionToolbar>
-      </div>
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <ul className="divide-y divide-edge rounded-lg border border-edge bg-surface text-sm">
+        {rows.map((p) => (
+          <li key={p.id} className="flex items-center gap-3 px-3 py-2">
+            <Checkbox
+              aria-label={`Select ${p.name}`}
+              checked={selected.has(p.id)}
+              onCheckedChange={(checked) => {
+                const next = new Set(selected);
+                if (checked === true) next.add(p.id);
+                else next.delete(p.id);
+                setSelected(next);
+              }}
+            />
+            <span className="font-medium">{p.name}</span>
+          </li>
+        ))}
+      </ul>
+      <SelectionToolbar
+        placement="inline"
+        count={selected.size}
+        total={rows.length}
+        noun="projects"
+        meta={`Budget ${sum.toLocaleString("en-US")}`}
+        busy={busy}
+        maxInline={2}
+        onClear={() => setSelected(new Set())}
+        actions={[
+          {
+            id: "archive",
+            label: "Archive",
+            icon: ArchiveIcon,
+            pending: busy,
+            onSelect: () =>
+              run(() => {
+                setRows((r) => r.filter((x) => !selected.has(x.id)));
+                setSelected(new Set());
+              }),
+          },
+          {
+            id: "assign",
+            label: "Assign",
+            icon: UserPlusIcon,
+            onSelect: () => {},
+          },
+          {
+            id: "delete",
+            label: "Delete",
+            icon: TrashIcon,
+            destructive: true,
+            onSelect: () => {},
+          },
+        ]}
+      />
     </div>
   );
 }

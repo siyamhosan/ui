@@ -1,0 +1,51 @@
+---
+base: radix
+title: Lookup Field
+description: Find one record from a remote source by typing, then show it as a card with Change.
+new: true
+---
+
+<ComponentTabs name="lookup-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/lookup-field
+```
+
+## Usage
+
+```tsx
+import { LookupField } from "@/components/lookup-field";
+```
+
+```tsx
+<LookupField
+  label="Project owner"
+  value={owner}
+  onValueChange={setOwner}
+  search={(query, kind, signal) => fetchMembers(query, signal)}
+  getKey={(m) => m.id}
+  toIdentity={(m) => ({ name: m.name, secondary: m.email })}
+/>
+```
+
+## Searching
+
+Nothing is requested until the text has `minChars` characters (2 by default). Requests wait `debounceMs` after the last key, and a slower earlier response never replaces a newer one. The `signal` aborts the request that was left behind.
+
+The status line under the results says what happened: how many results, no match for the text, or that the search failed. A failed search keeps the text and offers Retry.
+
+## Search by
+
+Pass `kinds` to let people choose what to search by. Each kind can set a `placeholder`, `normalize` to clean the text before it is sent (`normalizers.email`, `normalizers.phone`) and `validate` to show an inline message instead of searching. Changing the kind clears the text.
+
+## Selection
+
+`value` holds the whole record, so the card still shows it when later searches do not return it. After a pick, focus moves to Change. Change brings the input back with the current record kept until another is picked, and Escape on an empty input returns to the card.
+
+`renderSelected` adds details to the card. `clearable` adds a Clear button. `readOnly` shows the card only.
+
+## Keyboard
+
+The input is a combobox. Arrow keys move through the results, Enter picks and never submits a surrounding form, and Escape closes the list, then clears the text.

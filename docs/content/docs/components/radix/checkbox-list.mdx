@@ -1,0 +1,37 @@
+---
+base: radix
+title: Checkbox List
+description: A short list of checkboxes for a handful of choices that are all visible at once.
+---
+
+<ComponentTabs name="checkbox-list-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/checkbox-list
+```
+
+## Usage
+
+```tsx
+import { CheckboxList } from "@/components/checkbox-list";
+```
+
+```tsx
+<CheckboxList
+  label="Notifications"
+  value={value}
+  onChange={setValue}
+  items={[
+    { id: "email", label: "Email", hint: "Default" },
+    { id: "slack", label: "Slack", disabledReason: "Connect Slack first." },
+  ]}
+/>
+```
+
+## Items
+
+An item can have a `hint` after the label, a `description` under it, or a `disabledReason`. A disabled item cannot be ticked and shows its reason.
+
+Shift-click ticks a range. Use `maxHeight` to cap the height and scroll inside. For long or searchable lists use a multi-select popover instead.

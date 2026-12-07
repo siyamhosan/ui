@@ -1,0 +1,57 @@
+---
+base: radix
+title: Form Overlay
+description: A dialog or side sheet for a form, with one flow for submitting, errors, discarding and a result screen.
+---
+
+<ComponentTabs name="form-overlay-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/form-overlay
+```
+
+## Usage
+
+```tsx
+import { FormDialog, FormSheet } from "@/components/form-overlay";
+```
+
+```tsx
+<FormDialog
+  open={open}
+  onOpenChange={setOpen}
+  title="Invite a teammate"
+  submitLabel="Send invite"
+  onSubmit={async () => {
+    await invite({ name, email });
+  }}
+>
+  <TextField label="Email" value={email} onChange={setEmail} />
+</FormDialog>
+```
+
+`FormDialog` and `FormSheet` take the same props. Use the sheet for forms with five or more fields. It scrolls only its body and keeps the header and footer in place.
+
+## Submitting
+
+Enter submits once, and Ctrl or Cmd+Enter works inside a textarea. Fields are disabled while saving. If `onSubmit` throws, the overlay stays open, shows the failure screen and keeps the input. With `success={false}` the message shows in an error notice above the buttons instead.
+
+Use `submitDisabled` to block submit, and `submitDisabledReason` to say why above the buttons. The reason can be a sentence or a list of blockers that link to their fields.
+
+## Discarding
+
+Set `dirty` while there are unsaved edits. Closing then asks before discarding. A clean form closes straight away.
+
+## Result screen
+
+After a submit the form fades to a success screen, and a failure becomes an error screen with Try again and Close. `success` words the success screen, and its `message` and `details` can be functions of what `onSubmit` returned. Pass `success={false}` to close at once and show errors inline instead. `onSuccessClose` runs when the success screen is dismissed.
+
+## Second action
+
+`secondaryAction` adds a second submit button, such as Save draft next to Publish. It has its own `onSubmit` and shares the result screens. The primary button's `submitDisabled` doesn't apply to it.
+
+## Building your own
+
+`useFormOverlay` and `DiscardGuard` are exported for overlays that need a different shell.

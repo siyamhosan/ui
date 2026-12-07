@@ -1,0 +1,43 @@
+---
+base: radix
+title: Button
+description: A button with solid, soft and plain variants, several sizes and a soft-disabled mode that stays focusable.
+---
+
+<ComponentTabs name="button-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/button
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
+
+```tsx
+<Button variant="success">Approve</Button>
+```
+
+## Variants
+
+- Solid: `default`, `success`, `warning`, `info`, `neutral` and `danger`. `destructive` is an alias of `danger`.
+- Soft: `soft`, `success-soft`, `warning-soft`, `info-soft` and `danger-soft`.
+- Plain: `outline`, `secondary`, `ghost` and `link`.
+
+## Sizes
+
+`size` is `xs`, `sm`, `default` or `lg`. `icon`, `icon-xs`, `icon-sm` and `icon-lg` make a square button for a single icon. `inline` drops the height and padding and takes the surrounding font, for a `link` button inside text.
+
+## Soft disabled
+
+`softDisabled` blocks clicks but keeps the button focusable and hoverable, so a tooltip can say why it's unavailable. `onSoftDisabledClick` runs when someone clicks it anyway, for example to move focus to the field that blocks it.
+
+```tsx
+<Button softDisabled onSoftDisabledClick={() => nameField.current?.focus()}>
+  Save
+</Button>
+```

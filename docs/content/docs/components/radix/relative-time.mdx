@@ -1,0 +1,35 @@
+---
+base: radix
+title: Relative Time
+description: A time shown as "3h ago", with the exact local and UTC time in a tooltip.
+---
+
+<ComponentTabs name="relative-time-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/relative-time
+```
+
+## Usage
+
+```tsx
+import { RelativeTime } from "@/components/relative-time";
+```
+
+```tsx
+<RelativeTime value={event.updatedAt} />
+```
+
+## Formats
+
+By default the text reads "just now", "5m ago", "3h ago", "2d ago" or "1w ago". `compact` shortens it to "5m", "3h", "2d" or "1w". `icon` adds a clock.
+
+## Tooltip
+
+Hovering or focusing the time shows the relative text, the exact time in the viewer's zone and, when it differs, the exact time in UTC. The element is focusable so keyboard users can reach it. Set `focusable={false}` inside rows that are already focusable.
+
+## Future and invalid times
+
+Only past times are shown as "ago". A future time falls back to `LocalTime` in its recent format, so it reads as a date and time. An invalid time reads "Unknown". Pass `now` to fix the reference time, for example in tests.

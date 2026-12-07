@@ -1,0 +1,49 @@
+---
+base: radix
+title: Switch Grid Field
+description: A labelled grid of switches over a set of values, with All and None buttons and an "N of M on" count.
+---
+
+<ComponentTabs name="switch-grid-field-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/switch-grid-field
+```
+
+## Usage
+
+```tsx
+import { SwitchGridField } from "@/components/switch-grid-field";
+```
+
+```tsx
+<SwitchGridField
+  label="Notification channels"
+  items={[
+    { value: "email", label: "Email" },
+    { value: "sms", label: "SMS", description: "Day-of reminders" },
+  ]}
+  value={channels}
+  onChange={setChannels}
+/>
+```
+
+`value` is the list of item values that are on. It is a `fieldset`, so the label names the group for screen readers.
+
+## All and None
+
+All and None set every item at once and skip disabled items. A live count such as "2 of 5 on" updates beside them.
+
+## Empty means all
+
+Some settings store an empty list as "no restriction". Set `emptyMeansAll` and an empty `value` shows every item on. The None button is hidden, since turning everything off would mean the same as everything on.
+
+## Layout
+
+`columns` is the most columns at `md` and up, 1 to 3. The grid is always one column on narrow screens. A single item can be disabled with `disabled: true`, and `disabled` on the field disables the whole grid.
+
+## Errors
+
+`error` shows a message under the grid.

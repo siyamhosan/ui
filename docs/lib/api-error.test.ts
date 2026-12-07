@@ -17,7 +17,7 @@ describe("JSON error routes", () => {
     "returns a JSON 404 for %s on a missing registry item",
     async (_, handler) => {
       const response = handler(
-        new Request("https://ui.bzr.lt/r/styles/base-nova/missing.json"),
+        new Request("https://ui.bzr.lt/r/styles/radix-nova/missing.json"),
       );
 
       expect(response.status).toBe(404);
@@ -27,7 +27,7 @@ describe("JSON error routes", () => {
       expect(await response.json()).toEqual({
         error: "not_found",
         message: expect.stringMatching(
-          /^No registry item at \/r\/styles\/base-nova\/missing\.json\. .*\/r\/index\.json/,
+          /^No registry item at \/r\/styles\/radix-nova\/missing\.json\. .*\/r\/index\.json/,
         ),
       });
     },

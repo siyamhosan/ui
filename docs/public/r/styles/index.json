@@ -1,45 +1,5 @@
 [
   {
-    "name": "base-vega",
-    "label": "Base UI Vega",
-    "base": "base"
-  },
-  {
-    "name": "base-nova",
-    "label": "Base UI Nova",
-    "base": "base"
-  },
-  {
-    "name": "base-maia",
-    "label": "Base UI Maia",
-    "base": "base"
-  },
-  {
-    "name": "base-lyra",
-    "label": "Base UI Lyra",
-    "base": "base"
-  },
-  {
-    "name": "base-mira",
-    "label": "Base UI Mira",
-    "base": "base"
-  },
-  {
-    "name": "base-luma",
-    "label": "Base UI Luma",
-    "base": "base"
-  },
-  {
-    "name": "base-sera",
-    "label": "Base UI Sera",
-    "base": "base"
-  },
-  {
-    "name": "base-rhea",
-    "label": "Base UI Rhea",
-    "base": "base"
-  },
-  {
     "name": "radix-vega",
     "label": "Radix UI Vega",
     "base": "radix"

@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: "/docs/:section(components|utilities)/base/:name",
+        destination: `/docs/:section/${DEFAULT_BASE}/:name`,
+        permanent: true,
+      },
+      {
         source: "/docs/components/:name((?!radix|base)[^/]+)",
         destination: `/docs/components/${DEFAULT_BASE}/:name`,
         permanent: false,

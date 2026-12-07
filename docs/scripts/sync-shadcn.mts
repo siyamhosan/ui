@@ -7,7 +7,7 @@ import { getNewYorkClasses } from "./shadcn-roles.mts";
 
 const SHADCN_REF = "c2477f311c19982ef6e246085438e6cfec3e35ea";
 const SHADCN_RAW = `https://raw.githubusercontent.com/shadcn-ui/ui/${SHADCN_REF}/apps/v4/registry`;
-const BASES = ["base", "radix"] as const;
+const BASES = ["radix"] as const;
 
 const BASES_PATH = path.join(process.cwd(), "registry", "bases");
 const SHADCN_STYLES_PATH = path.join(
@@ -20,49 +20,6 @@ const SHADCN_STYLES_PATH = path.join(
 type Patch = [search: string, replace: string];
 
 const PATCHES: Record<string, Patch[]> = {
-  "base/ui/dropdown-menu.tsx": [
-    [
-      `  sideOffset = 4,
-  className,
-  ...props
-}: MenuPrimitive.Popup.Props &
-  Pick<
-    MenuPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
-  return (
-    <MenuPrimitive.Portal>`,
-      `  sideOffset = 4,
-  className,
-  container,
-  ...props
-}: MenuPrimitive.Popup.Props &
-  Pick<
-    MenuPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  > & {
-    container?: MenuPrimitive.Portal.Props["container"]
-  }) {
-  return (
-    <MenuPrimitive.Portal container={container}>`,
-    ],
-    [
-      `    <MenuPrimitive.GroupLabel
-      data-slot="dropdown-menu-label"
-      data-inset={inset}
-      className={cn("cn-dropdown-menu-label", className)}
-      {...props}
-    />`,
-      `    <MenuPrimitive.Group data-slot="dropdown-menu-label-group">
-      <MenuPrimitive.GroupLabel
-        data-slot="dropdown-menu-label"
-        data-inset={inset}
-        className={cn("cn-dropdown-menu-label", className)}
-        {...props}
-      />
-    </MenuPrimitive.Group>`,
-    ],
-  ],
   "radix/ui/dropdown-menu.tsx": [
     [
       `  sideOffset = 4,
@@ -78,33 +35,6 @@ const PATCHES: Record<string, Patch[]> = {
 }) {
   return (
     <DropdownMenuPrimitive.Portal container={container}>`,
-    ],
-  ],
-  "base/ui/tooltip.tsx": [
-    [
-      `  alignOffset = 0,
-  children,
-  ...props
-}: TooltipPrimitive.Popup.Props &
-  Pick<
-    TooltipPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
-  return (
-    <TooltipPrimitive.Portal>`,
-      `  alignOffset = 0,
-  container,
-  children,
-  ...props
-}: TooltipPrimitive.Popup.Props &
-  Pick<
-    TooltipPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  > & {
-    container?: TooltipPrimitive.Portal.Props["container"]
-  }) {
-  return (
-    <TooltipPrimitive.Portal container={container}>`,
     ],
   ],
   "radix/ui/tooltip.tsx": [
@@ -124,19 +54,6 @@ const PATCHES: Record<string, Patch[]> = {
 }) {
   return (
     <TooltipPrimitive.Portal container={container}>`,
-    ],
-  ],
-  "base/ui/calendar.tsx": [
-    [
-      `    <Button
-      variant="ghost"
-      size="icon"
-      data-day=`,
-      `    <Button
-      ref={ref}
-      variant="ghost"
-      size="icon"
-      data-day=`,
     ],
   ],
 };

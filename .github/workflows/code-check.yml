@@ -39,10 +39,6 @@ jobs:
 
       - run: pnpm lint
 
-      - name: Report drift between bases
-        run: pnpm --filter=docs --silent registry:drift --markdown >> "$GITHUB_STEP_SUMMARY"
-        continue-on-error: true
-
   test:
     runs-on: ubuntu-latest
     name: Test

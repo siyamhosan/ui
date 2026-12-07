@@ -64,7 +64,7 @@ for (const base of BASES) {
 async function detectServer(): Promise<ServerInfo> {
   // Use the first hook or component to test server availability.
   const testItem = HOOKS[0] ?? COMPONENTS[0];
-  const testStyleName = `${testItem?.base ?? BASES[0]?.name ?? "base"}-${DEFAULT_STYLE}`;
+  const testStyleName = `${testItem?.base ?? BASES[0]?.name ?? "radix"}-${DEFAULT_STYLE}`;
   const testItemName = testItem?.name ?? "utils";
 
   // Check local servers first.

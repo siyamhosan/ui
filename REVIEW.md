@@ -1,6 +1,6 @@
 # Review
 
-UI ships copy-paste registry components, today all in the Radix UI base, styled by one theme. Failure means a component that behaves differently per base, docs that describe an API the code doesn't have, or a registry change that breaks people who copy it.
+UI ships copy-paste registry components built on Radix UI, styled by one theme. Failure means docs that describe an API the code doesn't have, or a registry change that breaks people who copy it.
 
 ## Checks
 
@@ -10,7 +10,6 @@ UI ships copy-paste registry components, today all in the Radix UI base, styled 
 
 ## What to look for
 
-- **Bases drift.** Components exist under `docs/registry/bases/radix` and `docs/registry/bases/base`. A fix in one base and not the other is a bug unless the difference is the underlying primitive's API.
 - **Docs match the code.** Props tables, examples, and the API section in `docs/content/docs` match the component as changed. A new prop without docs, or docs for a removed prop, is a finding.
 - **Accessibility.** Roles, `aria-*` state, focus management, and keyboard support match the WAI-ARIA pattern for the component. Check RTL for anything directional.
 - **Fixes.** A bug fix names the cause and fixes it, not the symptom.

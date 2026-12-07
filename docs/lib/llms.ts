@@ -150,10 +150,10 @@ function getPagesIn(section: string, base: string) {
 
 export async function getLLMsIndex() {
   const components = await Promise.all(
-    getPagesIn("components", "base").map(getItem),
+    getPagesIn("components", "radix").map(getItem),
   );
   const utilities = await Promise.all(
-    getPagesIn("utilities", "base").map(getItem),
+    getPagesIn("utilities", "radix").map(getItem),
   );
   const guides = ["introduction", "components", "utilities"]
     .map((slug) => source.getPage([slug]))
@@ -173,7 +173,7 @@ ${SITE_NAME} is a shadcn/ui registry of React components that shadcn/ui doesn't 
 
 - Use ${SITE_NAME} in a React project that already uses shadcn/ui and Tailwind CSS and needs one of the components below.
 - Prefer shadcn/ui's own component when shadcn/ui has one, such as Kbd.
-- Every component exists for Base UI (the default, under \`/docs/components/base\`) and Radix UI (under \`/docs/components/radix\`) with the same names and props. Pick the one matching the project's primitives.
+- Components are built on Radix UI primitives and documented under \`/docs/components/radix\`.
 
 ## Install with the shadcn CLI
 

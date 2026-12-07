@@ -8,12 +8,10 @@ import {
 } from "fumadocs-ui/page";
 import { notFound } from "next/navigation";
 
-import { BaseSwitcher } from "@/components/base-switcher";
 import { DocActions } from "@/components/doc-actions";
 import { DynamicLink } from "@/components/dynamic-link";
 import { JsonLd } from "@/components/json-ld";
 import { Mdx } from "@/components/mdx-components";
-import { getHasBothBases } from "@/lib/base";
 import { getDocJsonLd } from "@/lib/json-ld";
 import { getPageImage, source } from "@/lib/source";
 
@@ -25,9 +23,6 @@ export default async function DocPage(props: PageProps<"/docs/[[...slug]]">) {
 
   const docLink = page.data.links?.doc;
   const apiLink = page.data.links?.api;
-  const base = page.data.base;
-
-  const showBaseSwitcher = getHasBothBases({ url: page.url, base });
 
   return (
     <DocsPage
@@ -50,9 +45,6 @@ export default async function DocPage(props: PageProps<"/docs/[[...slug]]">) {
           {page.data.description}
         </DocsDescription>
       </div>
-      {showBaseSwitcher && base ? (
-        <BaseSwitcher base={base} pathname={page.url} />
-      ) : null}
       <DocsBody className="pt-1.5">
         <Mdx page={page} />
       </DocsBody>

@@ -6,12 +6,10 @@ Thank you for your interest in contributing to UI! This guide will help you get 
 
 - `/docs/*` - Documentation website and component registry
   - `/app/*` - Next.js App Router pages
-  - `/content/docs/*` - MDX documentation files, organized by base (radix/base)
+  - `/content/docs/*` - MDX documentation files
   - `/components/*` - React components used in documentation
-  - `/registry/bases/*` - Multi-base component registry
-    - `/radix/*` - Radix UI based components
-    - `/base/*` - Base UI based components
-  - `/types/*` - TypeScript type definitions organized by base
+  - `/registry/bases/radix/*` - The component registry, built on Radix UI
+  - `/types/*` - TypeScript type definitions
   - `/styles/*` - Global styles and Tailwind CSS configurations
 
 ## Development Setup
@@ -93,33 +91,21 @@ Requires Node.js 22.13+ (24 recommended) and [pnpm](https://pnpm.io).
 
 ### Component Registry
 
-UI supports multiple UI base libraries (Radix UI and Base UI). When adding new components:
+UI is built on Radix UI primitives. When adding new components:
 
-1. Choose the appropriate base library:
-   - **Radix UI**: Use for components built with `@radix-ui/react-*` primitives
-   - **Base UI**: Use for components built with `@base-ui/react` primitives
+1. Create component files in the Radix base directory:
+   - UI components: `/docs/registry/bases/radix/ui/`
+   - Examples: `/docs/registry/bases/radix/examples/`
+   - Hooks: `/docs/registry/bases/radix/hooks/`
+   - Utilities: `/docs/registry/bases/radix/lib/`
 
-2. Create component files in the appropriate base directory:
-   - UI components: `/docs/registry/bases/[base]/ui/`
-   - Examples: `/docs/registry/bases/[base]/examples/`
-   - Hooks: `/docs/registry/bases/[base]/hooks/`
-   - Utilities: `/docs/registry/bases/[base]/lib/`
+2. Update the respective `_registry.ts` files in each directory
 
-3. Update the respective `_registry.ts` files in each directory
+3. Use the `asChild` prop pattern with the Slot primitive, and `CompositionProps` and `EmptyProps` for type definitions
 
-4. For Radix UI components:
-   - Use `asChild` prop pattern with Slot primitive
-   - Use `CompositionProps` and `EmptyProps` for type definitions
-   - Import utilities from `@/registry/bases/radix/`
+4. Include proper documentation and types in `/docs/types/radix/`
 
-5. For Base UI components:
-   - Use `render` prop pattern with `useRender` hook
-   - Use `useRender.ComponentProps` and `EmptyProps` for type definitions
-   - Import utilities from `@/registry/bases/base/`
-
-6. Include proper documentation and types in `/docs/types/[base]/`
-
-7. Test the component in isolation
+5. Test the component in isolation
 
 The full recipe for adding a component is in [`docs/AGENTS.md`](docs/AGENTS.md).
 

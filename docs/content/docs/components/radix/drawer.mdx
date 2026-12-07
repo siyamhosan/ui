@@ -1,0 +1,50 @@
+---
+base: radix
+title: Drawer
+description: A panel that slides up from the bottom of the screen and can be swiped away, for short tasks on phones.
+new: true
+---
+
+<ComponentTabs name="drawer-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/drawer
+```
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+```
+
+```tsx
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Title</DrawerTitle>
+      <DrawerDescription>Description</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose>Close</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## Direction
+
+`direction` on `Drawer` is `bottom` (the default), `top`, `left` or `right`. The grab handle shows only for `bottom`. Built on [Vaul](https://github.com/emilkowalski/vaul).
+
+For a menu or picker that should be a popover on desktop and a drawer on phones, use [Responsive Popover](/docs/components/radix/responsive-popover).

@@ -1,0 +1,81 @@
+---
+base: radix
+title: Editor Layout
+description: A full-page frame for creating or editing one record, with a sticky action bar, section jump links, an aside and page states.
+new: true
+---
+
+<ComponentTabs name="editor-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/editor-layout
+```
+
+## Usage
+
+```tsx
+import { EditorLayout } from "@/components/editor-layout";
+```
+
+```tsx
+<EditorLayout
+  title="Project settings"
+  back={{ href: "/projects", label: "Projects" }}
+  dirty={dirty}
+  saving={saving}
+  onSave={save}
+  onDiscard={reset}
+  issues={issues}
+  issuesFocusKey={attempt}
+  sections={[
+    { id: "details", label: "Details" },
+    { id: "members", label: "Members" },
+  ]}
+>
+  <EditorLayout.Section id="details" title="Details">
+    …
+  </EditorLayout.Section>
+  <EditorLayout.Section id="members" title="Members">
+    …
+  </EditorLayout.Section>
+  <EditorLayout.Aside label="Summary">…</EditorLayout.Aside>
+</EditorLayout>
+```
+
+The layout owns the header, the save bar, the error summary, the jump links, the leave guard and the page states. Pages pass the sections.
+
+## Parts
+
+`EditorLayout.Section` is a `SectionCard` that takes its error count and read-only state from the layout. `EditorLayout.Aside` is a sticky column on desktop. `EditorLayout.Banner` sits inside the bar region, so it never pushes the bar down. `EditorLayout.Footer` is a full-width block after the sections.
+
+Parts must be direct children of `EditorLayout`. A wrapper component around a part is not found.
+
+## Save bar
+
+On desktop, Discard and Save sit in the sticky header, with the unsaved count beside the title. Below `lg`, the bar moves to the bottom and shows only while there are changes. With an `AppShell` it uses the shell's bottom bar. Without one it sticks to the bottom of the scroll container.
+
+`blockers` disable Save and link to the field that needs attention. On desktop, Ctrl or Cmd plus S saves while dirty.
+
+## Errors
+
+Pass `issues` after a failed save. The error summary takes focus, and a change of `issuesFocusKey` pulls focus back on a repeat attempt. An issue belongs to a section when its `fieldId` is in the section's `fieldIds` or starts with the section id and a separator (`-`, `.`, `:` or `_`), so `details-name` belongs to `details`. Sections with issues show an error dot in the jump links and open if collapsed.
+
+## Aside
+
+`asidePlacement` sets the phone order: `after` (default), `before` as a collapsible summary, or `hidden`. On desktop the aside is always the end column. DOM order matches the visual order, so tab order follows reading order.
+
+## States
+
+`state` swaps the body and keeps the header and back link.
+
+- `loading` shows a skeleton with the same bar, jump links and aside, and hides Save.
+- `error` shows a retry panel and hides Save and Discard, so defaults can't be saved over real data.
+- `not-found`, `forbidden` and `feature-off` show a panel with a way forward.
+
+`readOnly` shows a banner, hides Save and disables the controls in each section.
+
+## Leaving the page
+
+While there are unsaved changes, reloads, tab close and link clicks ask first, and the dialog names the count. Set `saved` once a save succeeds so the redirect that follows passes.

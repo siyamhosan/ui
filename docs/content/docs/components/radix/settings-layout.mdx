@@ -1,0 +1,107 @@
+---
+base: radix
+title: Settings Layout
+description: One frame for configure pages, with a header, section navigation, a form column, an optional preview aside, page states and a save bar.
+new: true
+---
+
+<ComponentTabs name="settings-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/settings-layout
+```
+
+## Usage
+
+```tsx
+import { SettingsLayout } from "@/components/settings-layout";
+```
+
+```tsx
+<SettingsLayout
+  header={{ title: "Project settings", description: "Name and visibility." }}
+  tabs={{ items: tabs, activeKey: "general" }}
+  sections={[
+    { id: "details", label: "Details" },
+    { id: "visibility", label: "Visibility" },
+  ]}
+  save={{ dirty, dirtyCount, saving, onSave, onDiscard }}
+>
+  <SectionCard id="details" title="Details">
+    ...
+  </SectionCard>
+  <SectionCard id="visibility" title="Visibility">
+    ...
+  </SectionCard>
+</SettingsLayout>
+```
+
+Children are the form column. Use a `SectionCard` per group, and give each the same `id` as its entry in `sections`.
+
+## Navigation
+
+`tabs` are links between settings pages. `sections` is the index for the sections on this page. `nav` picks what shows: `"tabs"`, `"index"`, `"both"` or `"none"`. By default the index shows when there are more than three sections, and tabs show when you pass them. Asking for something you did not supply drops it.
+
+Below `xl` the index becomes a jump menu that stays under the header. With only tabs, the tab strip sticks instead.
+
+## Width and columns
+
+`width` is `narrow`, `form` (default) or `default`, taken from the layout tokens, so the form never grows past it. From `xl` the grid is index, form, aside. Without an index or aside it is one column.
+
+## Preview aside
+
+`aside` is sticky from `xl` up and scrolls inside itself only when it is taller than the screen. On a phone it opens from a chip above the save bar, so it stays reachable while editing. Set `asideCollapsibleOnPhone={false}` to place it after the form instead.
+
+<ComponentTabs name="settings-layout-preview-demo" />
+
+## Save bar
+
+Pass `save` to show a bar when `dirty` or `saving`. It goes through `AppShell.BottomBar` on the save layer, so it stacks with selection toolbars and sits over the content column. Outside an `AppShell` it sticks to the bottom of the layout instead. Ctrl or Cmd plus S saves.
+
+`blockers` name the fields that stop a save and link to them. `disabledReason` replaces them with one sentence. While `guard` is on (the default), reload, tab close and link clicks ask before leaving, and a save in progress is never skipped silently.
+
+Leave `save` out for pages whose controls apply at once. Put destructive actions in a danger `SectionCard`, outside the form.
+
+## States
+
+`state` swaps the form column and keeps the header and tabs, so people can move away.
+
+- `loading` shows a skeleton that matches the index, form and aside.
+- `error` shows a message with Retry, and moves focus to its heading.
+- `forbidden` shows an access panel with an optional request button.
+- `feature-off` shows your title, description and an action.
+- `not-found` shows a link back.
+
+`readOnly` keeps the form visible, locks its fields, shows a banner and a View only badge, and hides the save bar. Pass `{ reason }` to change the banner text.
+
+<ComponentTabs name="settings-layout-states-demo" />
+
+## Searching a long form
+
+`indexSearch` adds a filter input above the index. Pass a function as children to hide the sections that do not match.
+
+```tsx
+<SettingsLayout nav="index" indexSearch sections={sections} header={header}>
+  {({ isHidden }) =>
+    rules.map((r) => (
+      <SectionCard key={r.id} id={r.id} className={isHidden(r.id) ? "hidden" : undefined} />
+    ))
+  }
+</SettingsLayout>
+```
+
+When nothing matches, the column shows a "No settings match" state with a Clear button. `matchSection` overrides how a section matches; by default it compares the label without case or accents.
+
+<ComponentTabs name="settings-layout-search-demo" />
+
+## Section errors
+
+`mergeSectionStatus(sections, errorsByField)` from `settings-layout-logic` marks index entries that contain errors. Map each field id to its section id.
+
+## Accessibility
+
+The first link is a skip link to the form. The index is a `nav` named "On this page", the aside is a landmark named by `asideLabel`, and there is one `h1`. Index links move focus to the section heading. The save bar announces the change count and shows errors with `role="alert"`.
+
+`useSettingsLayout()` returns `readOnly`, `query` and `isHidden` to components inside the layout.

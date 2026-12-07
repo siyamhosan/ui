@@ -1,0 +1,62 @@
+---
+base: radix
+title: Wizard Layout
+description: A multi-step page with a step rail, one step on screen, a sticky Back and Continue footer and an optional summary.
+new: true
+---
+
+<ComponentTabs name="wizard-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/wizard-layout
+```
+
+## Usage
+
+```tsx
+import { WizardLayout } from "@/components/wizard-layout";
+```
+
+```tsx
+<WizardLayout
+  steps={steps}
+  current={step}
+  onStepChange={(id) => setStep(id)}
+  onFinish={submit}
+  header={{ title: "Create invoice" }}
+  nextLabel={(next) => `Continue to ${next.label}`}
+>
+  {step === "customer" ? <CustomerStep /> : null}
+  <WizardLayout.Aside fromStep="review" title="Summary" collapsible>
+    <Totals />
+  </WizardLayout.Aside>
+</WizardLayout>
+```
+
+Use it for three or more ordered steps where later answers depend on earlier ones. For a single form use a form page, and for a modal flow use the wizard dialog.
+
+## Steps
+
+The route owns `current`. Put it in the URL so the browser Back button goes to the previous step. Each step has an `id`, a `label`, an optional `summary` shown in the rail and an optional `validate` that returns a problem message or null. A thrown error counts as a problem.
+
+Continue runs `validate`. A problem shows an error summary above the step and moves focus to it. Otherwise `onStepChange` gets the next id with reason `next`. On the last step Continue calls `onFinish`. If it throws, the step stays and an error with Retry shows.
+
+Steps past the furthest one reached are locked in the rail. If `current` is unknown or locked, the layout shows a "Start again" panel instead of redirecting silently.
+
+## Slots
+
+`WizardLayout.Aside` shows a summary from the step named by `fromStep`. On wide screens it is sticky beside the step, and on phones it sits under the step and can collapse. `WizardLayout.Notice` is a banner above the step. `WizardLayout.Footer` takes an `extra` node on the left, such as "Save and exit". `WizardLayout.Success` is shown when `state` is `success`.
+
+## Page states
+
+`state` replaces the step with `loading`, `error` (with `onRetry`), `forbidden`, `feature-off`, `not-found`, `empty` or `success`. The header stays in every state. Success moves focus to its heading and marks every step done.
+
+## Footer
+
+Inside an `AppShell` the footer goes through the shell bottom bar and stacks with save and selection bars. Outside one it sticks to the bottom of the layout. `bottomBar="inline"` forces the sticky fallback. Enter in a text field submits Continue, and the button is busy and blocked while a step checks or finishes.
+
+## Focus and titles
+
+On a step change focus moves to the step heading, the document title becomes "Step 2 of 3: Items - Create invoice" and a live region announces the step. `dirty` turns on a leave guard for reload and in-app navigation.

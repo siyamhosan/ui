@@ -1,0 +1,121 @@
+---
+base: radix
+title: App Shell
+description: The app frame with a skip link, sidebar, sticky header, optional subnav, one main landmark and a stack for bottom bars.
+new: true
+---
+
+<ComponentTabs name="app-shell-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/app-shell
+```
+
+## Usage
+
+```tsx
+import { AppShell } from "@/components/app-shell";
+```
+
+```tsx
+<AppShell appName="Acme" defaultCollapsed={collapsedFromCookie}>
+  <AppShell.Sidebar groups={groups} activeId="projects" />
+  <AppShell.Header start={<AppShell.NavTrigger />} end={<UserMenu />} />
+  <AppShell.Subnav>{tabs}</AppShell.Subnav>
+  <AppShell.Main routeKey={pathname} title="Projects">
+    {page}
+  </AppShell.Main>
+</AppShell>
+```
+
+The page scrolls, not an inner box, so browser chrome, anchors and scroll restoration keep working. Below `md` the sidebar becomes a sheet that `AppShell.NavTrigger` opens.
+
+## Parts
+
+- `AppShell.Sidebar` takes the props of `AppSidebar`. The shell controls `collapsed` and the sheet.
+- `AppShell.Header` takes `start`, `search`, `end` and `aria-label`. On a phone `search` moves to a second row.
+- `AppShell.NavTrigger` opens the sidebar sheet. It hides from `md` up.
+- `AppShell.Subnav` sticks under the header. It renders nothing when you leave it out.
+- `AppShell.Main` holds one `h1`. `width` is a `ContentWidth` and defaults to `wide`. Its bottom padding already clears any bottom bar, so pages need no `pb-24`.
+- `AppShell.State` and `Main status` show a page-level state. See below.
+
+## Layout variables
+
+The shell measures its parts and writes CSS variables on its root, so other layouts need no magic numbers.
+
+| Variable                | Meaning                                         |
+| ----------------------- | ----------------------------------------------- |
+| `--app-header-height`   | Header height, including the phone search row.  |
+| `--app-subnav-height`   | Subnav height, or `0px`.                        |
+| `--app-bottom-bar-height` | Total height of the bottom bar stack.         |
+| `--app-sidebar-width`   | `220px` or `3.5rem` from `md` up, else `0px`.   |
+
+The file re-exports `LAYOUT_VARS`, `stickyTop()`, `fillHeight()`, `BOTTOM_CLEARANCE` and `CONTENT_WIDTH` from the layout tokens. Use `style={{ top: stickyTop() }}` for a sticky region and `fillHeight()` for a full-height workspace. Z-order is sidebar 30, subnav 40, bottom stack 45, header 50. Pages should stay at 20 or below.
+
+## Bottom bars
+
+`AppShell.BottomBar` puts a save bar, a selection toolbar or a phone action bar in one shared stack, so they stack instead of colliding.
+
+<ComponentTabs name="app-shell-bottom-bar-demo" />
+
+```tsx
+{dirty ? (
+  <AppShell.BottomBar id="save" layer="save">
+    <UnsavedBar sticky={false} dirty ... />
+  </AppShell.BottomBar>
+) : null}
+{selected.length > 0 ? (
+  <AppShell.BottomBar id="selection" layer="selection">
+    <SelectionToolbar placement="inline" ... />
+  </AppShell.BottomBar>
+) : null}
+```
+
+- `id` is stable. A second bar with the same id replaces the first.
+- `layer` is `action`, `save` or `selection`. From the bottom edge up the order is `action`, `save`, `selection`. In one layer the newest bar sits on top.
+- Render the bar only while it shows. An empty bar leaves no row.
+- The content stays owned by your page, so state and handlers do not move. It is portalled into the stack.
+- The stack is centred on the content column, not the viewport, and keeps clear of the phone safe area.
+- Pass `placement="inline"` to `SelectionToolbar` and `sticky={false}` to `UnsavedBar`, so they do not position themselves.
+- Chat or support bubbles should offset their `bottom` by `--app-bottom-bar-height`.
+
+`useBottomBar()` returns `register(entry)` for custom cases, and `useAppShell()` returns `hasShell`, `collapsed`, `mobileNavOpen` and `setMobileNavOpen`.
+
+## Without a shell
+
+Outside an `AppShell`, `BottomBar` renders its children in the flow as `sticky bottom-0` and sets `--app-bottom-bar-height` on the nearest positioned ancestor. Layouts built on it work standalone.
+
+<ComponentTabs name="app-shell-fallback-demo" />
+
+## Page-level states
+
+`AppShell.State` is one centred panel for every route-level state: `loading`, `error`, `forbidden`, `not-found`, `feature-off` and `empty`. Use it from `loading.tsx`, `error.tsx` and `not-found.tsx`, or pass the same props as `status` to `Main`.
+
+<ComponentTabs name="app-shell-states-demo" />
+
+`title` and `description` replace the default text. `onRetry` adds Retry to the error state, and `action` adds your own buttons. `header` keeps a page header above the panel so the title survives. Only the error state is a `role="alert"`. Focus moves to the panel heading when it appears.
+
+## Navigation and focus
+
+The first tab stop is a skip link to `#main-content`. When `routeKey` changes to a different path, the page scrolls to the top, focus moves to the first `h1`, the mobile sheet closes and a live region announces `title` with `appName`. A change of query or hash does nothing. There is no remount or fade.
+
+## Collapsed state without a flash
+
+Read the cookie on the server and pass `defaultCollapsed`. Write it in `onCollapsedChange`. `[` toggles the sidebar.
+
+```tsx
+const collapsed = parseCollapsedCookie(cookieHeader, "sidebar") ?? false;
+
+<AppShell
+  defaultCollapsed={collapsed}
+  onCollapsedChange={(value) => {
+    document.cookie = serializeCollapsedCookie("sidebar", value);
+  }}
+>
+```
+
+## Previews
+
+Set `contained` to fill a fixed-height parent. The shell scrolls itself and keeps the bars inside it. The demos use it.

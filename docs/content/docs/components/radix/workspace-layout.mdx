@@ -1,0 +1,66 @@
+---
+base: radix
+title: Workspace Layout
+description: A master-detail frame with a scrolling list, a detail pane with a pinned footer and an optional details aside.
+new: true
+---
+
+<ComponentTabs name="workspace-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/workspace-layout
+```
+
+## Usage
+
+```tsx
+import { WorkspaceLayout } from "@/components/workspace-layout";
+```
+
+```tsx
+<WorkspaceLayout label="tasks" selectedId={id} onSelect={setId}>
+  <WorkspaceLayout.List ids={ids} header={<FilterBar>...</FilterBar>}>
+    <RowList>...</RowList>
+  </WorkspaceLayout.List>
+  <WorkspaceLayout.Detail header={<h2>Title</h2>} footer={<Composer />}>
+    ...
+  </WorkspaceLayout.Detail>
+  <WorkspaceLayout.Aside title="Details">...</WorkspaceLayout.Aside>
+</WorkspaceLayout>
+```
+
+Use it when people move through many records of one kind and stay in context, such as an inbox or a task list. For one record without a list, or a plain filterable table, use a different layout.
+
+Selection is controlled. `selectedId` and `onSelect` belong to the page, so map them to the URL and the browser Back button works. Give each `ListRow` a `data-row-id` equal to its id so focus and scroll can find the row.
+
+## Scrolling
+
+The page never scrolls. The frame fills the viewport under the app shell, and the list body, detail body and aside scroll on their own. Headers and the footer are pinned. Pass `height` to use a fixed CSS height instead, for example inside a card or a preview.
+
+## Narrow frames
+
+Below 40rem the frame shows one pane at a time. Choosing a row opens the detail with a Back button first in its header, and Back returns to the list with its scroll position and the row focus kept. The list is hidden, not unmounted, so search and filters survive.
+
+## Aside
+
+At 80rem and wider the aside sits inline as a third scrolling column. Below that, a Details button in the detail header opens the same content above the body. Set `aside="off"` to hide it. It shows only while an item is selected.
+
+## States
+
+`state` replaces the whole frame: `loading` shows a skeleton with the same geometry, `error` offers Retry, `empty` is a first-use message, and `forbidden`, `feature-off` and `not-found` show an outcome message. `Detail` takes its own `state` for one item, so a missing ticket does not hide the list. Filtered-empty and list errors belong in a `ViewState` inside `List`.
+
+<ComponentTabs name="workspace-layout-states-demo" />
+
+## Keyboard
+
+`j` and `k` select the next and previous row, and Enter on a row moves focus to the detail title. In the detail, `[` and `]` step through items and Esc goes back on a narrow frame. Two skip links, "Skip to tasks list" and "Skip to details", appear on focus. A live region announces "Task 2 of 12 selected."
+
+## Bottom bars
+
+On a narrow frame inside an `AppShell`, the `List` `toolbar` goes to `AppShell.BottomBar` on the selection layer. Without a shell, or with `bottomBar="inline"`, it sits at the bottom of the list pane with the phone safe area. The detail footer always stays inside the pane. Set `keyboardAware` to lift the footer above an on-screen keyboard that does not resize the page.
+
+## Resizing
+
+`resizable` adds a splitter between the list and the detail. Drag it, use the arrow keys (16px, 64px with Shift), Home and End, or double-click to reset. `storageKey` keeps the width.

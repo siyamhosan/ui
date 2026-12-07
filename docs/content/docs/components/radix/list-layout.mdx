@@ -1,0 +1,62 @@
+---
+base: radix
+title: List Layout
+description: One page frame for finding, scanning and acting on many records of one kind, with every page state handled.
+new: true
+---
+
+<ComponentTabs name="list-layout-demo" />
+
+## Installation
+
+```package-install
+npx shadcn@latest add @ui/list-layout
+```
+
+## Usage
+
+```tsx
+import { ListLayout } from "@/components/list-layout";
+```
+
+```tsx
+<ListLayout label="invoices" count={rows.length} loading={isPending} error={error} onRetry={refetch}>
+  <ListLayout.Header title="Invoices" primary={create} />
+  <ListLayout.Views items={views} activeKey={view} />
+  <ListLayout.Toolbar>{search}</ListLayout.Toolbar>
+  <ListLayout.Summary summaryCount={3}>{tiles}</ListLayout.Summary>
+  <ListLayout.Results>{table}</ListLayout.Results>
+  <ListLayout.Footer>{pager}</ListLayout.Footer>
+  <ListLayout.Selection count={selected.size} actions={actions} onClear={clear} />
+</ListLayout>
+```
+
+All parts are optional. They always render in the order Header, Views, Toolbar, Summary, Results, Footer, whatever order you write them in. Any other child is kept after Results. The layout owns no data.
+
+Use it for a page whose job is to find and act on many records. For one record use a detail layout, and for a table inside another page use `ResponsiveTable` directly.
+
+## States
+
+The layout picks one state from the props, or you force one with `state`. Order: forbidden, feature-off, not-found, then rows on screen, loading, error, no results and empty.
+
+- Loading shows skeletons that match the parts: the title, three view pills, a search box, `summaryCount` tiles and the `skeleton` variant for the results (`table`, `cards` or `list`).
+- Error shows a retry button. When rows are already on screen they stay and a banner appears above them.
+- Empty is the first-use state. Views, Toolbar and Summary are hidden. Set the copy and the create button in `states.empty`. `states` also takes copy for the forbidden, feature-off and not-found panels, and a title for the error state.
+- No results shows a Clear filters button with `activeFilterCount`. After clearing, focus moves to the search field.
+- Forbidden and feature-off use `AccessGate` as a panel below the header, so the title stays. Pass `access` with `allowed: false`, or `featureOff` with copy. `notFound` shows a panel for a missing parent.
+
+## Toolbar and search
+
+The toolbar is a `role="search"` region and sticks under the shell header. A hairline appears only while it is stuck. Set `stickyToolbar={false}` for short lists. It sets `--list-toolbar-height` on the layout root, and `stickyOffset(extra, "var(--list-toolbar-height)")` from `list-layout-logic` gives a `top` for a table header that stacks under it.
+
+Press `/` outside a field to focus the first search field in the toolbar: an `input[type="search"]`, an `input` with `role="searchbox"`, or any element with `data-list-search`.
+
+## Selection bar
+
+`ListLayout.Selection` takes `SelectionToolbar` props and shows while `count` is above zero. Inside an `AppShell` it joins the bottom bar stack. Without one it sticks to the bottom of the layout column. Both are labelled "Bulk actions".
+
+## Page structure
+
+The layout never sets overflow or height. The document, or the `AppShell` main, scrolls. Without an `AppShell` it renders its own `main` with the page padding and a "Skip to results" link; set `mainId` and `skipLink` to change them. Width comes from `width`, which maps to the shared content widths.
+
+The header is the only `h1`. Summary and results get hidden `h2` headings. With no `PaginationBar`, pass `range` to announce "Showing 26 to 50 of 312 invoices".

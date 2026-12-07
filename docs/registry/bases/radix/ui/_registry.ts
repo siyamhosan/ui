@@ -84,6 +84,12 @@ export const ui: Registry["items"] = [
     files: [{ path: "ui/dialog.tsx", type: "registry:ui" }],
   },
   {
+    name: "drawer",
+    type: "registry:ui",
+    dependencies: ["cn", "vaul"],
+    files: [{ path: "ui/drawer.tsx", type: "registry:ui" }],
+  },
+  {
     name: "dropdown-menu",
     type: "registry:ui",
     dependencies: ["lucide-react", "radix-ui"],

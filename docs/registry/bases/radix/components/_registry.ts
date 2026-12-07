@@ -2,6 +2,23 @@ import type { Registry } from "shadcn/schema";
 
 export const components: Registry["items"] = [
   {
+    name: "access-gate",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/button",
+      "@ui/callout",
+      "@ui/copy-button",
+      "@ui/empty-state",
+      "@ui/hint",
+      "@ui/skeleton",
+    ],
+    files: [
+      { path: "components/access-gate.tsx", type: "registry:component" },
+      { path: "components/access-gate-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "action-menu",
     type: "registry:component",
     dependencies: ["lucide-react"],
@@ -29,6 +46,15 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "amount",
+    type: "registry:component",
+    registryDependencies: ["@ui/money-core", "@ui/skeleton"],
+    files: [
+      { path: "components/amount.tsx", type: "registry:component" },
+      { path: "components/amount-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "animated-number",
     type: "registry:component",
     dependencies: ["@number-flow/react"],
@@ -38,6 +64,40 @@ export const components: Registry["items"] = [
         path: "components/animated-number-logic.ts",
         type: "registry:component",
       },
+    ],
+  },
+  {
+    name: "app-shell",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/app-sidebar",
+      "@ui/button",
+      "@ui/empty-state",
+      "@ui/layout-tokens",
+      "@ui/skeleton",
+    ],
+    files: [
+      { path: "components/app-shell.tsx", type: "registry:component" },
+      { path: "components/app-shell-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "app-sidebar",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/button",
+      "@ui/hint",
+      "@ui/icon-button",
+      "@ui/input",
+      "@ui/sheet",
+      "@ui/skeleton",
+      "@ui/use-mobile",
+    ],
+    files: [
+      { path: "components/app-sidebar.tsx", type: "registry:component" },
+      { path: "components/app-sidebar-logic.ts", type: "registry:component" },
     ],
   },
   {
@@ -56,6 +116,36 @@ export const components: Registry["items"] = [
     files: [
       { path: "components/asset-grid.tsx", type: "registry:component" },
       { path: "components/asset-grid-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "auth-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/callout",
+      "@ui/empty-state",
+      "@ui/layout-tokens",
+      "@ui/retry-notice",
+      "@ui/view-state",
+    ],
+    files: [
+      { path: "components/auth-layout.tsx", type: "registry:component" },
+      { path: "components/auth-layout-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "badge-overflow",
+    type: "registry:component",
+    registryDependencies: ["@ui/badge", "@ui/popover"],
+    files: [
+      { path: "components/badge-overflow.tsx", type: "registry:component" },
+      {
+        path: "components/badge-overflow-logic.ts",
+        type: "registry:component",
+      },
     ],
   },
   {
@@ -94,6 +184,24 @@ export const components: Registry["items"] = [
       { path: "components/breadcrumb-trail.tsx", type: "registry:component" },
       {
         path: "components/breadcrumb-trail-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
+    name: "breakdown-list",
+    type: "registry:component",
+    registryDependencies: [
+      "@ui/empty-state",
+      "@ui/hint",
+      "@ui/percent-text",
+      "@ui/segment-bar",
+      "@ui/skeleton",
+    ],
+    files: [
+      { path: "components/breakdown-list.tsx", type: "registry:component" },
+      {
+        path: "components/breakdown-list-logic.ts",
         type: "registry:component",
       },
     ],
@@ -157,6 +265,21 @@ export const components: Registry["items"] = [
     registryDependencies: ["@ui/checkbox", "@ui/use-range-select"],
     files: [
       { path: "components/checkbox-list.tsx", type: "registry:component" },
+    ],
+  },
+  {
+    name: "checkbox-tree",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/button",
+      "@ui/checkbox",
+      "@ui/input",
+      "@ui/skeleton",
+    ],
+    files: [
+      { path: "components/checkbox-tree.tsx", type: "registry:component" },
+      { path: "components/checkbox-tree-logic.ts", type: "registry:component" },
     ],
   },
   {
@@ -287,6 +410,16 @@ export const components: Registry["items"] = [
     files: [{ path: "components/copy-button.tsx", type: "registry:component" }],
   },
   {
+    name: "countdown",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["@ui/badge", "@ui/relative-time"],
+    files: [
+      { path: "components/countdown.tsx", type: "registry:component" },
+      { path: "components/countdown-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "credential-list",
     type: "registry:component",
     dependencies: ["lucide-react"],
@@ -316,6 +449,37 @@ export const components: Registry["items"] = [
     registryDependencies: ["@ui/button", "@ui/select"],
     files: [
       { path: "components/cursor-pager.tsx", type: "registry:component" },
+    ],
+  },
+  {
+    name: "dashboard-layout",
+    type: "registry:component",
+    dependencies: [" : ", "lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/app-sidebar",
+      "@ui/busy-line",
+      "@ui/button",
+      "@ui/callout",
+      "@ui/empty-state",
+      "@ui/layout-tokens",
+      "@ui/live-indicator",
+      "@ui/page-header",
+      "@ui/relative-time",
+      "@ui/retry-notice",
+      "@ui/scroll-spy-nav",
+      "@ui/section-card",
+      "@ui/skeleton",
+      "@ui/stat-tile",
+      "@ui/view-state",
+    ],
+    files: [
+      { path: "components/dashboard-layout.tsx", type: "registry:component" },
+      {
+        path: "components/dashboard-layout-logic.ts",
+        type: "registry:component",
+      },
     ],
   },
   {
@@ -408,6 +572,37 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "delta-badge",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["@ui/badge", "@ui/money-core", "@ui/skeleton"],
+    files: [
+      { path: "components/delta-badge.tsx", type: "registry:component" },
+      { path: "components/delta-badge-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "detail-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/button",
+      "@ui/callout",
+      "@ui/disabled-reason",
+      "@ui/empty-state",
+      "@ui/layout-tokens",
+      "@ui/page-header",
+      "@ui/section-tabs-nav",
+      "@ui/skeleton",
+    ],
+    files: [
+      { path: "components/detail-layout.tsx", type: "registry:component" },
+      { path: "components/detail-layout-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "disabled-reason",
     type: "registry:component",
     registryDependencies: ["@ui/button", "@ui/hint"],
@@ -416,9 +611,45 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "donut-chart",
+    type: "registry:component",
+    registryDependencies: ["@ui/hint", "@ui/percent-text", "@ui/skeleton"],
+    files: [
+      { path: "components/donut-chart.tsx", type: "registry:component" },
+      { path: "components/donut-chart-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "draft-logic",
     type: "registry:component",
     files: [{ path: "components/draft-logic.ts", type: "registry:component" }],
+  },
+  {
+    name: "editor-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/button",
+      "@ui/callout",
+      "@ui/empty-state",
+      "@ui/error-summary",
+      "@ui/layout-tokens",
+      "@ui/leave-guard-logic",
+      "@ui/loading-button",
+      "@ui/page-header",
+      "@ui/scroll-spy-nav",
+      "@ui/section-card",
+      "@ui/skeleton",
+      "@ui/unsaved-bar",
+      "@ui/use-unsaved-leave-guard",
+      "@ui/view-state",
+    ],
+    files: [
+      { path: "components/editor-layout.tsx", type: "registry:component" },
+      { path: "components/editor-layout-logic.ts", type: "registry:component" },
+    ],
   },
   {
     name: "email-preview",
@@ -560,6 +791,32 @@ export const components: Registry["items"] = [
     dependencies: ["lucide-react"],
     registryDependencies: ["@ui/field", "@ui/popover"],
     files: [{ path: "components/form-field.tsx", type: "registry:component" }],
+  },
+  {
+    name: "form-layout",
+    type: "registry:component",
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/blocker-logic",
+      "@ui/button",
+      "@ui/callout",
+      "@ui/empty-state",
+      "@ui/error-summary",
+      "@ui/layout-tokens",
+      "@ui/leave-guard-logic",
+      "@ui/loading-button",
+      "@ui/outcome-panel",
+      "@ui/page-header",
+      "@ui/retry-notice",
+      "@ui/skeleton",
+      "@ui/use-mobile",
+      "@ui/use-unsaved-leave-guard",
+    ],
+    files: [
+      { path: "components/form-layout.tsx", type: "registry:component" },
+      { path: "components/form-layout-logic.ts", type: "registry:component" },
+    ],
   },
   {
     name: "form-overlay",
@@ -769,6 +1026,63 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "ledger-feed",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/activity-timeline",
+      "@ui/amount",
+      "@ui/badge",
+      "@ui/load-more",
+      "@ui/local-time",
+      "@ui/segmented-control",
+      "@ui/status-tone-logic",
+      "@ui/view-state",
+    ],
+    files: [
+      { path: "components/ledger-feed.tsx", type: "registry:component" },
+      { path: "components/ledger-feed-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "list-intake",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/button",
+      "@ui/callout",
+      "@ui/form-field",
+      "@ui/loading-button",
+      "@ui/switch",
+      "@ui/text-field",
+      "@ui/textarea",
+    ],
+    files: [
+      { path: "components/list-intake.tsx", type: "registry:component" },
+      { path: "components/list-intake-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "list-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/empty-state",
+      "@ui/layout-tokens",
+      "@ui/page-header",
+      "@ui/section-tabs-nav",
+      "@ui/selection-toolbar",
+      "@ui/skeleton",
+      "@ui/view-state",
+    ],
+    files: [
+      { path: "components/list-layout.tsx", type: "registry:component" },
+      { path: "components/list-layout-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "list-nav-logic",
     type: "registry:component",
     files: [
@@ -835,6 +1149,27 @@ export const components: Registry["items"] = [
     files: [{ path: "components/local-time.tsx", type: "registry:component" }],
   },
   {
+    name: "lookup-field",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/button",
+      "@ui/entity-identity",
+      "@ui/field-shell",
+      "@ui/form-field",
+      "@ui/popover",
+      "@ui/select",
+      "@ui/skeleton",
+      "@ui/spinner",
+      "@ui/text-field",
+      "@ui/use-delayed-pending",
+    ],
+    files: [
+      { path: "components/lookup-field.tsx", type: "registry:component" },
+      { path: "components/lookup-field-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "masked-value",
     type: "registry:component",
     files: [
@@ -848,6 +1183,20 @@ export const components: Registry["items"] = [
     dependencies: ["lucide-react"],
     registryDependencies: ["@ui/copy-button"],
     files: [{ path: "components/meta-list.tsx", type: "registry:component" }],
+  },
+  {
+    name: "money-field",
+    type: "registry:component",
+    registryDependencies: [
+      "@ui/button",
+      "@ui/field-shell",
+      "@ui/form-field",
+      "@ui/money-core",
+    ],
+    files: [
+      { path: "components/money-field.tsx", type: "registry:component" },
+      { path: "components/money-field-logic.ts", type: "registry:component" },
+    ],
   },
   {
     name: "notification-center",
@@ -982,6 +1331,24 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "page-header",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/action-menu",
+      "@ui/button",
+      "@ui/disabled-reason",
+      "@ui/item-pager",
+      "@ui/skeleton",
+      "@ui/status-badge",
+      "@ui/use-mobile",
+    ],
+    files: [
+      { path: "components/page-header.tsx", type: "registry:component" },
+      { path: "components/page-header-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "pagination-bar",
     type: "registry:component",
     dependencies: ["lucide-react"],
@@ -1093,6 +1460,16 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "rating",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["@ui/skeleton"],
+    files: [
+      { path: "components/rating.tsx", type: "registry:component" },
+      { path: "components/rating-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "readiness-checklist",
     type: "registry:component",
     dependencies: ["lucide-react"],
@@ -1172,6 +1549,78 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "report-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/button",
+      "@ui/callout",
+      "@ui/empty-state",
+      "@ui/layout-tokens",
+      "@ui/page-header",
+      "@ui/section-card",
+      "@ui/skeleton",
+    ],
+    files: [
+      { path: "components/report-layout.tsx", type: "registry:component" },
+      { path: "components/report-layout-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "responsive-filters",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/badge",
+      "@ui/button",
+      "@ui/disabled-reason",
+      "@ui/filter-bar",
+      "@ui/sheet",
+    ],
+    files: [
+      { path: "components/responsive-filters.tsx", type: "registry:component" },
+      {
+        path: "components/responsive-filters-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
+    name: "responsive-popover",
+    type: "registry:component",
+    registryDependencies: ["@ui/button", "@ui/drawer", "@ui/popover"],
+    files: [
+      { path: "components/responsive-popover.tsx", type: "registry:component" },
+      {
+        path: "components/responsive-popover-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
+    name: "responsive-table",
+    type: "registry:component",
+    registryDependencies: [
+      "@ui/checkbox",
+      "@ui/data-table",
+      "@ui/empty-state",
+      "@ui/hint",
+      "@ui/skeleton",
+      "@ui/sort-control",
+      "@ui/table",
+      "@ui/table-columns",
+    ],
+    files: [
+      { path: "components/responsive-table.tsx", type: "registry:component" },
+      {
+        path: "components/responsive-table-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     name: "retry-notice",
     type: "registry:component",
     dependencies: ["lucide-react"],
@@ -1225,6 +1674,18 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "scroll-spy-nav",
+    type: "registry:component",
+    registryDependencies: ["@ui/select"],
+    files: [
+      { path: "components/scroll-spy-nav.tsx", type: "registry:component" },
+      {
+        path: "components/scroll-spy-nav-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     name: "secret-field",
     type: "registry:component",
     dependencies: ["lucide-react"],
@@ -1236,6 +1697,16 @@ export const components: Registry["items"] = [
     ],
     files: [
       { path: "components/secret-field.tsx", type: "registry:component" },
+    ],
+  },
+  {
+    name: "section-card",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["@ui/button", "@ui/skeleton"],
+    files: [
+      { path: "components/section-card.tsx", type: "registry:component" },
+      { path: "components/section-card-logic.ts", type: "registry:component" },
     ],
   },
   {
@@ -1314,11 +1785,69 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "selection-toolbar",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/action-menu",
+      "@ui/button",
+      "@ui/disabled-reason",
+      "@ui/kbd",
+      "@ui/spinner",
+      "@ui/use-mobile",
+    ],
+    files: [
+      { path: "components/selection-toolbar.tsx", type: "registry:component" },
+      {
+        path: "components/selection-toolbar-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
+    name: "settings-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/button",
+      "@ui/empty-state",
+      "@ui/input",
+      "@ui/layout-tokens",
+      "@ui/page-header",
+      "@ui/scroll-spy-nav",
+      "@ui/section-tabs-nav",
+      "@ui/sheet",
+      "@ui/skeleton",
+      "@ui/unsaved-bar",
+      "@ui/use-unsaved-leave-guard",
+      "@ui/view-state",
+    ],
+    files: [
+      { path: "components/settings-layout.tsx", type: "registry:component" },
+      {
+        path: "components/settings-layout-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     name: "shortcuts-sheet",
     type: "registry:component",
     registryDependencies: ["@ui/dialog", "@ui/kbd"],
     files: [
       { path: "components/shortcuts-sheet.tsx", type: "registry:component" },
+    ],
+  },
+  {
+    name: "sort-control",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["@ui/button", "@ui/hint", "@ui/select"],
+    files: [
+      { path: "components/sort-control.tsx", type: "registry:component" },
+      { path: "components/sort-control-logic.ts", type: "registry:component" },
     ],
   },
   {
@@ -1426,6 +1955,29 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "step-up-dialog",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/button",
+      "@ui/callout",
+      "@ui/dialog",
+      "@ui/drawer",
+      "@ui/loading-button",
+      "@ui/otp-field",
+      "@ui/password-field",
+      "@ui/use-mobile",
+      "@ui/use-now",
+    ],
+    files: [
+      { path: "components/step-up-dialog.tsx", type: "registry:component" },
+      {
+        path: "components/step-up-dialog-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     name: "switch-field",
     type: "registry:component",
     registryDependencies: ["@ui/field", "@ui/switch"],
@@ -1453,6 +2005,21 @@ export const components: Registry["items"] = [
     type: "registry:component",
     files: [
       { path: "components/table-columns.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "tag-input",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/field-shell",
+      "@ui/focus-after-removal-logic",
+      "@ui/form-field",
+      "@ui/text-field",
+    ],
+    files: [
+      { path: "components/tag-input.tsx", type: "registry:component" },
+      { path: "components/tag-input-logic.ts", type: "registry:component" },
     ],
   },
   {
@@ -1520,6 +2087,26 @@ export const components: Registry["items"] = [
     files: [{ path: "components/timeline.tsx", type: "registry:component" }],
   },
   {
+    name: "totals-summary",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/amount",
+      "@ui/hint",
+      "@ui/money-core",
+      "@ui/separator",
+      "@ui/skeleton",
+      "@ui/status-tone-logic",
+    ],
+    files: [
+      { path: "components/totals-summary.tsx", type: "registry:component" },
+      {
+        path: "components/totals-summary-logic.ts",
+        type: "registry:component",
+      },
+    ],
+  },
+  {
     name: "trend-chart",
     type: "registry:component",
     registryDependencies: ["@ui/status-badge"],
@@ -1578,6 +2165,22 @@ export const components: Registry["items"] = [
     files: [
       { path: "components/upload-queue.tsx", type: "registry:component" },
       { path: "components/upload-queue-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
+    name: "usage-meter",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/button",
+      "@ui/progress",
+      "@ui/progress-bar",
+      "@ui/segment-bar",
+      "@ui/skeleton",
+    ],
+    files: [
+      { path: "components/usage-meter.tsx", type: "registry:component" },
+      { path: "components/usage-meter-logic.ts", type: "registry:component" },
     ],
   },
   {
@@ -1759,9 +2362,55 @@ export const components: Registry["items"] = [
     ],
   },
   {
+    name: "wizard-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/access-gate",
+      "@ui/app-shell",
+      "@ui/button",
+      "@ui/callout",
+      "@ui/empty-state",
+      "@ui/error-summary",
+      "@ui/layout-tokens",
+      "@ui/page-header",
+      "@ui/skeleton",
+      "@ui/step-rail",
+      "@ui/use-unsaved-leave-guard",
+      "@ui/view-state",
+      "@ui/wizard-logic",
+    ],
+    files: [
+      { path: "components/wizard-layout.tsx", type: "registry:component" },
+      { path: "components/wizard-layout-logic.ts", type: "registry:component" },
+    ],
+  },
+  {
     name: "wizard-logic",
     type: "registry:component",
     files: [{ path: "components/wizard-logic.ts", type: "registry:component" }],
+  },
+  {
+    name: "workspace-layout",
+    type: "registry:component",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "@ui/app-shell",
+      "@ui/button",
+      "@ui/empty-state",
+      "@ui/layout-tokens",
+      "@ui/list-nav-logic",
+      "@ui/retry-notice",
+      "@ui/skeleton",
+      "@ui/split-pane",
+    ],
+    files: [
+      { path: "components/workspace-layout.tsx", type: "registry:component" },
+      {
+        path: "components/workspace-layout-logic.ts",
+        type: "registry:component",
+      },
+    ],
   },
   {
     name: "workspace-switcher",

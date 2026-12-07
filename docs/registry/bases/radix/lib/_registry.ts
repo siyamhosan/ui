@@ -18,6 +18,16 @@ export const lib: Registry["items"] = [
     files: [{ path: "lib/format-bytes.ts", type: "registry:lib" }],
   },
   {
+    name: "layout-tokens",
+    type: "registry:lib",
+    files: [{ path: "lib/layout-tokens.ts", type: "registry:lib" }],
+  },
+  {
+    name: "money-core",
+    type: "registry:lib",
+    files: [{ path: "lib/money-core.ts", type: "registry:lib" }],
+  },
+  {
     name: "percent-text",
     type: "registry:lib",
     files: [{ path: "lib/percent-text.ts", type: "registry:lib" }],
